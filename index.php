@@ -22,6 +22,8 @@ require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/DashboardController.php';
 require_once __DIR__ . '/controllers/EventController.php';
 require_once __DIR__ . '/controllers/TrainingController.php';
+require_once __DIR__ . '/controllers/ForumController.php';
+require_once __DIR__ . '/controllers/AdminController.php';
 
 // 2. Proteksi Wajib CSRF untuk Semua Permintaan Ber-metode POST
 Security::verifyCsrf();
@@ -424,49 +426,111 @@ switch ($page) {
         break;
 
     // ------------------------------------------------------------------------
-    // RUTE: DASHBOARD ADMIN (Master Shell Modul Lead / Aku)
+    // RUTE: MODUL 5 - FORUM & BEASISWA (Riadi: UI-41 s/d UI-50)
+    // ------------------------------------------------------------------------
+    case 'forum':
+    case 'forum-home':
+    case 'forum_home':
+        (new ForumController())->forumHome();
+        break;
+
+    case 'discussion-detail':
+    case 'discussion_detail':
+        (new ForumController())->discussionDetail();
+        break;
+
+    case 'create-discussion':
+    case 'create_discussion':
+        (new ForumController())->createDiscussion();
+        break;
+
+    case 'edit-discussion':
+    case 'edit_discussion':
+        (new ForumController())->editDiscussion();
+        break;
+
+    case 'my-discussions':
+    case 'my_discussions':
+        (new ForumController())->myDiscussions();
+        break;
+
+    case 'scholarships':
+    case 'scholarship-list':
+    case 'scholarship_list':
+        (new ForumController())->scholarshipList();
+        break;
+
+    case 'scholarship-detail':
+    case 'scholarship_detail':
+        (new ForumController())->scholarshipDetail();
+        break;
+
+    case 'scholarship-requirements':
+    case 'scholarship_requirements':
+        (new ForumController())->scholarshipRequirements();
+        break;
+
+    case 'scholarship-bookmarks':
+    case 'scholarship_bookmarks':
+        (new ForumController())->scholarshipBookmarks();
+        break;
+
+    case 'scholarship-status':
+    case 'scholarship_status':
+        (new ForumController())->scholarshipStatus();
+        break;
+
+    // ------------------------------------------------------------------------
+    // RUTE: MODUL 6 - ADMIN DASHBOARD & CONTROL (Lead / Aku: UI-51 s/d UI-60)
     // ------------------------------------------------------------------------
     case 'admin-dashboard':
-        Auth::requireAdmin();
-        $user = Auth::user();
-        $pageTitle = 'Panel Administrator';
-        require_once __DIR__ . '/views/layouts/header.php';
-        require_once __DIR__ . '/views/layouts/navbar.php';
-        require_once __DIR__ . '/views/layouts/alerts.php';
-        ?>
-        <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-            <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
-                        Panel Administrator Kemahasiswaan
-                    </h1>
-                    <p class="text-sm text-slate-500 mt-1">
-                        Pusat kendali, verifikasi kegiatan, analitik, dan manajemen pengguna
-                    </p>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg text-xs font-medium self-start sm:self-auto">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Hak Akses Super Admin</span>
-                </div>
-            </div>
+        (new AdminController())->dashboard();
+        break;
 
-            <!-- Master Shell Info Banner -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
-                <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 flex-shrink-0">
-                        <i class="fa-solid fa-sliders text-lg"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-900">Area Modul Admin (Lead / Aku - UI 51 s/d 60)</h2>
-                        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-                            Master shell untuk Administrator aktif. Modul administrasi mencakup verifikasi event, manajemen pengguna, analitik, serta pelaporan aktivitas kemahasiswaan.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </main>
-        <?php
-        require_once __DIR__ . '/views/layouts/footer.php';
+    case 'admin-users':
+    case 'admin_users':
+        (new AdminController())->manageUsers();
+        break;
+
+    case 'admin-user-detail':
+    case 'admin_user_detail':
+        (new AdminController())->userDetail();
+        break;
+
+    case 'admin-events':
+    case 'admin_events':
+        (new AdminController())->manageEvents();
+        break;
+
+    case 'admin-event-verification':
+    case 'admin_event_verification':
+    case 'admin-verification':
+        (new AdminController())->eventVerification();
+        break;
+
+    case 'admin-training':
+    case 'admin_training':
+        (new AdminController())->manageTraining();
+        break;
+
+    case 'admin-competitions':
+    case 'admin_competitions':
+        (new AdminController())->manageCompetition();
+        break;
+
+    case 'admin-scholarships':
+    case 'admin_scholarships':
+        (new AdminController())->manageScholarship();
+        break;
+
+    case 'admin-analytics':
+    case 'admin_analytics':
+        (new AdminController())->analytics();
+        break;
+
+    case 'admin-reports':
+    case 'admin_reports':
+        (new AdminController())->reports();
         break;
 
     // ------------------------------------------------------------------------

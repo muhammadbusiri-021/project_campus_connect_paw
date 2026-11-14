@@ -52,8 +52,9 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                            class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isTrainingActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Pelatihan & Lomba
                         </a>
+                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion') || str_starts_with($currentPage, 'scholarship')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'forum' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isForumActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Forum & Beasiswa
                         </a>
 
@@ -64,16 +65,24 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                             Ringkasan
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-users" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-users' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Kelola User
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Pengguna
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-events' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Verifikasi Event
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-events' || $currentPage === 'admin-event-verification') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Event & Presensi
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-training" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-training' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Kelola Pelatihan
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-training' || $currentPage === 'admin-competitions') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Pelatihan & Lomba
+                        </a>
+                        <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-scholarships' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Beasiswa
+                        </a>
+                        <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" 
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-analytics' || $currentPage === 'admin-reports') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Analitik & Laporan
                         </a>
 
                     <?php else: ?>
@@ -92,8 +101,9 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                            class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isTrainingActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Pelatihan & Lomba
                         </a>
+                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion') || str_starts_with($currentPage, 'scholarship')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'forum' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isForumActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Forum & Beasiswa
                         </a>
                     <?php endif; ?>

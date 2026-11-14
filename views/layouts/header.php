@@ -18,7 +18,7 @@ $pageTitle = $pageTitle ?? 'Portal Terpadu Mahasiswa & Akademik';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
-    <title><?= Security::e($pageTitle) ?> — <?= Security::e(APP_NAME) ?></title>
+    <title><?= Security::e($pageTitle) ?> | <?= Security::e(APP_NAME) ?></title>
     <meta name="description" content="<?= Security::e(APP_TAGLINE) ?>">
 
     <!-- Google Fonts: Plus Jakarta Sans -->

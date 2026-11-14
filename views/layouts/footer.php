@@ -39,13 +39,18 @@ declare(strict_types=1);
                         </a>
                     </li>
                     <li>
-                        <a href="<?= BASE_URL ?>/index.php?page=training" class="hover:text-slate-900 transition">
+                        <a href="<?= BASE_URL ?>/index.php?page=competitions" class="hover:text-slate-900 transition">
                             Kompetisi Prestasi
                         </a>
                     </li>
                     <li>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" class="hover:text-slate-900 transition">
-                            Forum & Beasiswa
+                            Forum Komunitas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="hover:text-slate-900 transition">
+                            Direktori Beasiswa
                         </a>
                     </li>
                 </ul>
