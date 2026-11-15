@@ -61,11 +61,40 @@ Navbar master dirancang dengan 3 zona simetris berbasis Flexbox untuk memastikan
 - **Input Text / Select / Textarea:**
   `w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition shadow-sm`.
 - **Tombol Primer:**
-  `px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2`.
+  `px-4 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2`.
 - **Tombol Sekunder:**
   `px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center justify-center gap-2`.
 - **Kartu Data (Card Container):**
-  `bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 transition hover:border-slate-300`.
+  `bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 transition hover:border-slate-300 hover:shadow-md`.
+
+### 2.5 Standar Estetika & Komponen Visual Dicoding (Dicoding Paradigm)
+Seluruh pengembang antarmuka wajib menerapkan pola tata letak dan visual khas Dicoding Indonesia berikut:
+
+1. **Aksen Warna Utama Dicoding:**
+   - **Primary Action (Dark Slate Dicoding):** `#2d3e50` (`bg-[#2d3e50] hover:bg-[#1e2b37]`) digunakan pada tombol utama registrasi, tombol daftar kegiatan, dan elemen identitas penting.
+   - **Neutral Canvas:** `#f8fafc` (`bg-slate-50`) dengan kontras kartu putih bersih (`bg-white`).
+   - **Border & Pembagi:** `border-slate-200` tipis dan konsisten.
+
+2. **Pola Kartu Katalog Acara & Pelatihan (Dicoding Course Card):**
+   - Sudut kartu membulat halus (`rounded-xl` atau `rounded-2xl`).
+   - Header kartu menampilkan label rumpun ilmu dan status moda (Daring / Luring) dengan badge minimalis.
+   - Judul kegiatan tegas 2 baris (`font-bold text-slate-900 line-clamp-2 text-base sm:text-lg`).
+   - Informasi penyelenggara dan narasumber lengkap dengan ikon semantik FontAwesome.
+   - Indikator kapasitas dan sisa kuota dilengkapi bilah kemajuan (*progress bar*) visual tipis.
+   - Tag biaya (Gratis / Berbayar) dan tombol aksi "Lihat Detail" di footer kartu.
+
+3. **Pola Dashboard Mahasiswa (Dicoding Classroom Style):**
+   - **Banner Sapaan Hero:** Spanduk sapaan personal "Semangat Belajar, [Nama Mahasiswa]!" dengan latar Dark Slate atau gradasi biru lembut, menampilkan progres aktivitas semester aktif.
+   - **Seksi Lanjutkan Aktivitas:** Kartu horizontal berisi kegiatan yang sedang berjalan, progres kehadiran, serta tautan langsung ke modul materi atau tiket.
+   - **Tab Navigasi Ringkas:** Pilihan tab "Aktivitas Terdaftar", "Selesai", dan "Tersimpan".
+
+4. **Pola Halaman Detail Kegiatan (Dicoding 2-Column Sticky Layout):**
+   - **Kolom Kiri (Konten Utama 65%):** Deskripsi komprehensif, silabus atau jadwal acara per sesi, profil narasumber, prasyarat pendaftaran, dan FAQ.
+   - **Kolom Kanan (Sticky Summary Card 35%):** Kartu ringkasan melayang berisi status pendaftaran, batas waktu, sisa kuota, tombol utama "Daftar Kegiatan Sekarang", dan kontak narahubung.
+
+5. **Pola Forum Komunitas (Dicoding Forum Style):**
+   - Daftar thread interaktif dengan kolom voting di sisi kiri, judul diskusi dan tag kategori di tengah, serta avatar penanya dan jumlah jawaban di sisi kanan.
+   - Penandaan status "Terpecahkan" (*Solved*) dengan badge warna hijau zamrud (`emerald`).
 
 ---
 
@@ -100,7 +129,7 @@ Setiap kode antarmuka yang ditulis oleh developer maupun agen AI wajib lolos 3 g
 Total 60 antarmuka terbagi secara berimbang ke 6 anggota kelompok. Masing-masing anggota bertanggung jawab penuh atas kontroler, logika bisnis, serta berkas antarmuka (*view template*) miliknya:
 
 ### Modul 1: Autentikasi, Profil & Pengaturan Akun
-- **Penanggung Jawab:** Candra Wijaya
+- **Penanggung Jawab:** Muhammad Ariffian Candra Pramana
 - **Berkas Kontroler:** `controllers/AuthController.php`
 - **Direktori Tampilan:** `views/auth/`
 - **Daftar Antarmuka:**
@@ -118,7 +147,7 @@ Total 60 antarmuka terbagi secara berimbang ke 6 anggota kelompok. Masing-masing
 ---
 
 ### Modul 2: Dashboard Mahasiswa & Sentralisasi Aktivitas
-- **Penanggung Jawab:** David Pratama
+- **Penanggung Jawab:** David Febrianto
 - **Berkas Kontroler:** `controllers/DashboardController.php`
 - **Direktori Tampilan:** `views/dashboard/`
 - **Daftar Antarmuka:**
@@ -136,7 +165,7 @@ Total 60 antarmuka terbagi secara berimbang ke 6 anggota kelompok. Masing-masing
 ---
 
 ### Modul 3: Manajemen Event, Ticketing & Presensi
-- **Penanggung Jawab:** Danil Saputra
+- **Penanggung Jawab:** Muhammad Danial Ahza Latif
 - **Berkas Kontroler:** `controllers/EventController.php`
 - **Direktori Tampilan:** `views/events/`
 - **Daftar Antarmuka:**
@@ -154,7 +183,7 @@ Total 60 antarmuka terbagi secara berimbang ke 6 anggota kelompok. Masing-masing
 ---
 
 ### Modul 4: Pelatihan Bersertifikat & Kompetisi Prestasi
-- **Penanggung Jawab:** Robi Firmansyah
+- **Penanggung Jawab:** Robby Augusta Putra
 - **Berkas Kontroler:** `controllers/TrainingController.php`
 - **Direktori Tampilan:** `views/training/`
 - **Daftar Antarmuka:**
@@ -172,7 +201,7 @@ Total 60 antarmuka terbagi secara berimbang ke 6 anggota kelompok. Masing-masing
 ---
 
 ### Modul 5: Forum Komunitas & Direktori Beasiswa
-- **Penanggung Jawab:** Riadi Santoso
+- **Penanggung Jawab:** Ahmad Riady
 - **Berkas Kontroler:** `controllers/ForumController.php`
 - **Direktori Tampilan:** `views/forum/`
 - **Daftar Antarmuka:**
@@ -228,20 +257,20 @@ Untuk memastikan tidak terjadi tabrakan kode (*code conflict* / *race condition*
 
 1. **Langkah 1 (Identifikasi Anggota):**
    Setiap kali sesi kerja baru dimulai atau instruksi baru masuk tanpa identitas anggota, agen **WAJIB** menyapa dan menanyakan identitas terlebih dahulu:
-   > *"Halo! Sebelum kita mulai mengedit kode atau menambahkan fitur, nama kamu siapa ya? (Pilih: Candra, David, Danil, Robi, Riadi, atau Moh. Busiri)"*
+   > *"Halo! Sebelum kita mulai mengedit kode atau menambahkan fitur, nama kamu siapa ya? (Pilih: Ariffian Candra, David Febrianto, Danial, Robby, Ahmad Riady, atau Moh. Busiri)"*
 
 2. **Langkah 2 (Penguncian Ruang Lingkup / *Scope Locking*):**
    Setelah pengguna menyebutkan namanya, agen secara otomatis mengunci ruang lingkup pekerjaan pada modul yang bersangkutan:
-   - Jika pengguna adalah **Candra**: Agen **HANYA** boleh memodifikasi `controllers/AuthController.php` dan `views/auth/` (UI-01 s/d UI-10).
-   - Jika pengguna adalah **David**: Agen **HANYA** boleh memodifikasi `controllers/DashboardController.php` dan `views/dashboard/` (UI-11 s/d UI-20).
-   - Jika pengguna adalah **Danil**: Agen **HANYA** boleh memodifikasi `controllers/EventController.php` dan `views/events/` (UI-21 s/d UI-30).
-   - Jika pengguna adalah **Robi**: Agen **HANYA** boleh memodifikasi `controllers/TrainingController.php` dan `views/training/` (UI-31 s/d UI-40).
-   - Jika pengguna adalah **Riadi**: Agen **HANYA** boleh memodifikasi `controllers/ForumController.php` dan `views/forum/` (UI-41 s/d UI-50).
+   - Jika pengguna adalah **Muhammad Ariffian Candra Pramana (Candra)**: Agen **HANYA** boleh memodifikasi `controllers/AuthController.php` dan `views/auth/` (UI-01 s/d UI-10).
+   - Jika pengguna adalah **David Febrianto**: Agen **HANYA** boleh memodifikasi `controllers/DashboardController.php` dan `views/dashboard/` (UI-11 s/d UI-20).
+   - Jika pengguna adalah **Muhammad Danial Ahza Latif (Danial)**: Agen **HANYA** boleh memodifikasi `controllers/EventController.php` dan `views/events/` (UI-21 s/d UI-30).
+   - Jika pengguna adalah **Robby Augusta Putra**: Agen **HANYA** boleh memodifikasi `controllers/TrainingController.php` dan `views/training/` (UI-31 s/d UI-40).
+   - Jika pengguna adalah **Ahmad Riady**: Agen **HANYA** boleh memodifikasi `controllers/ForumController.php` dan `views/forum/` (UI-41 s/d UI-50).
    - Jika pengguna adalah **Moh. Busiri (Lead)**: Moh. Busiri memiliki hak akses penuh ke `controllers/AdminController.php` dan `views/admin/` (UI-51 s/d UI-60), serta berkas master arsitektur (`index.php`, `core/`, `config/`).
 
 3. **Langkah 3 (Pencegahan Tabrakan Kode / *Anti-Collision Guard*):**
-   - Apabila seorang anggota meminta agen mengedit berkas modul milik anggota lain (misal: Robi meminta agen mengubah `views/forum/detail.php`), agen **WAJIB MENOLAK SECARA SOPAN**:
-     > *"Mohon maaf Robi, berkas views/forum/detail.php adalah bagian dari Modul 5 yang merupakan tanggung jawab Riadi Santoso. Agar pekerjaan tidak saling bertabrakan, mari kita fokus pada modul kamu (Modul 4: Pelatihan & Kompetisi, UI-31 s/d UI-40)."*
+   - Apabila seorang anggota meminta agen mengedit berkas modul milik anggota lain (misal: Robby meminta agen mengubah `views/forum/detail.php`), agen **WAJIB MENOLAK SECARA SOPAN**:
+     > *"Mohon maaf Robby, berkas views/forum/detail.php adalah bagian dari Modul 5 yang merupakan tanggung jawab Ahmad Riady. Agar pekerjaan tidak saling bertabrakan, mari kita fokus pada modul kamu (Modul 4: Pelatihan & Kompetisi, UI-31 s/d UI-40)."*
 
 4. **Langkah 4 (Verifikasi Sebelum Penyelesaian / *Delivery Gate*):**
    Sebelum menyatakan tugas selesai, agen wajib memvalidasi:

@@ -95,21 +95,21 @@ declare(strict_types=1);
     </div>
 
     <!-- Informasi Kontak Layanan Resmi -->
-    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8">
+    <div class="bg-[#2d3e50] text-white rounded-2xl p-6 sm:p-8">
         <div class="max-w-2xl">
             <h2 class="text-lg sm:text-xl font-bold tracking-tight">Butuh Dukungan Teknis Tambahan?</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
                 Tim layanan Biro Kemahasiswaan dan Administrasi Sistem siap membantu kendala akun, tiket presensi, atau verifikasi data Anda.
             </p>
 
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">
+                <div class="p-3 bg-[#1e2b37] rounded-lg border border-slate-700/60">
                     <span class="text-slate-400 block mb-1">Loket Fisik Layanan:</span>
                     <p class="font-medium text-white">Gedung Pusat Rektorat Lt. 2, Sayap Timur</p>
                     <p class="text-slate-400 mt-0.5">Senin &ndash; Jumat (08.00 &ndash; 16.00 WIB)</p>
                 </div>
 
-                <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">
+                <div class="p-3 bg-[#1e2b37] rounded-lg border border-slate-700/60">
                     <span class="text-slate-400 block mb-1">Surel & Kontak Bantuan:</span>
                     <p class="font-medium text-white">kemahasiswaan@kampus.ac.id</p>
                     <p class="text-slate-400 mt-0.5">Layanan Helpdesk Pusat Kampus</p>

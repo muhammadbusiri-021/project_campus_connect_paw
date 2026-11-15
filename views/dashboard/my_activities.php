@@ -23,7 +23,7 @@ declare(strict_types=1);
 
         <div class="flex items-center gap-2">
             <a href="<?= BASE_URL ?>/index.php?page=events" 
-               class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-2">
+               class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                 <i class="fa-solid fa-plus text-slate-300"></i>
                 <span>Daftar Kegiatan Baru</span>
             </a>
@@ -33,15 +33,15 @@ declare(strict_types=1);
     <!-- Filter Tab Kategori Aktivitas -->
     <div class="flex items-center gap-2 mb-6 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=all" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'all' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'all' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Semua Aktivitas (<?= count($events) + count($trainings) ?>)
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=event" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'event' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'event' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Event Terdaftar (<?= count($events) ?>)
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=training" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'training' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $tab === 'training' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Pelatihan Diikuti (<?= count($trainings) ?>)
         </a>
     </div>
@@ -100,7 +100,7 @@ declare(strict_types=1);
 
                                 <div class="flex items-center gap-2 flex-shrink-0">
                                     <a href="<?= BASE_URL ?>/index.php?page=activity_detail&type=event&id=<?= $evt['event_id'] ?>" 
-                                       class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
+                                       class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-qrcode text-xs"></i>
                                         <span>Lihat E-Tiket</span>
                                     </a>

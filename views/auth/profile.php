@@ -31,7 +31,7 @@ $initials = strtoupper(substr($nameParts[0], 0, 1) . (isset($nameParts[1]) ? sub
                 
                 <!-- Avatar & Identitas Singkat -->
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-lg tracking-wider flex-shrink-0">
+                    <div class="w-16 h-16 rounded-full bg-[#2d3e50] text-white flex items-center justify-center font-bold text-lg tracking-wider flex-shrink-0 shadow-sm">
                         <?= Security::e($initials) ?>
                     </div>
                     <div>
@@ -54,7 +54,7 @@ $initials = strtoupper(substr($nameParts[0], 0, 1) . (isset($nameParts[1]) ? sub
                 <!-- Tombol Aksi Profil -->
                 <div class="flex items-center gap-2.5">
                     <a href="<?= BASE_URL ?>/index.php?page=edit-profile" 
-                       class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium transition shadow-sm inline-flex items-center gap-1.5">
+                       class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-xs font-semibold transition shadow-sm inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-pen text-[10px]"></i>
                         <span>Edit Profil</span>
                     </a>

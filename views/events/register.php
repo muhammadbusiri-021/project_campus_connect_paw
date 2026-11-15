@@ -26,7 +26,7 @@ $isFree = ($price <= 0);
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         
         <!-- Header Formulir -->
-        <div class="bg-slate-900 text-white p-6 sm:p-8">
+        <div class="bg-[#2d3e50] text-white p-6 sm:p-8">
             <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-1">
                 Formulir Pendaftaran Tiket
             </span>
@@ -125,7 +125,7 @@ $isFree = ($price <= 0);
                     Batal
                 </a>
                 <button type="submit" 
-                        class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                        class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-check text-slate-300"></i>
                     <span>Konfirmasi & Terbitkan Tiket</span>
                 </button>

@@ -13,7 +13,7 @@ declare(strict_types=1);
     <!-- Header Filter Lanjutan -->
     <div class="pb-6 mb-8 border-b border-slate-200">
         <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs text-slate-500 hover:text-slate-900 transition inline-flex items-center gap-1 mb-2">
-            &larr; Kembali ke Katalog Kegiatan
+            Kembali ke Katalog Kegiatan
         </a>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Filter Lanjutan Kegiatan
@@ -33,7 +33,7 @@ declare(strict_types=1);
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                     Format Acara
                 </label>
-                <select name="format" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-slate-900 outline-none">
+                <select name="format" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
                     <option value="all" <?= $format === 'all' ? 'selected' : '' ?>>Semua Format</option>
                     <option value="online" <?= $format === 'online' ? 'selected' : '' ?>>Daring (Online)</option>
                     <option value="offline" <?= $format === 'offline' ? 'selected' : '' ?>>Luring (Di Kampus)</option>
@@ -45,7 +45,7 @@ declare(strict_types=1);
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                     Biaya Registrasi
                 </label>
-                <select name="price_type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-slate-900 outline-none">
+                <select name="price_type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
                     <option value="all" <?= $priceType === 'all' ? 'selected' : '' ?>>Semua Biaya</option>
                     <option value="free" <?= $priceType === 'free' ? 'selected' : '' ?>>Gratis</option>
                     <option value="paid" <?= $priceType === 'paid' ? 'selected' : '' ?>>Berbayar</option>
@@ -57,7 +57,7 @@ declare(strict_types=1);
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                     Rumpun Kategori
                 </label>
-                <select name="category_id" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-slate-900 outline-none">
+                <select name="category_id" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
                     <option value="0">Semua Rumpun</option>
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?= $cat['id'] ?>" <?= $categoryId === (int)$cat['id'] ? 'selected' : '' ?>>
@@ -70,7 +70,7 @@ declare(strict_types=1);
             <!-- Tombol Terapkan Filter -->
             <div>
                 <button type="submit" 
-                        class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                        class="w-full py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
                     <i class="fa-solid fa-filter text-slate-300"></i>
                     <span>Terapkan Filter</span>
                 </button>
@@ -120,7 +120,7 @@ declare(strict_types=1);
                     <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                         <span class="font-bold text-slate-900"><?= $isFree ? 'Gratis' : ('Rp ' . number_format((float)$evt['price'], 0, ',', '.')) ?></span>
                         <a href="<?= BASE_URL ?>/index.php?page=event-detail&id=<?= $evt['id'] ?>" 
-                           class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition shadow-sm">
+                           class="px-3 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white font-semibold rounded-lg transition shadow-sm">
                             Lihat Tiket
                         </a>
                     </div>

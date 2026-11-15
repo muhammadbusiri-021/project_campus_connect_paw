@@ -2,38 +2,42 @@
 declare(strict_types=1);
 
 /**
- * UI-44: Perubahan Konten & Penutupan Topik Diskusi
- * Modul 5: Riadi (Forum Komunitas & Beasiswa)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-44: PERUBAHAN KONTEN & PENUTUPAN TOPIK DISKUSI
+ * ============================================================================
+ * Modul 5: Riadi Santoso (Forum Komunitas & Beasiswa)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=forum" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-comments"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=forum" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-comments text-slate-400"></i>
             <span>Forum</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
         <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$discussion['id'] ?>" class="hover:text-slate-900 transition truncate max-w-xs">
             <?= Security::e($discussion['title']) ?>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Sunting Diskusi</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Sunting Diskusi</span>
     </nav>
 
     <div class="mb-6">
         <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full">
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 rounded">
                 Mode Sunting
             </span>
-            <span class="text-xs text-slate-400">Modul 5 &bull; UI-44</span>
+            <span class="text-xs text-slate-400">&bull;</span>
+            <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Sunting Topik Diskusi
         </h1>
-        <p class="text-sm text-slate-500 mt-1">
-            Perbarui informasi isi bahasan atau ubah status keterbukaan topik diskusi
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Perbarui informasi isi bahasan atau ubah status keterbukaan topik diskusi.
         </p>
     </div>
 
@@ -51,7 +55,7 @@ declare(strict_types=1);
                             Kategori Diskusi <span class="text-rose-500">*</span>
                         </label>
                         <select id="category" name="category" required 
-                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                             <?php 
                             $cats = ['Akademik', 'Kompetisi', 'Karir & Magang', 'Teknologi', 'Organisasi', 'Lainnya'];
                             foreach ($cats as $c): 
@@ -70,7 +74,7 @@ declare(strict_types=1);
                         </label>
                         <input type="text" id="title" name="title" required minlength="5" maxlength="200"
                                value="<?= Security::e($discussion['title']) ?>"
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
 
                     <!-- Status Keterbukaan Diskusi -->
@@ -79,7 +83,7 @@ declare(strict_types=1);
                             Status Diskusi <span class="text-rose-500">*</span>
                         </label>
                         <select id="status" name="status" required 
-                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                             <option value="open" <?= $discussion['status'] === 'open' ? 'selected' : '' ?>>
                                 Terbuka (Menerima balasan dari mahasiswa lain)
                             </option>
@@ -101,18 +105,18 @@ declare(strict_types=1);
                             Isi Penjelasan Diskusi <span class="text-rose-500">*</span>
                         </label>
                         <textarea id="content" name="content" rows="8" required minlength="15"
-                                  class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition leading-relaxed"><?= Security::e($discussion['content']) ?></textarea>
+                                  class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition leading-relaxed"><?= Security::e($discussion['content']) ?></textarea>
                     </div>
 
                     <!-- Tombol Aksi -->
                     <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
                         <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$discussion['id'] ?>" 
-                           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
+                           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs">
                             Batal
                         </a>
                         <button type="submit" 
-                                class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i>
+                                class="px-5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk text-slate-300"></i>
                             <span>Simpan Perubahan</span>
                         </button>
                     </div>
@@ -129,6 +133,7 @@ declare(strict_types=1);
                 <p><span class="text-slate-400">ID Topik:</span> #<?= (int)$discussion['id'] ?></p>
                 <p><span class="text-slate-400">Waktu Buat:</span> <?= date('d M Y, H:i', strtotime($discussion['created_at'])) ?></p>
                 <p><span class="text-slate-400">Dilihat:</span> <?= (int)$discussion['view_count'] ?> kali</p>
+                <p class="text-[11px] text-slate-400 pt-1">Universitas Trunojoyo Madura</p>
             </div>
 
             <div class="bg-amber-50 rounded-xl border border-amber-200 p-5 text-xs text-amber-800">

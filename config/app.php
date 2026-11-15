@@ -40,7 +40,7 @@ if (!defined('APP_NAME')) {
 }
 
 if (!defined('APP_TAGLINE')) {
-    define('APP_TAGLINE', 'All-in-One Student Activity & Academic Ecosystem');
+    define('APP_TAGLINE', 'Portal Ekosistem Kemahasiswaan & Prestasi Universitas Trunojoyo Madura');
 }
 
 if (!defined('APP_VERSION')) {

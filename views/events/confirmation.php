@@ -55,7 +55,7 @@ declare(strict_types=1);
         <!-- Tombol Aksi -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="<?= BASE_URL ?>/index.php?page=event-ticket&id=<?= $registration['id'] ?>" 
-               class="w-full sm:w-auto px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+               class="w-full sm:w-auto px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
                 <i class="fa-solid fa-qrcode"></i>
                 <span>Buka E-Tiket Saya</span>
             </a>

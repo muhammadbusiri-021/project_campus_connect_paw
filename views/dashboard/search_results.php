@@ -15,7 +15,7 @@ declare(strict_types=1);
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <a href="<?= BASE_URL ?>/index.php?page=search" class="text-xs text-slate-500 hover:text-slate-900 transition inline-flex items-center gap-1 mb-2">
-                    &larr; Kembali ke Pusat Pencarian
+                    Kembali ke Pusat Pencarian
                 </a>
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
                     Hasil Pencarian: &ldquo;<?= Security::e($q) ?>&rdquo;
@@ -34,9 +34,9 @@ declare(strict_types=1);
                            name="q" 
                            value="<?= Security::e($q) ?>" 
                            placeholder="Ubah kata kunci..." 
-                           class="w-full pl-9 pr-16 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:ring-2 focus:ring-slate-900 outline-none">
+                           class="w-full pl-9 pr-16 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                    <button type="submit" class="absolute right-1 top-1 px-2.5 py-1 bg-slate-900 text-white text-[11px] font-medium rounded transition">
+                    <button type="submit" class="absolute right-1 top-1 px-2.5 py-1 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-[11px] font-semibold rounded transition">
                         Cari
                     </button>
                 </div>
@@ -46,23 +46,23 @@ declare(strict_types=1);
         <!-- Filter Tab Kategori -->
         <div class="flex flex-wrap items-center gap-2 mt-6 text-xs">
             <a href="<?= BASE_URL ?>/index.php?page=search_results&q=<?= urlencode($q) ?>&type=all" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'all' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'all' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 Semua Kategori (<?= $totalResults ?>)
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=search_results&q=<?= urlencode($q) ?>&type=event" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'event' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'event' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 Event (<?= count($results['events']) ?>)
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=search_results&q=<?= urlencode($q) ?>&type=training" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'training' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'training' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 Pelatihan (<?= count($results['trainings']) ?>)
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=search_results&q=<?= urlencode($q) ?>&type=competition" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'competition' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'competition' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 Kompetisi (<?= count($results['competitions']) ?>)
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=search_results&q=<?= urlencode($q) ?>&type=scholarship" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'scholarship' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $type === 'scholarship' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 Beasiswa (<?= count($results['scholarships']) ?>)
             </a>
         </div>
@@ -193,7 +193,7 @@ declare(strict_types=1);
                                 </div>
                                 <div class="flex items-center gap-2 flex-shrink-0">
                                     <a href="<?= Security::e($cmp['registration_url']) ?>" target="_blank" rel="noopener noreferrer" 
-                                       class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition inline-flex items-center gap-1.5">
+                                       class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-sm">
                                         <span>Buka Panduan</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                     </a>
@@ -232,7 +232,7 @@ declare(strict_types=1);
                                 </div>
                                 <div class="flex items-center gap-2 flex-shrink-0">
                                     <a href="<?= Security::e($sch['registration_link']) ?>" target="_blank" rel="noopener noreferrer" 
-                                       class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition inline-flex items-center gap-1.5">
+                                       class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-sm">
                                         <span>Daftar Beasiswa</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                     </a>

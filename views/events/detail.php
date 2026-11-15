@@ -194,7 +194,7 @@ $isFree = ($price <= 0);
 
                     <!-- Progress Bar Minimalis -->
                     <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                        <div class="h-full rounded-full transition-all <?= $isFull ? 'bg-rose-500' : 'bg-slate-900' ?>" style="width: <?= $percentage ?>%"></div>
+                        <div class="h-full rounded-full transition-all <?= $isFull ? 'bg-rose-500' : 'bg-[#2d3e50]' ?>" style="width: <?= $percentage ?>%"></div>
                     </div>
                 </div>
 
@@ -205,7 +205,7 @@ $isFree = ($price <= 0);
                         <h4 class="text-xs font-bold text-emerald-900">Anda Sudah Terdaftar</h4>
                         <p class="text-[11px] text-emerald-700 mt-0.5">Kode Tiket: <?= Security::e($userRegistration['ticket_code'] ?? '') ?></p>
                         <a href="<?= BASE_URL ?>/index.php?page=event-ticket&id=<?= $userRegistration['id'] ?>" 
-                           class="mt-3 w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium rounded-lg block transition">
+                           class="mt-3 w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg block transition shadow-sm">
                             Lihat E-Tiket Saya
                         </a>
                     </div>
@@ -219,7 +219,7 @@ $isFree = ($price <= 0);
                     </p>
                 <?php else: ?>
                     <a href="<?= BASE_URL ?>/index.php?page=event-register&id=<?= $event['id'] ?>" 
-                       class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm">
+                       class="w-full py-3 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm">
                         Daftar Sekarang
                     </a>
                     <p class="text-[11px] text-slate-400 text-center mt-2">

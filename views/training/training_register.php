@@ -5,7 +5,8 @@ declare(strict_types=1);
  * ============================================================================
  * CAMPUS CONNECT - UI-33: FORMULIR PENDAFTARAN PELATIHAN
  * ============================================================================
- * Formulir konfirmasi kepesertaan kelas pelatihan dan workshop bersertifikat.
+ * Formulir konfirmasi kepesertaan kelas pelatihan dan workshop bersertifikat UTM.
+ * Standar Desain: Dicoding Dark Slate (#2d3e50), form bersih dan tegas.
  */
 
 $startDate = strtotime($training['start_date']);
@@ -24,18 +25,22 @@ $endDate = strtotime($training['end_date']);
     <!-- Kotak Formulir Registrasi -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         
-        <!-- Header Formulir -->
-        <div class="bg-slate-900 text-white p-6 sm:p-8">
-            <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-1">
-                Pendaftaran Kelas Bersertifikat
-            </span>
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+        <!-- Header Formulir Dark Slate Dicoding -->
+        <div class="bg-[#2d3e50] text-white p-6 sm:p-8">
+            <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-white/10 px-2 py-0.5 rounded">
+                    Pendaftaran Kelas Bersertifikat
+                </span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-300">Universitas Trunojoyo Madura</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
                 <?= Security::e($training['title']) ?>
             </h1>
-            <p class="text-xs text-slate-400 mt-2 flex items-center gap-3">
-                <span><i class="fa-solid fa-chalkboard-user mr-1"></i><?= Security::e($training['instructor']) ?></span>
+            <p class="text-xs text-slate-300 mt-2 flex flex-wrap items-center gap-3">
+                <span><i class="fa-solid fa-chalkboard-user mr-1.5 text-slate-300"></i><?= Security::e($training['instructor']) ?></span>
                 <span>&bull;</span>
-                <span><i class="fa-regular fa-calendar mr-1"></i><?= date('d M', $startDate) ?> &ndash; <?= date('d M Y', $endDate) ?></span>
+                <span><i class="fa-regular fa-calendar mr-1.5 text-slate-300"></i><?= date('d M', $startDate) ?> s/d <?= date('d M Y', $endDate) ?></span>
             </p>
         </div>
 
@@ -45,10 +50,10 @@ $endDate = strtotime($training['end_date']);
 
             <div class="border-b border-slate-100 pb-4 mb-4">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">
-                    Konfirmasi Data Peserta Mahasiswa
+                    Konfirmasi Data Peserta Mahasiswa UTM
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">
-                    Pastikan informasi akademik berikut telah sesuai untuk penerbitan sertifikat kelulusan.
+                    Pastikan informasi akademik berikut telah sesuai untuk penerbitan e-sertifikat kelulusan.
                 </p>
             </div>
 
@@ -86,7 +91,7 @@ $endDate = strtotime($training['end_date']);
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Program Studi & Fakultas
+                        Program Studi &amp; Fakultas
                     </label>
                     <input type="text" 
                            value="<?= Security::e(($profile['prodi'] ?? '-') . ' / ' . ($profile['fakultas'] ?? '-')) ?>" 
@@ -98,7 +103,7 @@ $endDate = strtotime($training['end_date']);
             <!-- Komitmen Kehadiran -->
             <div class="pt-2">
                 <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" required class="mt-1 w-4 h-4 rounded text-slate-900 border-slate-300 focus:ring-slate-900">
+                    <input type="checkbox" required class="mt-1 w-4 h-4 rounded text-[#2d3e50] border-slate-300 focus:ring-[#2d3e50]/20">
                     <span class="text-xs text-slate-600 leading-relaxed">
                         Saya bersedia mengikuti seluruh sesi pelatihan secara disiplin, mengerjakan penugasan instruktur, dan menjaga standar presensi minimal 80% untuk syarat kelulusan sertifikasi.
                     </span>
@@ -108,11 +113,11 @@ $endDate = strtotime($training['end_date']);
             <!-- Tombol Aksi -->
             <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
                 <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= $training['id'] ?>" 
-                   class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
+                   class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs">
                     Batal
                 </a>
                 <button type="submit" 
-                        class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                        class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-check text-slate-300"></i>
                     <span>Daftarkan Diri Sekarang</span>
                 </button>

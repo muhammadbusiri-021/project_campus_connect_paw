@@ -2,42 +2,46 @@
 declare(strict_types=1);
 
 /**
- * UI-48: Panduan Berkas & Checklist Verifikasi Beasiswa
- * Modul 5: Riadi (Forum Komunitas & Beasiswa)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-48: PANDUAN BERKAS & CHECKLIST VERIFIKASI BEASISWA
+ * ============================================================================
+ * Modul 5: Riadi Santoso (Forum Komunitas & Beasiswa)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-graduation-cap"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-graduation-cap text-slate-400"></i>
             <span>Direktori Beasiswa</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Panduan & Checklist Berkas</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Panduan &amp; Checklist Berkas</span>
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8">
+    <div class="mb-8 border-b border-slate-200/80 pb-6">
         <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 rounded">
                 Standar Kelengkapan
             </span>
-            <span class="text-xs text-slate-400">Modul 5 &bull; UI-48</span>
+            <span class="text-xs text-slate-400">&bull;</span>
+            <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Panduan & Checklist Berkas Beasiswa
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Panduan &amp; Checklist Berkas Beasiswa
         </h1>
-        <p class="text-sm text-slate-500 mt-1">
-            Panduan verifikasi administrasi, syarat berkas standar, dan format surat resmi kemahasiswaan
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Panduan verifikasi administrasi, syarat berkas standar, dan format surat resmi kemahasiswaan Universitas Trunojoyo Madura.
         </p>
     </div>
 
     <?php if (!empty($scholarship)): ?>
         <div class="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-[#2d3e50] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
                     <i class="fa-solid fa-bookmark"></i>
                 </div>
                 <div>
@@ -46,8 +50,8 @@ declare(strict_types=1);
                 </div>
             </div>
             <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$scholarship['id'] ?>" 
-               class="px-3.5 py-1.5 bg-white text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-lg text-xs font-semibold transition whitespace-nowrap">
-                Lihat Detail Program &rarr;
+               class="px-3.5 py-1.5 bg-white text-[#2d3e50] hover:bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold transition whitespace-nowrap shadow-xs">
+                Lihat Detail Program
             </a>
         </div>
     <?php endif; ?>
@@ -63,21 +67,21 @@ declare(strict_types=1);
                 </div>
                 <h2 class="text-base font-bold text-slate-900">1. Dokumen Identitas</h2>
                 <p class="text-xs text-slate-500 mt-1 mb-4">
-                    Berkas dasar verifikasi status kependudukan dan status kemahasiswaan aktif.
+                    Berkas dasar verifikasi status kependudukan dan status kemahasiswaan aktif UTM.
                 </p>
 
                 <ul class="space-y-3 text-xs text-slate-600">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-regular fa-square-check text-emerald-600 mt-0.5 text-sm flex-shrink-0"></i>
-                        <span><strong>KTM Aktif:</strong> Kartu Tanda Mahasiswa yang masih berlaku pada semester berjalan.</span>
+                        <span><strong>KTM Aktif:</strong> Kartu Tanda Mahasiswa UTM yang masih berlaku pada semester berjalan.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-regular fa-square-check text-emerald-600 mt-0.5 text-sm flex-shrink-0"></i>
-                        <span><strong>KTP & KK:</strong> Salinan Kartu Tanda Penduduk dan Kartu Keluarga yang terbaca jelas.</span>
+                        <span><strong>KTP &amp; KK:</strong> Salinan Kartu Tanda Penduduk dan Kartu Keluarga yang terbaca jelas.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-regular fa-square-check text-emerald-600 mt-0.5 text-sm flex-shrink-0"></i>
-                        <span><strong>Pasfoto Terbaru:</strong> Berlatar merah atau biru dengan pakaian kemeja formal rapi.</span>
+                        <span><strong>Pasfoto Terbaru:</strong> Berlatar merah atau biru dengan pakaian kemeja formal almamater.</span>
                     </li>
                 </ul>
             </div>
@@ -94,13 +98,13 @@ declare(strict_types=1);
                 </div>
                 <h2 class="text-base font-bold text-slate-900">2. Berkas Akademik</h2>
                 <p class="text-xs text-slate-500 mt-1 mb-4">
-                    Bukti prestasi akademik dan validasi semester aktif oleh Rektorat.
+                    Bukti prestasi akademik dan validasi semester aktif oleh Rektorat UTM.
                 </p>
 
                 <ul class="space-y-3 text-xs text-slate-600">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-regular fa-square-check text-blue-600 mt-0.5 text-sm flex-shrink-0"></i>
-                        <span><strong>Transkrip Nilai Resmi:</strong> Memuat IPK kumulatif dengan tanda tangan digital Biro Akademik.</span>
+                        <span><strong>Transkrip Nilai Resmi:</strong> Memuat IPK kumulatif dengan legalisasi BAAK Graha Utama UTM.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-regular fa-square-check text-blue-600 mt-0.5 text-sm flex-shrink-0"></i>
@@ -113,7 +117,7 @@ declare(strict_types=1);
                 </ul>
             </div>
             <div class="mt-6 pt-3 border-t border-slate-100 text-[11px] text-slate-400">
-                Pengurusan transkrip legalisir: 1 - 2 hari kerja di BAAK
+                Pengurusan transkrip legalisir: 1 s/d 2 hari kerja di BAAK Graha Utama UTM
             </div>
         </div>
 
@@ -123,9 +127,9 @@ declare(strict_types=1);
                 <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-base mb-4 border border-purple-100">
                     <i class="fa-solid fa-award"></i>
                 </div>
-                <h2 class="text-base font-bold text-slate-900">3. Portofolio & Finansial</h2>
+                <h2 class="text-base font-bold text-slate-900">3. Portofolio &amp; Finansial</h2>
                 <p class="text-xs text-slate-500 mt-1 mb-4">
-                    Dokumen pendukung untuk menambah bobot penilaian komite penyeleksi.
+                    Dokumen pendukung untuk menambah bobot penilaian komite penyeleksi beasiswa.
                 </p>
 
                 <ul class="space-y-3 text-xs text-slate-600">
@@ -152,32 +156,32 @@ declare(strict_types=1);
     <!-- Unduhan Dokumen Format Resmi -->
     <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-sm mb-8">
         <h2 class="text-base font-bold text-slate-900 mb-1">
-            Format Dokumen Kemahasiswaan Resmi
+            Format Dokumen Kemahasiswaan Resmi UTM
         </h2>
         <p class="text-xs text-slate-500 mb-5">
-            Gunakan format baku resmi berikut untuk mempercepat proses legalisasi di tingkat biro rektorat
+            Gunakan format baku resmi berikut untuk mempercepat proses legalisasi di tingkat biro rektorat Graha Utama
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-4 rounded-lg border border-slate-200 bg-slate-50/60 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#2d3e50] flex items-center justify-center font-bold text-sm">
                         <i class="fa-regular fa-file-word"></i>
                     </div>
                     <div>
                         <h3 class="text-xs font-bold text-slate-900">Format Surat Rekomendasi Dosen</h3>
-                        <p class="text-[11px] text-slate-500">Standar Kemahasiswaan (DOCX &bull; 45 KB)</p>
+                        <p class="text-[11px] text-slate-500">Standar Kemahasiswaan UTM (DOCX &bull; 45 KB)</p>
                     </div>
                 </div>
-                <a href="<?= BASE_URL ?>/index.php?page=help-center" 
-                   class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition">
+                <a href="<?= BASE_URL ?>/index.php?page=help_center" 
+                   class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
                     Unduh Format
                 </a>
             </div>
 
             <div class="p-4 rounded-lg border border-slate-200 bg-slate-50/60 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#2d3e50] flex items-center justify-center font-bold text-sm">
                         <i class="fa-regular fa-file-word"></i>
                     </div>
                     <div>
@@ -185,8 +189,8 @@ declare(strict_types=1);
                         <p class="text-[11px] text-slate-500">Bermeterai Rp 10.000 (DOCX &bull; 38 KB)</p>
                     </div>
                 </div>
-                <a href="<?= BASE_URL ?>/index.php?page=help-center" 
-                   class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition">
+                <a href="<?= BASE_URL ?>/index.php?page=help_center" 
+                   class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
                     Unduh Format
                 </a>
             </div>

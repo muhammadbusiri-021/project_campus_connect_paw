@@ -21,8 +21,11 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
     <div class="max-w-2xl mx-auto space-y-8">
         
         <!-- Header Sambutan Minimalis -->
-        <div class="space-y-2">
-            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+        <div class="space-y-2 text-center sm:text-left">
+            <a href="<?= BASE_URL ?>/index.php" class="inline-block mb-2 focus:outline-none group">
+                <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-12 w-auto object-contain transition group-hover:scale-105">
+            </a>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 block">
                 Langkah Awal Mahasiswa
             </span>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -76,11 +79,11 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
 
             <!-- Tombol Konfirmasi -->
             <div class="pt-4 flex items-center justify-between border-t border-slate-100">
-                <a href="<?= BASE_URL ?>/index.php?page=dashboard" class="text-xs font-medium text-slate-500 hover:text-slate-900 transition">
+                <a href="<?= BASE_URL ?>/index.php?page=dashboard" class="text-xs font-medium text-slate-500 hover:text-[#2d3e50] transition">
                     Lewati Tahap Ini
                 </a>
                 <button type="submit" 
-                        class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm">
+                        class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm">
                     Simpan &amp; Lanjutkan ke Dashboard
                 </button>
             </div>

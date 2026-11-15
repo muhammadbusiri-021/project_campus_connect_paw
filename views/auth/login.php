@@ -19,6 +19,9 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
         
         <!-- Header Identitas Halaman -->
         <div class="text-center">
+            <a href="<?= BASE_URL ?>/index.php" class="inline-block mb-3 focus:outline-none group">
+                <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-12 w-auto mx-auto object-contain transition group-hover:scale-105">
+            </a>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">
                 Masuk ke CampusConnect
             </h1>
@@ -45,7 +48,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            required 
                            autocomplete="username"
                            placeholder="contoh: 230101001 atau user@mhs.kampus.ac.id" 
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Bidang Input: Kata Sandi -->
@@ -54,7 +57,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                         <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                             Kata Sandi
                         </label>
-                        <a href="<?= BASE_URL ?>/index.php?page=forgot_password" class="text-xs text-slate-500 hover:text-slate-900 transition">
+                        <a href="<?= BASE_URL ?>/index.php?page=forgot_password" class="text-xs text-slate-500 hover:text-[#2d3e50] transition">
                             Lupa kata sandi?
                         </a>
                     </div>
@@ -64,13 +67,13 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            required 
                            autocomplete="current-password"
                            placeholder="Masukkan kata sandi Anda" 
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Tombol Submit -->
                 <div class="pt-2">
                     <button type="submit" 
-                            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                            class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-arrow-right-to-bracket text-slate-300 text-xs"></i>
                         <span>Masuk ke Portal</span>
                     </button>

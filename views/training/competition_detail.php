@@ -6,6 +6,7 @@ declare(strict_types=1);
  * CAMPUS CONNECT - UI-37: RINCIAN KOMPETISI & RULEBOOK
  * ============================================================================
  * Panduan lengkap teknis perlombaan, syarat proposal, dan tautan registrasi resmi.
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 
 $deadlineTime = strtotime($competition['deadline']);
@@ -21,7 +22,7 @@ $isClosed = ($diffDays < 0);
             Direktori Kompetisi
         </a>
         <i class="fa-solid fa-chevron-right text-[9px] text-slate-300"></i>
-        <span class="text-slate-900 font-medium truncate max-w-md"><?= Security::e($competition['title']) ?></span>
+        <span class="text-slate-900 font-semibold truncate max-w-md"><?= Security::e($competition['title']) ?></span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -31,37 +32,37 @@ $isClosed = ($diffDays < 0);
             
             <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center gap-2 pb-4 mb-4 border-b border-slate-100">
-                    <span class="px-2.5 py-0.5 text-xs font-semibold rounded uppercase bg-amber-50 text-amber-700 border border-amber-200">
+                    <span class="px-2.5 py-0.5 text-xs font-bold rounded uppercase bg-amber-50 text-amber-700 border border-amber-200">
                         Divisi: <?= Security::e($competition['category']) ?>
                     </span>
                     <span class="text-slate-300">&bull;</span>
                     <span class="text-xs text-slate-500">
-                        Ajang Prestasi Mahasiswa
+                        Ajang Prestasi Mahasiswa UTM
                     </span>
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
                     <?= Security::e($competition['title']) ?>
                 </h1>
 
                 <!-- Kotak Penyelenggara & Tenggat Waktu -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700">
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center flex-shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 shadow-xs">
                             <i class="fa-solid fa-building-columns text-sm"></i>
                         </div>
                         <div>
-                            <span class="text-slate-400 block text-[10px] uppercase font-semibold">Institusi Penyelenggara</span>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Institusi Penyelenggara</span>
                             <span class="font-bold text-slate-900 text-sm"><?= Security::e($competition['organizer']) ?></span>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center flex-shrink-0">
+                        <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 shadow-xs">
                             <i class="fa-regular fa-clock text-sm"></i>
                         </div>
                         <div>
-                            <span class="text-slate-400 block text-[10px] uppercase font-semibold">Batas Akhir Proposal</span>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Batas Akhir Proposal</span>
                             <span class="font-bold <?= $isClosed ? 'text-rose-600' : 'text-slate-900' ?> text-sm">
                                 <?= date('l, d F Y', $deadlineTime) ?>
                             </span>
@@ -72,8 +73,8 @@ $isClosed = ($diffDays < 0);
 
                 <!-- Deskripsi & Petunjuk Teknis -->
                 <div class="mt-8 space-y-4">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 pb-2 border-b border-slate-100">
-                        Informasi Teknis & Ketentuan Proposal
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 pb-2 border-b border-slate-100">
+                        Informasi Teknis &amp; Ketentuan Proposal
                     </h2>
                     <div class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                         <?= Security::e($competition['description']) ?>
@@ -82,7 +83,7 @@ $isClosed = ($diffDays < 0);
 
                 <!-- Buku Panduan / Rulebook -->
                 <div class="mt-8 pt-6 border-t border-slate-100">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
                         Buku Panduan Resmi (Rulebook)
                     </h2>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
@@ -96,7 +97,7 @@ $isClosed = ($diffDays < 0);
                         <a href="<?= Security::e($competition['rulebook_url']) ?>" 
                            target="_blank" 
                            rel="noopener noreferrer" 
-                           class="px-3.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 flex-shrink-0">
+                           class="px-3.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 flex-shrink-0 shadow-xs">
                             <span>Unduh Panduan</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
@@ -112,7 +113,7 @@ $isClosed = ($diffDays < 0);
             
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm sticky top-24">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 pb-3 mb-4 border-b border-slate-100">
-                    Pendaftaran Delegasi
+                    Pendaftaran Delegasi Mahasiswa
                 </h3>
 
                 <!-- Indikator Waktu Mundur -->
@@ -130,12 +131,12 @@ $isClosed = ($diffDays < 0);
                     <a href="<?= Security::e($competition['registration_url']) ?>" 
                        target="_blank" 
                        rel="noopener noreferrer" 
-                       class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm inline-flex items-center justify-center gap-2">
+                       class="w-full py-3 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm inline-flex items-center justify-center gap-2">
                         <span>Buka Portal Pendaftaran</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </a>
-                    <p class="text-[11px] text-slate-400 text-center mt-2">
-                        Tautan resmi menuju sistem registrasi penyelenggara lomba.
+                    <p class="text-[11px] text-slate-400 text-center mt-2 leading-relaxed">
+                        Tautan resmi menuju sistem registrasi panitia penyelenggara lomba.
                     </p>
                 <?php else: ?>
                     <button disabled 
@@ -152,7 +153,7 @@ $isClosed = ($diffDays < 0);
                         <input type="hidden" name="item_id" value="<?= (int)$competition['id'] ?>">
                         <input type="hidden" name="redirect_url" value="<?= BASE_URL ?>/index.php?page=competition-detail&id=<?= (int)$competition['id'] ?>">
                         <button type="submit" 
-                                class="w-full py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition inline-flex items-center justify-center gap-2">
+                                class="w-full py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center justify-center gap-2 shadow-xs">
                             <i class="<?= $isBookmarked ? 'fa-solid text-amber-500' : 'fa-regular' ?> fa-bookmark"></i>
                             <span><?= $isBookmarked ? 'Hapus dari Simpanan' : 'Simpan ke Favorit' ?></span>
                         </button>

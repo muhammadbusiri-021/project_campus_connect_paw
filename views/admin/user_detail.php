@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * UI-53: Rincian Profil Mahasiswa & Riwayat Aktivitas
+ * UI-60: Rincian Profil Mahasiswa & Riwayat Aktivitas
  * Modul 6: Lead / Aku (Admin Dashboard & Control)
  */
 
@@ -29,22 +29,22 @@ $targetUser = $targetUser ?? $user;
     <!-- Header Profil -->
     <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xl flex-shrink-0 shadow-sm">
+            <div class="w-14 h-14 rounded-full bg-[#2d3e50] text-white flex items-center justify-center font-bold text-xl flex-shrink-0 shadow-sm">
                 <?= strtoupper(substr($targetUser['name'], 0, 1)) ?>
             </div>
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-full">
                         Rincian Akun
                     </span>
-                    <span class="text-xs text-slate-400">Modul 6 &bull; UI-53</span>
+                    <span class="text-xs text-slate-400">Modul 6 &bull; UI-60</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
                         <?= Security::e($targetUser['name']) ?>
                     </h1>
                     <?php if ($targetUser['role'] === 'admin'): ?>
-                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-900 text-white rounded uppercase tracking-wider">
+                        <span class="px-2 py-0.5 text-[10px] font-bold bg-[#2d3e50] text-white rounded uppercase tracking-wider">
                             Admin
                         </span>
                     <?php endif; ?>
@@ -56,7 +56,7 @@ $targetUser = $targetUser ?? $user;
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=admin-users" 
-           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 self-start sm:self-auto">
+           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2 self-start sm:self-auto">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Kembali ke Daftar Pengguna</span>
         </a>
@@ -70,7 +70,7 @@ $targetUser = $targetUser ?? $user;
             
             <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 pb-3 border-b border-slate-100">
-                    Biodata Akademik
+                    Biodata Akademik Mahasiswa
                 </h2>
                 
                 <div class="mt-4 space-y-3.5 text-xs">
@@ -81,7 +81,7 @@ $targetUser = $targetUser ?? $user;
 
                     <div>
                         <span class="text-slate-400 block mb-0.5">Fakultas</span>
-                        <span class="font-semibold text-slate-800"><?= Security::e($targetUser['fakultas'] ?? 'Rektorat') ?></span>
+                        <span class="font-semibold text-slate-800"><?= Security::e($targetUser['fakultas'] ?? 'Universitas Trunojoyo Madura') ?></span>
                     </div>
 
                     <div>
@@ -134,7 +134,7 @@ $targetUser = $targetUser ?? $user;
                                 Status Baru
                             </label>
                             <select id="status" name="status" 
-                                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                                 <option value="active" <?= $targetUser['status'] === 'active' ? 'selected' : '' ?>>Aktif (Dapat mengakses seluruh portal)</option>
                                 <option value="inactive" <?= $targetUser['status'] === 'inactive' ? 'selected' : '' ?>>Nonaktif (Blokir akses sementara)</option>
                                 <option value="pending" <?= $targetUser['status'] === 'pending' ? 'selected' : '' ?>>Pending (Menunggu verifikasi)</option>
@@ -142,7 +142,7 @@ $targetUser = $targetUser ?? $user;
                         </div>
 
                         <button type="submit" 
-                                class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                                class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                             Simpan Perubahan Status
                         </button>
                     </form>
@@ -172,7 +172,7 @@ $targetUser = $targetUser ?? $user;
                                         Tiket: <code><?= Security::e($eh['ticket_code']) ?></code> &bull; Jadwal: <?= date('d M Y', strtotime($eh['start_date'])) ?>
                                     </p>
                                 </div>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded <?= $eh['status'] === 'attended' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-blue-50 text-blue-700 border border-blue-200' ?>">
+                                <span class="px-2 py-0.5 text-[10px] font-bold rounded <?= $eh['status'] === 'attended' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200' ?>">
                                     <?= $eh['status'] === 'attended' ? 'Hadir' : 'Terdaftar' ?>
                                 </span>
                             </div>
@@ -202,7 +202,7 @@ $targetUser = $targetUser ?? $user;
                                         Instruktur: <?= Security::e($th['instructor']) ?> &bull; Tanggal: <?= date('d M Y', strtotime($th['start_date'])) ?>
                                     </p>
                                 </div>
-                                <span class="px-2 py-0.5 text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200 rounded">
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded">
                                     <?= Security::e($th['status']) ?>
                                 </span>
                             </div>
@@ -228,7 +228,7 @@ $targetUser = $targetUser ?? $user;
                             <div class="p-4 hover:bg-slate-50 transition flex items-center justify-between gap-3 text-xs">
                                 <div>
                                     <h3 class="font-bold text-slate-900">
-                                        <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$fh['id'] ?>" class="hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$fh['id'] ?>" class="hover:text-[#2d3e50] transition">
                                             <?= Security::e($fh['title']) ?>
                                         </a>
                                     </h3>

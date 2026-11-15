@@ -69,7 +69,7 @@ $currentText = $existingReview['review_text'] ?? '';
                           rows="4" 
                           required 
                           placeholder="Bagikan pengalaman Anda mengenai kualitas materi, kejelasan narasumber, dan fasilitas kegiatan..."
-                          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none leading-relaxed transition"><?= Security::e($currentText) ?></textarea>
+                          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none leading-relaxed transition"><?= Security::e($currentText) ?></textarea>
                 <p class="text-[11px] text-slate-400 mt-1">
                     Ulasan Anda akan dipublikasikan secara transparan untuk membantu mahasiswa lain mengevaluasi kegiatan serupa.
                 </p>
@@ -82,7 +82,7 @@ $currentText = $existingReview['review_text'] ?? '';
                     Batal
                 </a>
                 <button type="submit" 
-                        class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                        class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-paper-plane text-slate-300 text-xs"></i>
                     <span>Kirim Ulasan</span>
                 </button>

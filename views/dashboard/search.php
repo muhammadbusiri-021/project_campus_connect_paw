@@ -31,9 +31,9 @@ declare(strict_types=1);
                        required 
                        placeholder="Ketik kata kunci kegiatan, pemateri, topik teknologi, beasiswa..." 
                        autofocus
-                       class="w-full pl-12 pr-28 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+                       class="w-full pl-12 pr-28 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 <button type="submit" 
-                        class="absolute right-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm">
+                        class="absolute right-2 px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs sm:text-sm font-semibold rounded-lg transition shadow-sm">
                     Cari
                 </button>
             </div>
@@ -44,31 +44,31 @@ declare(strict_types=1);
                     <span class="text-slate-400 mr-1 font-medium">Kategori:</span>
                     <label class="cursor-pointer">
                         <input type="radio" name="type" value="all" checked class="peer sr-only">
-                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 text-slate-600 transition inline-block">
+                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-[#2d3e50] peer-checked:text-white peer-checked:border-[#2d3e50] text-slate-600 transition inline-block">
                             Semua
                         </span>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="type" value="event" class="peer sr-only">
-                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 text-slate-600 transition inline-block">
+                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-[#2d3e50] peer-checked:text-white peer-checked:border-[#2d3e50] text-slate-600 transition inline-block">
                             Event Kampus
                         </span>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="type" value="training" class="peer sr-only">
-                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 text-slate-600 transition inline-block">
+                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-[#2d3e50] peer-checked:text-white peer-checked:border-[#2d3e50] text-slate-600 transition inline-block">
                             Pelatihan
                         </span>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="type" value="competition" class="peer sr-only">
-                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 text-slate-600 transition inline-block">
+                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-[#2d3e50] peer-checked:text-white peer-checked:border-[#2d3e50] text-slate-600 transition inline-block">
                             Kompetisi
                         </span>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="type" value="scholarship" class="peer sr-only">
-                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 text-slate-600 transition inline-block">
+                        <span class="px-3 py-1 rounded-full border border-slate-200 peer-checked:bg-[#2d3e50] peer-checked:text-white peer-checked:border-[#2d3e50] text-slate-600 transition inline-block">
                             Beasiswa
                         </span>
                     </label>

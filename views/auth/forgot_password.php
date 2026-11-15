@@ -23,6 +23,9 @@ unset($_SESSION['demo_reset_link']);
         
         <!-- Header Identitas Halaman -->
         <div class="text-center">
+            <a href="<?= BASE_URL ?>/index.php" class="inline-block mb-3 focus:outline-none group">
+                <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-12 w-auto mx-auto object-contain transition group-hover:scale-105">
+            </a>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">
                 Pemulihan Kata Sandi
             </h1>
@@ -67,13 +70,13 @@ unset($_SESSION['demo_reset_link']);
                            required 
                            autocomplete="email"
                            placeholder="contoh: user@mhs.kampus.ac.id atau admin@kampus.ac.id" 
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Tombol Submit -->
                 <div class="pt-2">
                     <button type="submit" 
-                            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                            class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-paper-plane text-slate-300 text-xs"></i>
                         <span>Kirim Tautan Pemulihan</span>
                     </button>
@@ -83,7 +86,7 @@ unset($_SESSION['demo_reset_link']);
 
         <!-- Tautan Kembali ke Login -->
         <div class="text-center text-xs text-slate-500">
-            <a href="<?= BASE_URL ?>/index.php?page=login" class="font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1.5">
+            <a href="<?= BASE_URL ?>/index.php?page=login" class="font-medium text-slate-700 hover:text-[#2d3e50] inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-left text-[10px]"></i>
                 <span>Kembali ke Halaman Masuk</span>
             </a>

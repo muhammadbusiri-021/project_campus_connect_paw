@@ -13,7 +13,7 @@ declare(strict_types=1);
     <!-- Header Kategori -->
     <div class="pb-6 mb-8 border-b border-slate-200">
         <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs text-slate-500 hover:text-slate-900 transition inline-flex items-center gap-1 mb-2">
-            &larr; Kembali ke Katalog Kegiatan
+            Kembali ke Katalog Kegiatan
         </a>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Rumpun Kategori Kegiatan
@@ -32,7 +32,7 @@ declare(strict_types=1);
             <a href="<?= BASE_URL ?>/index.php?page=events&category=<?= $cat['id'] ?>" 
                class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg mb-4 group-hover:bg-slate-900 group-hover:text-white transition">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg mb-4 group-hover:bg-[#2d3e50] group-hover:text-white transition">
                         <i class="fa-solid <?= Security::e($iconClass) ?>"></i>
                     </div>
 
@@ -47,9 +47,7 @@ declare(strict_types=1);
 
                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span class="text-slate-500 font-medium"><?= $count ?> Kegiatan Aktif</span>
-                    <span class="text-slate-900 font-semibold group-hover:translate-x-1 transition-transform inline-block">
-                        &rarr;
-                    </span>
+                    <span class="text-slate-900 font-semibold text-xs">Lihat Kategori</span>
                 </div>
             </a>
         <?php endforeach; ?>

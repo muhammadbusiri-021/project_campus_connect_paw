@@ -112,12 +112,12 @@ declare(strict_types=1);
                                 </a>
                             <?php elseif ($type === 'competition'): ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=training" 
-                                   class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                                   class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                                     Katalog Lomba
                                 </a>
                             <?php elseif ($type === 'scholarship'): ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                                   class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                                   class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                                     Info Beasiswa
                                 </a>
                             <?php endif; ?>

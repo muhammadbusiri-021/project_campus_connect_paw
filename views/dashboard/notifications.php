@@ -36,15 +36,15 @@ declare(strict_types=1);
     <!-- Filter Tab Notifikasi -->
     <div class="flex items-center gap-2 mb-6 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=notifications&filter=all" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'all' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'all' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Semua (<?= count($notifications) ?>)
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=notifications&filter=unread" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'unread' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'unread' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Belum Dibaca (<?= $unreadCount ?>)
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=notifications&filter=read" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'read' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'read' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Sudah Dibaca
         </a>
     </div>
@@ -79,7 +79,7 @@ declare(strict_types=1);
                             <div class="mt-3 flex items-center gap-3">
                                 <a href="<?= BASE_URL ?>/index.php?page=notification_detail&id=<?= $n['id'] ?>" 
                                    class="text-xs font-semibold text-slate-900 hover:underline">
-                                    Baca Lengkap &rarr;
+                                    Baca Lengkap
                                 </a>
                                 <?php if (!empty($n['link_url'])): ?>
                                     <span class="text-slate-300">&bull;</span>

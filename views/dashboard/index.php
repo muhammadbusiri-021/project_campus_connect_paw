@@ -10,102 +10,91 @@ declare(strict_types=1);
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
-    <!-- Header Dashboard Mahasiswa -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 mb-8 border-b border-slate-200 gap-4">
-        <div>
-            <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    Mahasiswa Aktif
-                </span>
-                <span class="text-xs text-slate-400">&bull;</span>
-                <span class="text-xs text-slate-500 font-mono">NIM: <?= Security::e($user['nim'] ?? '-') ?></span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Selamat Datang, <?= Security::e($user['name'] ?? 'Mahasiswa') ?>
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                Pantau seluruh agenda akademik, pelatihan bersertifikat, dan riwayat presensi kegiatan Anda.
-            </p>
+    <!-- 1. GREETING HERO BANNER ALA DICODING INDONESIA -->
+    <div class="bg-[#2d3e50] text-white rounded-2xl p-6 sm:p-8 shadow-sm mb-8 relative overflow-hidden">
+        <!-- Ornamen Halus Latar Belakang -->
+        <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl pointer-events-none select-none">
+            <i class="fa-solid fa-graduation-cap"></i>
         </div>
 
-        <!-- Tombol Aksi Cepat Header -->
-        <div class="flex items-center gap-2">
-            <a href="<?= BASE_URL ?>/index.php?page=search" 
-               class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition inline-flex items-center gap-2">
-                <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-                <span>Cari Kegiatan</span>
-            </a>
-            <a href="<?= BASE_URL ?>/index.php?page=calendar" 
-               class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-slate-300"></i>
-                <span>Kalender Saya</span>
-            </a>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-white/15">
+            <!-- Info Profil & Sambutan -->
+            <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-xl font-extrabold text-white flex-shrink-0 shadow-inner">
+                    <?= strtoupper(substr($user['name'] ?? 'M', 0, 1)) ?>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            Mahasiswa Aktif
+                        </span>
+                        <span class="text-xs text-slate-300">&bull;</span>
+                        <span class="text-xs text-slate-300 font-mono">NIM: <?= Security::e($user['nim'] ?? '-') ?></span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        Selamat Datang, <?= Security::e($user['name'] ?? 'Mahasiswa') ?>!
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-xl leading-relaxed">
+                        Pantau seluruh agenda akademik, pelatihan bersertifikat, dan riwayat presensi kegiatan Anda dalam satu portal terpadu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Cepat Header -->
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <a href="<?= BASE_URL ?>/index.php?page=search" 
+                   class="px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    <span>Cari Kegiatan</span>
+                </a>
+                <a href="<?= BASE_URL ?>/index.php?page=calendar" 
+                   class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#2d3e50] text-xs font-bold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-days text-xs"></i>
+                    <span>Kalender Saya</span>
+                </a>
+            </div>
         </div>
-    </div>
 
-    <!-- 4 Kartu Metrik Aktivitas Mahasiswa -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
-        
-        <!-- Metrik 1: Event Terdaftar -->
-        <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=event" 
-           class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 hover:shadow-sm transition block group">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Event Terdaftar</span>
-                <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-ticket"></i>
-                </span>
-            </div>
-            <div class="mt-4 flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-slate-900 tracking-tight"><?= $eventRegCount ?></span>
-                <span class="text-xs text-slate-400">tiket aktif</span>
-            </div>
-        </a>
+        <!-- 4 Kotak Metrik Agregat Personal Cepat -->
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6">
+            
+            <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=event" 
+               class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3.5 transition block group">
+                <span class="text-[11px] text-slate-300 block font-medium">Tiket Acara Aktif</span>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-extrabold text-white tracking-tight"><?= $eventRegCount ?></span>
+                    <span class="text-[11px] text-slate-300">tiket</span>
+                </div>
+            </a>
 
-        <!-- Metrik 2: Pelatihan Diikuti -->
-        <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=training" 
-           class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 hover:shadow-sm transition block group">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Pelatihan Aktif</span>
-                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </span>
-            </div>
-            <div class="mt-4 flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-slate-900 tracking-tight"><?= $trainingRegCount ?></span>
-                <span class="text-xs text-slate-400">program</span>
-            </div>
-        </a>
+            <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=training" 
+               class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3.5 transition block group">
+                <span class="text-[11px] text-slate-300 block font-medium">Pelatihan Diikuti</span>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-extrabold text-white tracking-tight"><?= $trainingRegCount ?></span>
+                    <span class="text-[11px] text-slate-300">kelas</span>
+                </div>
+            </a>
 
-        <!-- Metrik 3: Disimpan / Bookmarks -->
-        <a href="<?= BASE_URL ?>/index.php?page=bookmarks" 
-           class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 hover:shadow-sm transition block group">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Item Disimpan</span>
-                <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-bookmark"></i>
-                </span>
-            </div>
-            <div class="mt-4 flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-slate-900 tracking-tight"><?= $bookmarkCount ?></span>
-                <span class="text-xs text-slate-400">agenda tersimpan</span>
-            </div>
-        </a>
+            <a href="<?= BASE_URL ?>/index.php?page=bookmarks" 
+               class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3.5 transition block group">
+                <span class="text-[11px] text-slate-300 block font-medium">Item Disimpan</span>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-extrabold text-white tracking-tight"><?= $bookmarkCount ?></span>
+                    <span class="text-[11px] text-slate-300">agenda</span>
+                </div>
+            </a>
 
-        <!-- Metrik 4: Notifikasi Belum Dibaca -->
-        <a href="<?= BASE_URL ?>/index.php?page=notifications&filter=unread" 
-           class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 hover:shadow-sm transition block group">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Pemberitahuan</span>
-                <span class="w-8 h-8 rounded-lg <?= $unreadNotifCount > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-500' ?> flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-bell"></i>
-                </span>
-            </div>
-            <div class="mt-4 flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-slate-900 tracking-tight"><?= $unreadNotifCount ?></span>
-                <span class="text-xs text-slate-400"><?= $unreadNotifCount > 0 ? 'perlu ditinjau' : 'sudah terbaca' ?></span>
-            </div>
-        </a>
+            <a href="<?= BASE_URL ?>/index.php?page=notifications&filter=unread" 
+               class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3.5 transition block group">
+                <span class="text-[11px] text-slate-300 block font-medium">Notifikasi Masuk</span>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-extrabold text-white tracking-tight"><?= $unreadNotifCount ?></span>
+                    <span class="text-[11px] text-slate-300"><?= $unreadNotifCount > 0 ? 'belum dibaca' : 'terbaca' ?></span>
+                </div>
+            </a>
 
+        </div>
     </div>
 
     <!-- Grid Konten Utama: 2 Kolom -->
@@ -122,7 +111,7 @@ declare(strict_types=1);
                         <p class="text-xs text-slate-500 mt-0.5">Kegiatan dan kelas pelatihan yang telah Anda konfirmasi</p>
                     </div>
                     <a href="<?= BASE_URL ?>/index.php?page=my_activities" class="text-xs font-medium text-slate-700 hover:text-slate-900 transition">
-                        Semua Aktivitas &rarr;
+                        Semua Aktivitas
                     </a>
                 </div>
 
@@ -183,7 +172,7 @@ declare(strict_types=1);
                             </div>
                             <p class="text-xs text-slate-500 font-medium">Belum ada agenda terdaftar dalam waktu dekat.</p>
                             <a href="<?= BASE_URL ?>/index.php?page=events" class="inline-block mt-3 text-xs font-semibold text-slate-900 hover:underline">
-                                Jelajahi Acara Kampus &rarr;
+                                Jelajahi Acara Kampus
                             </a>
                         </div>
                     <?php endif; ?>
@@ -198,7 +187,7 @@ declare(strict_types=1);
                         <p class="text-xs text-slate-500 mt-0.5">Kegiatan terverifikasi resmi oleh Biro Kemahasiswaan</p>
                     </div>
                     <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-medium text-slate-700 hover:text-slate-900 transition">
-                        Katalog Lengkap &rarr;
+                        Katalog Lengkap
                     </a>
                 </div>
 
@@ -242,7 +231,7 @@ declare(strict_types=1);
                                     </form>
 
                                     <a href="<?= BASE_URL ?>/index.php?page=events" 
-                                       class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                                       class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e293b] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                                         Daftar Acara
                                     </a>
                                 </div>
@@ -301,7 +290,7 @@ declare(strict_types=1);
                         Notifikasi Terkini
                     </h3>
                     <a href="<?= BASE_URL ?>/index.php?page=notifications" class="text-xs text-slate-500 hover:text-slate-900 transition">
-                        Lihat Semua &rarr;
+                        Lihat Semua
                     </a>
                 </div>
 
@@ -334,23 +323,23 @@ declare(strict_types=1);
                 </div>
             </div>
 
-            <!-- Kartu Status Profil Ringkas -->
-            <div class="bg-slate-900 text-white rounded-xl p-5 shadow-sm">
+            <!-- Kartu Status Profil Ringkas ala Dicoding -->
+            <div class="bg-[#2d3e50] text-white rounded-xl p-5 shadow-sm">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-white text-sm">
+                    <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center font-bold text-white text-sm">
                         <?= strtoupper(substr($user['name'] ?? 'M', 0, 1)) ?>
                     </div>
                     <div class="min-w-0 flex-1">
                         <h4 class="text-sm font-semibold truncate"><?= Security::e($user['name'] ?? '') ?></h4>
-                        <p class="text-xs text-slate-400 truncate"><?= Security::e($user['email'] ?? '') ?></p>
+                        <p class="text-xs text-slate-300 truncate"><?= Security::e($user['email'] ?? '') ?></p>
                     </div>
                 </div>
-                <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-                    <span class="text-slate-400">Verifikasi Akun</span>
-                    <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terverifikasi</span>
+                <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+                    <span class="text-slate-300">Verifikasi Akun</span>
+                    <span class="text-emerald-300 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terverifikasi</span>
                 </div>
                 <a href="<?= BASE_URL ?>/index.php?page=profile" 
-                   class="mt-4 w-full py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg text-center block transition">
+                   class="mt-4 w-full py-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold rounded-lg text-center block transition">
                     Kelola Profil Saya
                 </a>
             </div>

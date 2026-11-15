@@ -12,14 +12,26 @@ declare(strict_types=1);
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             
-            <!-- Kolom 1: Profil Aplikasi Minimalis -->
+            <!-- Kolom 1: Profil Kampus & Logo Resmi -->
             <div class="md:col-span-2 space-y-3">
-                <span class="text-base font-bold text-slate-900 tracking-tight block">
-                    CampusConnect
-                </span>
+                <div class="flex items-center gap-2.5">
+                    <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-8 w-auto object-contain">
+                    <div class="flex flex-col">
+                        <span class="text-base font-extrabold text-slate-900 tracking-tight leading-none">
+                            CampusConnect
+                        </span>
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
+                            Universitas Trunojoyo Madura
+                        </span>
+                    </div>
+                </div>
                 <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
-                    Platform sentralisasi kegiatan kemahasiswaan, agenda akademik, pelatihan bersertifikat, dan direktori kompetisi kampus.
+                    Platform ekosistem kemahasiswaan terpadu Universitas Trunojoyo Madura (UTM). Menghubungkan seluruh civitas akademika dari 7 fakultas dalam agenda kegiatan, pelatihan bersertifikat, dan direktori kompetisi kampus.
                 </p>
+                <div class="pt-1 text-[11px] text-slate-400 space-y-1">
+                    <p><i class="fa-solid fa-location-dot mr-1.5 text-slate-400"></i> Jl. Raya Telang, PO. Box 2 Kamal, Bangkalan, Madura, Jawa Timur 69162</p>
+                    <p><i class="fa-solid fa-envelope mr-1.5 text-slate-400"></i> kemahasiswaan@trunojoyo.ac.id</p>
+                </div>
             </div>
 
             <!-- Kolom 2: Navigasi Modul (Murni Teks) -->
@@ -84,10 +96,10 @@ declare(strict_types=1);
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
             <p>
-                &copy; <?= date('Y') ?> CampusConnect. Hak cipta dilindungi.
+                &copy; <?= date('Y') ?> CampusConnect Universitas Trunojoyo Madura. Hak cipta dilindungi.
             </p>
             <p class="text-[11px] text-slate-400">
-                Portal Kegiatan & Akademik Mahasiswa
+                Portal Ekosistem Kemahasiswaan &amp; Prestasi UTM
             </p>
         </div>
     </div>

@@ -12,7 +12,7 @@ declare(strict_types=1);
     
     <div class="text-center max-w-xl mx-auto mb-8">
         <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs text-slate-500 hover:text-slate-900 transition inline-flex items-center gap-1 mb-2">
-            &larr; Kembali ke Katalog Kegiatan
+            Kembali ke Katalog Kegiatan
         </a>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Pencarian Kegiatan Kampus
@@ -34,9 +34,9 @@ declare(strict_types=1);
                        required 
                        placeholder="Cari judul seminar, narasumber, atau gedung..." 
                        autofocus
-                       class="w-full pl-12 pr-28 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+                       class="w-full pl-12 pr-28 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 <button type="submit" 
-                        class="absolute right-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm">
+                        class="absolute right-2 px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs sm:text-sm font-semibold rounded-lg transition shadow-sm">
                     Cari Event
                 </button>
             </div>
@@ -44,7 +44,7 @@ declare(strict_types=1);
             <!-- Filter Rumpun Kategori -->
             <div class="flex flex-wrap items-center gap-2 pt-2 text-xs">
                 <span class="text-slate-400 font-medium mr-1">Filter Kategori:</span>
-                <select name="category" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 outline-none focus:ring-2 focus:ring-slate-900">
+                <select name="category" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 outline-none focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50]">
                     <option value="">Semua Kategori</option>
                     <?php foreach ($categories as $c): ?>
                         <option value="<?= $c['id'] ?>"><?= Security::e($c['name']) ?></option>

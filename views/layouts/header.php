@@ -20,6 +20,7 @@ $pageTitle = $pageTitle ?? 'Portal Terpadu Mahasiswa & Akademik';
     
     <title><?= Security::e($pageTitle) ?> | <?= Security::e(APP_NAME) ?></title>
     <meta name="description" content="<?= Security::e(APP_TAGLINE) ?>">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/img/logo_campus_connect.png">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +40,13 @@ $pageTitle = $pageTitle ?? 'Portal Terpadu Mahasiswa & Akademik';
                         sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                     },
                     colors: {
+                        dicoding: {
+                            dark: '#2d3e50',
+                            navy: '#1e293b',
+                            blue: '#0056b3',
+                            accent: '#2563eb',
+                            surface: '#f8fafc',
+                        },
                         brand: {
                             50:  '#eff6ff',
                             100: '#dbeafe',

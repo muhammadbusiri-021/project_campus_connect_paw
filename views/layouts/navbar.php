@@ -5,10 +5,10 @@ declare(strict_types=1);
  * ============================================================================
  * CAMPUS CONNECT - MASTER STICKY NAVBAR (Symmetrical Pill Navigation)
  * ============================================================================
- * Tata letak 3 zona simetris berbasis Flexbox:
- * 1. Zona Kiri  : w-48 (Logo CampusConnect tegas & minimalis)
- * 2. Zona Tengah: flex-1 flex justify-center (Pill Navigation modern di tengah)
- * 3. Zona Kanan : w-48 flex justify-end (Aksi Masuk / Daftar Akun / Profil)
+ * Tata letak 3 zona simetris berbasis Flexbox ala Dicoding Indonesia:
+ * 1. Zona Kiri  : Brand Logo & Emblem Resmi UTM (flex-shrink-0)
+ * 2. Zona Tengah: Pill Navigation modern terpusat, ringkas & bebas tabrakan
+ * 3. Zona Kanan : Aksi Pencarian, Notifikasi & Dropdown Profil
  */
 
 $isAuth      = Auth::check();
@@ -16,119 +16,157 @@ $isAdmin     = Auth::isAdmin();
 $user        = Auth::user();
 $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dashboard') : 'landing');
 ?>
-<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-100">
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
+        <div class="flex items-center justify-between h-16 gap-3 lg:gap-6">
             
-            <!-- 1. ZONA KIRI: Brand Logo (Lebar tetap w-48 untuk simetri visual) -->
-            <div class="w-48 flex items-center">
+            <!-- 1. ZONA KIRI: Brand Logo & Emblem Resmi Campus Connect UTM -->
+            <div class="flex items-center flex-shrink-0">
                 <a href="<?= BASE_URL ?>/index.php?page=<?= $isAuth ? ($isAdmin ? 'admin-dashboard' : 'dashboard') : 'landing' ?>" 
-                   class="flex items-center gap-2 focus:outline-none">
-                    <span class="text-base font-bold tracking-tight text-slate-900">CampusConnect</span>
+                   class="flex items-center gap-2.5 focus:outline-none group">
+                    <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" 
+                         alt="Campus Connect Logo" 
+                         class="h-8 sm:h-9 w-auto object-contain transition group-hover:scale-105">
+                    <div class="flex flex-col">
+                        <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 leading-none group-hover:text-[#2d3e50] transition">
+                            CampusConnect
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5">
+                            Universitas Trunojoyo Madura
+                        </span>
+                    </div>
                     <?php if ($isAdmin): ?>
-                        <span class="px-1.5 py-0.5 text-[9px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded uppercase tracking-wider">
+                        <span class="px-1.5 py-0.5 text-[9px] font-bold bg-[#2d3e50] text-white rounded uppercase tracking-wider ml-1">
                             Admin
                         </span>
                     <?php endif; ?>
                 </a>
             </div>
 
-            <!-- 2. ZONA TENGAH: Pill Navigation Modern (Tepat di tengah layar, Murni Teks) -->
-            <nav class="hidden md:flex flex-1 justify-center">
-                <div class="flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-full border border-slate-200/60">
+            <!-- 2. ZONA TENGAH: Pill Navigation Ringkas & Elegan (Layar >= lg) -->
+            <nav class="hidden lg:flex flex-1 justify-center min-w-0">
+                <div class="inline-flex items-center gap-0.5 xl:gap-1 bg-slate-100 p-1 rounded-full border border-slate-200/80">
                     <?php if (!$isAuth): ?>
                         <!-- Menu Tamu / Publik -->
                         <a href="<?= BASE_URL ?>/index.php?page=landing" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'landing' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'landing' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Beranda
                         </a>
                         <?php $isEventActive = ($currentPage === 'events' || str_starts_with($currentPage, 'event-') || $currentPage === 'my-events'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=events" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isEventActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isEventActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Event
                         </a>
                         <?php $isTrainingActive = ($currentPage === 'training' || str_starts_with($currentPage, 'training-') || str_starts_with($currentPage, 'competition') || $currentPage === 'competitions' || $currentPage === 'favorites'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=training" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isTrainingActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Pelatihan & Lomba
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Pelatihan
                         </a>
-                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion') || str_starts_with($currentPage, 'scholarship')); ?>
+                        <?php $isScholarshipActive = ($currentPage === 'scholarships' || str_starts_with($currentPage, 'scholarship')); ?>
+                        <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Beasiswa
+                        </a>
+                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isForumActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Forum & Beasiswa
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Forum
                         </a>
 
                     <?php elseif ($isAdmin): ?>
-                        <!-- Menu Panel Administrator -->
+                        <!-- Menu Panel Administrator (Ringkas, Proporsional & Bebas Tabrakan) -->
                         <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-dashboard' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'admin-dashboard' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Ringkasan
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-users" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Pengguna
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-events' || $currentPage === 'admin-event-verification') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Event & Presensi
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-events' || $currentPage === 'admin-event-verification') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Event
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-training" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-training' || $currentPage === 'admin-competitions') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Pelatihan & Lomba
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-training' || $currentPage === 'admin-competitions') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Pelatihan
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'admin-scholarships' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'admin-scholarships' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Beasiswa
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= ($currentPage === 'admin-analytics' || $currentPage === 'admin-reports') ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Analitik & Laporan
+                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-analytics' || $currentPage === 'admin-reports') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Laporan
                         </a>
 
                     <?php else: ?>
                         <!-- Menu Mahasiswa Aktif -->
                         <a href="<?= BASE_URL ?>/index.php?page=dashboard" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $currentPage === 'dashboard' ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'dashboard' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
                             Dashboard
                         </a>
                         <?php $isEventActiveMhs = ($currentPage === 'events' || str_starts_with($currentPage, 'event-') || $currentPage === 'my-events'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=events" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isEventActiveMhs ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Event & Tiket
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isEventActiveMhs ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Event
                         </a>
                         <?php $isTrainingActive = ($currentPage === 'training' || str_starts_with($currentPage, 'training-') || str_starts_with($currentPage, 'competition') || $currentPage === 'competitions' || $currentPage === 'favorites'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=training" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isTrainingActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Pelatihan & Lomba
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Pelatihan
                         </a>
-                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion') || str_starts_with($currentPage, 'scholarship')); ?>
+                        <?php $isScholarshipActive = ($currentPage === 'scholarships' || str_starts_with($currentPage, 'scholarship')); ?>
+                        <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Beasiswa
+                        </a>
+                        <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3.5 py-1.5 text-xs rounded-full transition <?= $isForumActive ? 'font-semibold text-slate-900 bg-white shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
-                            Forum & Beasiswa
+                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                            Forum
                         </a>
                     <?php endif; ?>
                 </div>
             </nav>
 
-            <!-- 3. ZONA KANAN: Aksi & Auth (Lebar seimbang w-48 flex justify-end) -->
-            <div class="w-48 hidden md:flex justify-end items-center gap-3">
+            <!-- 3. ZONA KANAN: Aksi & Auth (Gaya Dicoding Modern & Responsif) -->
+            <div class="hidden lg:flex items-center gap-2.5 flex-shrink-0">
+                <!-- Tombol Cari Cepat ala Dicoding -->
+                <a href="<?= BASE_URL ?>/index.php?page=search" 
+                   class="h-8 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5 text-xs" 
+                   title="Pencarian Global">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    <span class="text-[11px] text-slate-400 hidden xl:inline">Cari...</span>
+                </a>
+
                 <?php if (!$isAuth): ?>
                     <!-- Tombol Masuk Teks Sederhana -->
                     <a href="<?= BASE_URL ?>/index.php?page=login" 
-                       class="text-xs font-medium text-slate-700 hover:text-slate-900 transition">
+                       class="text-xs font-semibold text-slate-700 hover:text-slate-900 transition px-2.5 py-1.5">
                         Masuk
                     </a>
-                    <!-- Tombol Daftar Dark Slate Rounded-full -->
+                    <!-- Tombol Daftar Dark Slate Dicoding -->
                     <a href="<?= BASE_URL ?>/index.php?page=register" 
-                       class="bg-slate-900 hover:bg-slate-800 text-white rounded-full px-3.5 py-1.5 text-xs font-medium transition shadow-sm">
+                       class="bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg px-3.5 py-1.5 text-xs font-semibold transition shadow-sm">
                         Daftar Akun
                     </a>
                 <?php else: ?>
-                    <!-- Dropdown Profil Pengguna -->
+                    <!-- Lonceng Notifikasi ala Dicoding -->
+                    <a href="<?= BASE_URL ?>/index.php?page=notifications" 
+                       class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center transition" 
+                       title="Notifikasi">
+                        <i class="fa-regular fa-bell text-xs"></i>
+                    </a>
+
+                    <!-- Dropdown Profil Pengguna Bergaya Dicoding -->
                     <div class="relative group">
                         <button type="button" 
-                                class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50 transition focus:outline-none">
-                            <span class="text-xs font-semibold text-slate-800 max-w-[110px] truncate">
+                                class="flex items-center gap-2 px-2.5 py-1 h-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition focus:outline-none">
+                            <div class="w-5 h-5 rounded-full bg-[#2d3e50] text-white flex items-center justify-center font-bold text-[10px] flex-shrink-0">
+                                <?= strtoupper(substr($user['name'] ?? 'A', 0, 1)) ?>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-800 max-w-[100px] xl:max-w-[140px] truncate">
                                 <?= Security::e($user['name'] ?? 'Akun') ?>
                             </span>
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
@@ -151,7 +189,7 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                                 </a>
                             <?php else: ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-chart-line text-slate-400 w-4"></i> Statistik Sistem
+                                    <i class="fa-solid fa-chart-line text-slate-400 w-4"></i> Ringkasan Sistem
                                 </a>
                                 <a href="<?= BASE_URL ?>/index.php?page=admin-reports" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
                                     <i class="fa-solid fa-file-invoice text-slate-400 w-4"></i> Laporan Aktivitas
@@ -166,8 +204,13 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                 <?php endif; ?>
             </div>
 
-            <!-- 4. Tombol Mobile Hamburger (Aktif pada layar kecil) -->
-            <div class="flex md:hidden items-center">
+            <!-- 4. Tombol Mobile/Tablet Hamburger (Aktif pada layar < lg) -->
+            <div class="flex lg:hidden items-center gap-2">
+                <a href="<?= BASE_URL ?>/index.php?page=search" 
+                   class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center transition"
+                   title="Cari">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </a>
                 <button type="button" 
                         onclick="document.getElementById('mobile-nav-menu').classList.toggle('hidden')"
                         class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition focus:outline-none"
@@ -179,8 +222,8 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
         </div>
     </div>
 
-    <!-- 5. Drawer Navigasi Mobile -->
-    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-4 space-y-2">
+    <!-- 5. Drawer Navigasi Mobile & Tablet (< lg) -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-4 space-y-2">
         <?php if (!$isAuth): ?>
             <a href="<?= BASE_URL ?>/index.php?page=landing" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
                 Beranda
@@ -189,16 +232,19 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                 Event
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Pelatihan & Lomba
+                Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Beasiswa
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=forum" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Forum & Beasiswa
+                Forum
             </a>
             <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
                 <a href="<?= BASE_URL ?>/index.php?page=login" class="w-full text-center px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50">
                     Masuk
                 </a>
-                <a href="<?= BASE_URL ?>/index.php?page=register" class="w-full text-center px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800">
+                <a href="<?= BASE_URL ?>/index.php?page=register" class="w-full text-center px-4 py-2 bg-[#2d3e50] text-white text-sm font-medium rounded-lg hover:bg-[#1e2b37]">
                     Daftar Akun
                 </a>
             </div>
@@ -207,13 +253,19 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                 Ringkasan
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=admin-users" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Kelola User
+                Kelola Pengguna
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Verifikasi Event
+                Kelola Event
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=admin-training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
                 Kelola Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Kelola Beasiswa
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Analitik & Laporan
             </a>
             <div class="pt-2 border-t border-slate-100">
                 <a href="<?= BASE_URL ?>/index.php?page=logout" class="block px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50">
@@ -225,13 +277,16 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                 Dashboard
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=events" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Event & Tiket
+                Event
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Pelatihan & Lomba
+                Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Beasiswa
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=forum" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
-                Forum & Beasiswa
+                Forum
             </a>
             <div class="pt-2 border-t border-slate-100">
                 <a href="<?= BASE_URL ?>/index.php?page=logout" class="block px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50">

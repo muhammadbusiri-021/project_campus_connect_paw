@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * UI-60: Rekapitulasi Laporan Berkala & Ekspor CSV Resmi
+ * UI-59: Rekapitulasi Laporan Berkala & Ekspor CSV Resmi
  * Modul 6: Lead / Aku (Admin Dashboard & Control)
  */
 ?>
@@ -22,28 +22,28 @@ declare(strict_types=1);
     <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-full">
                     Arsip & Pelaporan
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-60</span>
+                <span class="text-xs text-slate-400">Modul 6 &bull; UI-59</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Rekapitulasi Laporan Kemahasiswaan
             </h1>
             <p class="text-sm text-slate-500 mt-1">
-                Laporan terpadu partisipasi kegiatan, pelatihan bersertifikat, dan penerima beasiswa
+                Laporan terpadu partisipasi kegiatan, pelatihan bersertifikat, dan penerima beasiswa Universitas Trunojoyo Madura
             </p>
         </div>
 
         <!-- Tombol Cetak & Ekspor CSV -->
         <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
             <button onclick="window.print()" type="button" 
-                    class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2">
                 <i class="fa-solid fa-print text-slate-400"></i>
                 <span>Cetak Dokumen</span>
             </button>
             <a href="<?= BASE_URL ?>/index.php?page=admin-reports&type=<?= urlencode($reportType) ?>&export=1" 
-               class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+               class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                 <i class="fa-solid fa-file-csv"></i>
                 <span>Ekspor CSV Resmi</span>
             </a>
@@ -53,19 +53,19 @@ declare(strict_types=1);
     <!-- Tab Pilihan Jenis Laporan -->
     <div class="flex items-center gap-2 overflow-x-auto pb-1 mb-6 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=admin-reports&type=events" 
-           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'events' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'events' ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Laporan Agenda Kegiatan
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=admin-reports&type=training" 
-           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'training' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'training' ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Laporan Kelas Pelatihan
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=admin-reports&type=scholarships" 
-           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'scholarships' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'scholarships' ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Laporan Program Beasiswa
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=admin-reports&type=users" 
-           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'users' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-4 py-2 rounded-lg font-semibold transition whitespace-nowrap <?= $reportType === 'users' ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Laporan Data Mahasiswa
         </a>
     </div>
@@ -77,7 +77,7 @@ declare(strict_types=1);
                 <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
                     Pratinjau Data Laporan: <?= strtoupper($reportType) ?> (<?= count($reportData) ?> Data)
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Format baku standar evaluasi tahunan Rektorat</p>
+                <p class="text-xs text-slate-500 mt-0.5">Format baku standar evaluasi tahunan Biro Kemahasiswaan UTM</p>
             </div>
             <span class="text-xs text-slate-400">
                 Dicetak pada: <?= date('d M Y, H:i') ?> WIB
@@ -146,7 +146,7 @@ declare(strict_types=1);
                                     <td class="px-4 py-3 text-slate-600"><?= date('d M Y', strtotime($row['start_date'])) ?></td>
                                     <td class="px-4 py-3 text-slate-600"><?= date('d M Y', strtotime($row['end_date'])) ?></td>
                                     <td class="px-4 py-3 text-slate-700"><?= (int)$row['quota'] ?></td>
-                                    <td class="px-4 py-3 font-medium text-blue-600"><?= (int)$row['total_enrolled'] ?> Peserta</td>
+                                    <td class="px-4 py-3 font-medium text-[#2d3e50]"><?= (int)$row['total_enrolled'] ?> Peserta</td>
                                     <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700"><?= Security::e($row['status']) ?></span></td>
 
                                 <?php elseif ($reportType === 'scholarships'): ?>
@@ -183,11 +183,11 @@ declare(strict_types=1);
 
     <!-- Catatan Kebijakan Pelaporan -->
     <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 text-xs text-slate-600 flex items-start gap-3">
-        <i class="fa-solid fa-circle-check text-blue-600 text-sm mt-0.5 flex-shrink-0"></i>
+        <i class="fa-solid fa-circle-check text-[#2d3e50] text-sm mt-0.5 flex-shrink-0"></i>
         <div>
-            <p class="font-bold text-slate-900 mb-0.5">Validasi Dokumen Akreditasi & Kemahasiswaan</p>
+            <p class="font-bold text-slate-900 mb-0.5">Validasi Dokumen Akreditasi & Kemahasiswaan UTM</p>
             <p class="text-slate-500 leading-relaxed">
-                Seluruh berkas yang diekspor melalui modul pelaporan ini telah divalidasi dengan tanda tangan digital sistem dan memenuhi standar instrumen akreditasi program studi perguruan tinggi.
+                Seluruh berkas yang diekspor melalui modul pelaporan ini telah divalidasi dengan tanda tangan digital sistem dan memenuhi standar instrumen akreditasi program studi perguruan tinggi Universitas Trunojoyo Madura.
             </p>
         </div>
     </div>

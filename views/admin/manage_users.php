@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * UI-52: Manajemen Akun Pengguna & Status Mahasiswa
+ * UI-58: Manajemen Akun Pengguna & Status Mahasiswa
  * Modul 6: Lead / Aku (Admin Dashboard & Control)
  */
 ?>
@@ -22,16 +22,16 @@ declare(strict_types=1);
     <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-full">
                     Basis Data Pengguna
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-52</span>
+                <span class="text-xs text-slate-400">Modul 6 &bull; UI-58</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Manajemen Akun Pengguna
             </h1>
             <p class="text-sm text-slate-500 mt-1">
-                Kelola status aksesibilitas, peran pengguna, dan validasi data mahasiswa terdaftar
+                Kelola status aksesibilitas, peran pengguna, dan validasi data mahasiswa Universitas Trunojoyo Madura
             </p>
         </div>
 
@@ -50,12 +50,12 @@ declare(strict_types=1);
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
                 <input type="text" name="q" value="<?= Security::e($search) ?>" 
                        placeholder="Cari berdasarkan nama, NIM, atau email..." 
-                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
             </div>
 
             <div class="sm:col-span-3">
                 <select name="role" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all" <?= $role === 'all' ? 'selected' : '' ?>>Semua Peran</option>
                     <option value="mahasiswa" <?= $role === 'mahasiswa' ? 'selected' : '' ?>>Mahasiswa Saja</option>
                     <option value="admin" <?= $role === 'admin' ? 'selected' : '' ?>>Administrator Saja</option>
@@ -64,7 +64,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-2">
                 <select name="status" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all" <?= $status === 'all' ? 'selected' : '' ?>>Semua Status</option>
                     <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>Aktif</option>
                     <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>Nonaktif</option>
@@ -74,7 +74,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-1">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Filter
                 </button>
             </div>
@@ -106,7 +106,7 @@ declare(strict_types=1);
                                         </div>
                                         <div>
                                             <a href="<?= BASE_URL ?>/index.php?page=admin-user-detail&id=<?= (int)$u['id'] ?>" 
-                                               class="font-semibold text-slate-900 hover:text-blue-600 transition block">
+                                               class="font-semibold text-slate-900 hover:text-[#2d3e50] transition block">
                                                 <?= Security::e($u['name']) ?>
                                             </a>
                                             <span class="text-[11px] text-slate-400"><?= Security::e($u['email']) ?></span>
@@ -123,11 +123,11 @@ declare(strict_types=1);
 
                                 <td class="px-5 py-4">
                                     <?php if ($u['role'] === 'admin'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-900 text-white rounded uppercase tracking-wider">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-[#2d3e50] text-white rounded uppercase tracking-wider">
                                             Admin
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded uppercase tracking-wider">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded uppercase tracking-wider">
                                             Mahasiswa
                                         </span>
                                     <?php endif; ?>
@@ -156,7 +156,7 @@ declare(strict_types=1);
                                 <td class="px-5 py-4 text-right">
                                     <div class="flex items-center justify-end gap-2">
                                         <a href="<?= BASE_URL ?>/index.php?page=admin-user-detail&id=<?= (int)$u['id'] ?>" 
-                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-medium transition shadow-sm">
+                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition shadow-xs">
                                             Detail
                                         </a>
 
@@ -167,7 +167,7 @@ declare(strict_types=1);
                                                 <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
                                                 <input type="hidden" name="status" value="<?= $u['status'] === 'active' ? 'inactive' : 'active' ?>">
                                                 <button type="submit" 
-                                                        class="px-2.5 py-1 rounded text-xs font-medium transition <?= $u['status'] === 'active' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
+                                                        class="px-2.5 py-1 rounded-lg text-xs font-semibold transition <?= $u['status'] === 'active' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
                                                     <?= $u['status'] === 'active' ? 'Nonaktifkan' : 'Aktifkan' ?>
                                                 </button>
                                             </form>

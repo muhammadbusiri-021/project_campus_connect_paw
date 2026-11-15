@@ -2,43 +2,47 @@
 declare(strict_types=1);
 
 /**
- * UI-54: Manajemen Direktori Kegiatan & Verifikasi Publikasi
- * Modul 6: Lead / Aku (Admin Dashboard & Control)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-55: MANAJEMEN DIREKTORI KEGIATAN & VERIFIKASI PUBLIKASI
+ * ============================================================================
+ * Modul 6: Moh. Busiri (Admin Dashboard & Control)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-gauge-high"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-gauge-high text-slate-400"></i>
             <span>Dashboard</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Manajemen Event</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Manajemen Event</span>
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 rounded">
                     Agenda Kemahasiswaan
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-54</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Manajemen Event Kampus
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Verifikasi publikasi agenda seminar, workshop, dan pemantauan kuota pendaftar
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Verifikasi publikasi agenda seminar, workshop di Graha Utama/aula fakultas, dan pemantauan kuota pendaftar UTM.
             </p>
         </div>
 
         <div class="flex items-center gap-2.5 self-start sm:self-auto">
             <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification" 
-               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-qrcode"></i>
+               class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                <i class="fa-solid fa-qrcode text-slate-300"></i>
                 <span>Verifikasi Presensi</span>
             </a>
         </div>
@@ -50,15 +54,15 @@ declare(strict_types=1);
             <input type="hidden" name="page" value="admin-events">
 
             <div class="sm:col-span-6 relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                 <input type="text" name="q" value="<?= Security::e($search) ?>" 
                        placeholder="Cari judul event, narasumber, atau lokasi..." 
-                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                       class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
             </div>
 
             <div class="sm:col-span-3">
                 <select name="status" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all" <?= $status === 'all' ? 'selected' : '' ?>>Semua Status Publikasi</option>
                     <option value="published" <?= $status === 'published' ? 'selected' : '' ?>>Published (Tayang)</option>
                     <option value="draft" <?= $status === 'draft' ? 'selected' : '' ?>>Draft</option>
@@ -68,7 +72,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-2">
                 <select name="category" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all">Semua Kategori</option>
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?= (int)$cat['id'] ?>" <?= $category === (string)$cat['id'] ? 'selected' : '' ?>>
@@ -80,7 +84,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-1">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Filter
                 </button>
             </div>
@@ -94,7 +98,7 @@ declare(strict_types=1);
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         <th class="px-5 py-3.5">Nama Kegiatan</th>
-                        <th class="px-5 py-3.5">Jadwal & Lokasi</th>
+                        <th class="px-5 py-3.5">Jadwal &amp; Lokasi</th>
                         <th class="px-5 py-3.5">Kuota Peserta</th>
                         <th class="px-5 py-3.5">Status</th>
                         <th class="px-5 py-3.5 text-right">Aksi</th>
@@ -110,7 +114,7 @@ declare(strict_types=1);
                             <tr class="hover:bg-slate-50/80 transition">
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-2 mb-0.5">
-                                        <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-slate-100 text-slate-700 rounded">
+                                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-slate-100 text-slate-700 rounded">
                                             <?= Security::e($evt['category_name'] ?? 'Akademik') ?>
                                         </span>
                                     </div>
@@ -134,26 +138,26 @@ declare(strict_types=1);
                                 <td class="px-5 py-4">
                                     <div class="w-36">
                                         <div class="flex items-center justify-between text-[11px] mb-1">
-                                            <span class="font-semibold text-slate-800"><?= $registered ?> / <?= $quota ?></span>
-                                            <span class="text-slate-400"><?= $pct ?>%</span>
+                                            <span class="font-bold text-slate-800"><?= $registered ?> / <?= $quota ?></span>
+                                            <span class="text-slate-400 font-semibold"><?= $pct ?>%</span>
                                         </div>
                                         <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                            <div class="h-full bg-blue-600 rounded-full" style="width: <?= min(100, $pct) ?>%"></div>
+                                            <div class="h-full bg-[#2d3e50] rounded-full transition-all" style="width: <?= min(100, $pct) ?>%"></div>
                                         </div>
                                     </div>
                                 </td>
 
                                 <td class="px-5 py-4">
                                     <?php if ($evt['status'] === 'published'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase">
                                             Published
                                         </span>
                                     <?php elseif ($evt['status'] === 'draft'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded uppercase">
                                             Draft
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded uppercase">
                                             Dibatalkan
                                         </span>
                                     <?php endif; ?>
@@ -162,7 +166,7 @@ declare(strict_types=1);
                                 <td class="px-5 py-4 text-right">
                                     <div class="flex items-center justify-end gap-2">
                                         <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification&event_id=<?= (int)$evt['id'] ?>" 
-                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-medium transition shadow-sm">
+                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
                                             Presensi (<?= (int)$evt['total_attended'] ?>)
                                         </a>
 
@@ -172,7 +176,7 @@ declare(strict_types=1);
                                             <input type="hidden" name="event_id" value="<?= (int)$evt['id'] ?>">
                                             <input type="hidden" name="status" value="<?= $evt['status'] === 'published' ? 'draft' : 'published' ?>">
                                             <button type="submit" 
-                                                    class="px-2.5 py-1 rounded text-xs font-medium transition <?= $evt['status'] === 'published' ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
+                                                    class="px-2.5 py-1 rounded text-xs font-semibold transition <?= $evt['status'] === 'published' ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
                                                 <?= $evt['status'] === 'published' ? 'Tarik ke Draft' : 'Publikasikan' ?>
                                             </button>
                                         </form>

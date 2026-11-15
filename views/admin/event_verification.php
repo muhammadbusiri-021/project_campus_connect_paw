@@ -2,8 +2,11 @@
 declare(strict_types=1);
 
 /**
- * UI-55: Verifikasi Tiket & Check-in Presensi Kegiatan
- * Modul 6: Lead / Aku (Admin Dashboard & Control)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-53: VERIFIKASI TIKET & CHECK-IN PRESENSI KEGIATAN
+ * ============================================================================
+ * Modul 6: Moh. Busiri (Admin Dashboard & Control)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 
 $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) * 100) : 0;
@@ -12,38 +15,39 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-gauge-high"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-gauge-high text-slate-400"></i>
             <span>Dashboard</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
         <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="hover:text-slate-900 transition">
             <span>Manajemen Event</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Verifikasi Presensi</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Verifikasi Presensi</span>
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 rounded">
                     Gate Check-in
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-55</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Verifikasi Tiket & Presensi Peserta
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Verifikasi Tiket &amp; Presensi Peserta
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Validasi keabsahan tiket registrasi dan rekam kehadiran fisik peserta di lokasi kegiatan
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Validasi keabsahan tiket registrasi dan rekam kehadiran fisik peserta di Graha Utama atau aula kegiatan UTM.
             </p>
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
-           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 self-start sm:self-auto">
-            <i class="fa-solid fa-arrow-left"></i>
+           class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-arrow-left text-slate-400"></i>
             <span>Kembali ke Manajemen Event</span>
         </a>
     </div>
@@ -51,23 +55,23 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
     <!-- 4 Kotak Metrik Presensi -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Terdaftar</span>
-            <span class="text-2xl font-bold text-slate-900 mt-1 block"><?= $totalRegistered ?></span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Terdaftar</span>
+            <span class="text-2xl font-black text-slate-900 mt-1 block"><?= $totalRegistered ?></span>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Telah Hadir</span>
-            <span class="text-2xl font-bold text-emerald-600 mt-1 block"><?= $totalAttended ?></span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Telah Hadir</span>
+            <span class="text-2xl font-black text-emerald-600 mt-1 block"><?= $totalAttended ?></span>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Belum Hadir</span>
-            <span class="text-2xl font-bold text-amber-600 mt-1 block"><?= max(0, $totalRegistered - $totalAttended) ?></span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Belum Hadir</span>
+            <span class="text-2xl font-black text-amber-600 mt-1 block"><?= max(0, $totalRegistered - $totalAttended) ?></span>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Rasio Kehadiran</span>
-            <span class="text-2xl font-bold text-blue-600 mt-1 block"><?= $pctAttended ?>%</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Rasio Kehadiran</span>
+            <span class="text-2xl font-black text-blue-600 mt-1 block"><?= $pctAttended ?>%</span>
         </div>
     </div>
 
@@ -81,7 +85,7 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
                     Pilih Kegiatan
                 </label>
                 <select id="event_id" name="event_id" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <?php foreach ($allEvents as $ev): ?>
                         <option value="<?= (int)$ev['id'] ?>" <?= $selectedEventId === (int)$ev['id'] ? 'selected' : '' ?>>
                             <?= Security::e($ev['title']) ?> (<?= date('d M Y', strtotime($ev['start_date'])) ?>)
@@ -92,19 +96,19 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
 
             <div class="sm:col-span-5">
                 <label for="ticket_code" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                    Cari Tiket / NIM Peserta
+                    Cari Tiket / NIM Mahasiswa
                 </label>
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
                     <input type="text" id="ticket_code" name="ticket_code" value="<?= Security::e($searchTicket) ?>" 
                            placeholder="Contoh: TIK-EVT... atau 220101003" 
-                           class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                           class="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
             </div>
 
             <div class="sm:col-span-1 flex items-end">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Cari
                 </button>
             </div>
@@ -114,12 +118,12 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
     <!-- Tabel Daftar Peserta & Tombol Check-in -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Daftar Peserta Terdaftar (<?= count($attendees) ?>)
             </h2>
             <?php if ($currentEvent): ?>
                 <span class="text-xs text-slate-500 truncate max-w-sm">
-                    Kegiatan: <strong class="text-slate-700"><?= Security::e($currentEvent['title']) ?></strong>
+                    Kegiatan: <strong class="text-slate-800"><?= Security::e($currentEvent['title']) ?></strong>
                 </span>
             <?php endif; ?>
         </div>
@@ -141,8 +145,8 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
                         <?php foreach ($attendees as $att): ?>
                             <tr class="hover:bg-slate-50/80 transition">
                                 <td class="px-5 py-4">
-                                    <p class="font-semibold text-slate-900"><?= Security::e($att['user_name']) ?></p>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">NIM: <?= Security::e($att['user_nim']) ?></p>
+                                    <p class="font-bold text-slate-900"><?= Security::e($att['user_name']) ?></p>
+                                    <p class="text-[11px] text-slate-500 font-mono mt-0.5">NIM: <?= Security::e($att['user_nim']) ?></p>
                                 </td>
 
                                 <td class="px-5 py-4">
@@ -152,21 +156,21 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
                                 </td>
 
                                 <td class="px-5 py-4">
-                                    <p class="text-slate-700"><?= Security::e($att['prodi'] ?? 'Sistem Informasi') ?></p>
+                                    <p class="text-slate-700"><?= Security::e($att['prodi'] ?? 'Teknik Informatika') ?></p>
                                 </td>
 
-                                <td class="px-5 py-4 text-slate-500 text-[11px]">
+                                <td class="px-5 py-4 text-slate-500 text-[11px] font-mono">
                                     <?= date('d M Y, H:i', strtotime($att['registered_at'])) ?>
                                 </td>
 
                                 <td class="px-5 py-4">
                                     <?php if ($att['status'] === 'attended'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded inline-flex items-center gap-1">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase inline-flex items-center gap-1">
                                             <i class="fa-solid fa-check"></i>
                                             <span>Hadir</span>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded uppercase">
                                             Belum Check-in
                                         </span>
                                     <?php endif; ?>

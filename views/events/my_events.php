@@ -22,7 +22,7 @@ declare(strict_types=1);
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=events" 
-           class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-2">
+           class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
             <i class="fa-solid fa-plus text-slate-300"></i>
             <span>Daftar Kegiatan Lain</span>
         </a>
@@ -31,15 +31,15 @@ declare(strict_types=1);
     <!-- Filter Tab Waktu Pelaksanaan -->
     <div class="flex items-center gap-2 mb-6 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=my-events&filter=all" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'all' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'all' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Semua (<?= count($myEvents) ?>)
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=my-events&filter=upcoming" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'upcoming' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'upcoming' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Akan Datang
         </a>
         <a href="<?= BASE_URL ?>/index.php?page=my-events&filter=past" 
-           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'past' ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= $filter === 'past' ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Riwayat Selesai
         </a>
     </div>
@@ -93,7 +93,7 @@ declare(strict_types=1);
 
                         <div class="flex items-center gap-2 flex-shrink-0">
                             <a href="<?= BASE_URL ?>/index.php?page=event-ticket&id=<?= $evt['id'] ?>" 
-                               class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
+                               class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-qrcode text-xs"></i>
                                 <span>E-Tiket</span>
                             </a>
@@ -116,7 +116,7 @@ declare(strict_types=1);
                 <h3 class="text-sm font-bold text-slate-900">Belum Ada Tiket Acara</h3>
                 <p class="text-xs text-slate-500 mt-1">Anda belum mendaftar kegiatan apapun pada kategori ini.</p>
                 <a href="<?= BASE_URL ?>/index.php?page=events" class="inline-block mt-4 text-xs font-semibold text-slate-900 hover:underline">
-                    Jelajahi Kegiatan Tersedia &rarr;
+                    Jelajahi Kegiatan Tersedia
                 </a>
             </div>
         <?php endif; ?>

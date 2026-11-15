@@ -2,62 +2,67 @@
 declare(strict_types=1);
 
 /**
- * UI-41: Beranda Forum & Direktori Topik Diskusi
- * Modul 5: Riadi (Forum Komunitas & Beasiswa)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-41: BERANDA FORUM & DIREKTORI TOPIK DISKUSI
+ * ============================================================================
+ * Modul 5: Riadi Santoso (Forum Komunitas & Beasiswa)
+ * Ruang diskusi kolaboratif mahasiswa Universitas Trunojoyo Madura (UTM).
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
-                    Komunitas Kampus
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 rounded">
+                    Komunitas Kampus UTM
                 </span>
-                <span class="text-xs text-slate-400">Modul 5 &bull; UI-41</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Lintas 7 Fakultas</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Forum Komunitas Mahasiswa
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Ruang diskusi kolaboratif seputar akademik, pembentukan tim kompetisi, karir, dan riset
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Ruang diskusi kolaboratif seputar akademik, pembentukan tim kompetisi, karir, beasiswa, dan riset mahasiswa Universitas Trunojoyo Madura.
             </p>
         </div>
 
         <!-- Aksi Cepat -->
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
             <?php if (Auth::check()): ?>
                 <a href="<?= BASE_URL ?>/index.php?page=my-discussions" 
-                   class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-list-check text-slate-500"></i>
+                   class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-list-check text-slate-400"></i>
                     <span>Diskusi Saya</span>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?page=create-discussion" 
-                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-plus"></i>
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-plus text-slate-300"></i>
                     <span>Buat Topik Baru</span>
                 </a>
             <?php else: ?>
                 <a href="<?= BASE_URL ?>/index.php?page=login" 
-                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-slate-300"></i>
                     <span>Masuk untuk Berdiskusi</span>
                 </a>
             <?php endif; ?>
         </div>
     </div>
 
-    <!-- Metrik Statistik Forum -->
+    <!-- Metrik Statistik Forum (Gaya Dicoding Metric Cards) -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Topik Diskusi</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1"><?= number_format($totalDiscussions) ?></p>
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Topik Diskusi</p>
+                    <p class="text-2xl font-black text-slate-900 mt-1"><?= number_format($totalDiscussions) ?></p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
-                    <i class="fa-solid fa-comments text-lg"></i>
+                    <i class="fa-solid fa-comments text-base"></i>
                 </div>
             </div>
         </div>
@@ -65,11 +70,11 @@ declare(strict_types=1);
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Diskusi Aktif Terbuka</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1"><?= number_format($openDiscussions) ?></p>
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Diskusi Aktif Terbuka</p>
+                    <p class="text-2xl font-black text-slate-900 mt-1"><?= number_format($openDiscussions) ?></p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
-                    <i class="fa-solid fa-lock-open text-lg"></i>
+                    <i class="fa-solid fa-lock-open text-base"></i>
                 </div>
             </div>
         </div>
@@ -77,11 +82,11 @@ declare(strict_types=1);
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Tanggapan & Balasan</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1"><?= number_format($totalReplies) ?></p>
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tanggapan &amp; Balasan</p>
+                    <p class="text-2xl font-black text-slate-900 mt-1"><?= number_format($totalReplies) ?></p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
-                    <i class="fa-solid fa-reply-all text-lg"></i>
+                    <i class="fa-solid fa-reply-all text-base"></i>
                 </div>
             </div>
         </div>
@@ -102,31 +107,31 @@ declare(strict_types=1);
                     <?php endif; ?>
 
                     <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                         <input type="text" name="q" value="<?= Security::e($search) ?>" 
-                               placeholder="Cari topik diskusi atau nama penulis..." 
-                               class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               placeholder="Cari topik diskusi atau nama mahasiswa..." 
+                               class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
 
                     <div class="flex items-center gap-2">
                         <select name="sort" onchange="this.form.submit()" 
-                                class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                             <option value="latest" <?= $sort === 'latest' ? 'selected' : '' ?>>Urutkan: Terbaru</option>
                             <option value="popular" <?= $sort === 'popular' ? 'selected' : '' ?>>Urutkan: Paling Dilihat</option>
                             <option value="replies" <?= $sort === 'replies' ? 'selected' : '' ?>>Urutkan: Balasan Terbanyak</option>
                         </select>
                         <button type="submit" 
-                                class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                                class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                             Filter
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Tab Kategori Horisontal Cepat -->
+            <!-- Tab Kategori Horisontal Cepat (Gaya Pill Dicoding) -->
             <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
                 <a href="<?= BASE_URL ?>/index.php?page=forum<?= $search !== '' ? '&q=' . urlencode($search) : '' ?>" 
-                   class="px-3.5 py-1.5 rounded-full font-medium transition whitespace-nowrap <?= $category === 'all' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+                   class="px-3.5 py-1.5 rounded-full font-semibold transition whitespace-nowrap <?= $category === 'all' ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                     Semua Kategori
                 </a>
                 <?php 
@@ -135,7 +140,7 @@ declare(strict_types=1);
                     $isActive = ($category === $cat);
                 ?>
                     <a href="<?= BASE_URL ?>/index.php?page=forum&category=<?= urlencode($cat) ?><?= $search !== '' ? '&q=' . urlencode($search) : '' ?>" 
-                       class="px-3.5 py-1.5 rounded-full font-medium transition whitespace-nowrap <?= $isActive ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+                       class="px-3.5 py-1.5 rounded-full font-semibold transition whitespace-nowrap <?= $isActive ? 'bg-[#2d3e50] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                         <?= Security::e($cat) ?>
                     </a>
                 <?php endforeach; ?>
@@ -145,44 +150,43 @@ declare(strict_types=1);
             <div class="space-y-3">
                 <?php if (!empty($discussions)): ?>
                     <?php foreach ($discussions as $d): ?>
-                        <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 transition">
+                        <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 hover:shadow-md transition group">
                             <div class="flex items-start gap-4">
                                 
                                 <!-- Inisial Avatar Penulis -->
-                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm border border-slate-200 flex-shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm border border-slate-200 flex-shrink-0 group-hover:border-[#2d3e50] transition">
                                     <?= strtoupper(substr($d['author_name'] ?? 'M', 0, 1)) ?>
                                 </div>
 
                                 <!-- Isi Topik -->
                                 <div class="flex-1 min-w-0">
                                     <div class="flex flex-wrap items-center gap-2 mb-1">
-                                        <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded uppercase">
                                             <?= Security::e($d['category']) ?>
                                         </span>
                                         <?php if ($d['status'] === 'closed'): ?>
-                                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 rounded">
+                                            <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded uppercase">
                                                 Ditutup
                                             </span>
                                         <?php elseif ($d['status'] === 'locked'): ?>
-                                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded">
+                                            <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded uppercase">
                                                 Terkunci
                                             </span>
                                         <?php endif; ?>
                                         <span class="text-xs text-slate-400">&bull;</span>
-                                        <span class="text-xs text-slate-500 font-medium">
+                                        <span class="text-xs text-slate-600 font-semibold">
                                             <?= Security::e($d['author_name']) ?>
                                         </span>
                                         <?php if (!empty($d['author_prodi'])): ?>
                                             <span class="text-xs text-slate-400 hidden sm:inline">&bull;</span>
-                                            <span class="text-xs text-slate-400 hidden sm:inline truncate max-w-[200px]">
+                                            <span class="text-xs text-slate-500 hidden sm:inline truncate max-w-[200px]">
                                                 <?= Security::e($d['author_prodi']) ?>
                                             </span>
                                         <?php endif; ?>
                                     </div>
 
-                                    <h2 class="text-base font-semibold text-slate-900 leading-snug">
-                                        <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$d['id'] ?>" 
-                                           class="hover:text-blue-600 transition">
+                                    <h2 class="text-base font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=discussion-detail&id=<?= (int)$d['id'] ?>">
                                             <?= Security::e($d['title']) ?>
                                         </a>
                                     </h2>
@@ -196,7 +200,7 @@ declare(strict_types=1);
                                         <div class="flex items-center gap-4">
                                             <span class="inline-flex items-center gap-1.5">
                                                 <i class="fa-regular fa-comment text-slate-400"></i>
-                                                <span class="font-medium"><?= (int)$d['reply_count'] ?></span>
+                                                <span class="font-semibold text-slate-700"><?= (int)$d['reply_count'] ?></span>
                                                 <span class="hidden sm:inline">Balasan</span>
                                             </span>
                                             <span class="inline-flex items-center gap-1.5">
@@ -231,8 +235,8 @@ declare(strict_types=1);
                         <?php if (Auth::check()): ?>
                             <div class="mt-4">
                                 <a href="<?= BASE_URL ?>/index.php?page=create-discussion" 
-                                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition inline-flex items-center gap-2">
-                                    <i class="fa-solid fa-plus"></i>
+                                   class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-plus text-slate-300"></i>
                                     <span>Mulai Topik Pertama</span>
                                 </a>
                             </div>
@@ -245,23 +249,23 @@ declare(strict_types=1);
         <!-- Kolom Sidebar Kanan -->
         <div class="space-y-6">
             
-            <!-- Banner Direktori Beasiswa -->
-            <div class="bg-slate-900 rounded-xl p-5 text-white shadow-sm border border-slate-800">
-                <div class="w-9 h-9 rounded-lg bg-blue-600/30 text-blue-400 flex items-center justify-center border border-blue-500/30 mb-3">
+            <!-- Banner Direktori Beasiswa Dicoding Dark Slate -->
+            <div class="bg-[#2d3e50] rounded-xl p-5 text-white shadow-sm">
+                <div class="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center mb-3">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
-                <h3 class="text-base font-bold text-white tracking-tight">Direktori Beasiswa</h3>
+                <h3 class="text-base font-bold text-white tracking-tight">Direktori Beasiswa UTM</h3>
                 <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                    Informasi lengkap peluang bantuan pendidikan prestasi, riset, dan program kemitraan industri.
+                    Informasi lengkap peluang bantuan pendidikan prestasi, riset, dan program kemitraan industri aktif untuk mahasiswa UTM.
                 </p>
-                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
                     <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                       class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition inline-flex items-center gap-1.5">
+                       class="text-xs font-semibold text-white hover:text-slate-200 transition inline-flex items-center gap-1.5">
                         <span>Jelajahi Beasiswa</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
                     <a href="<?= BASE_URL ?>/index.php?page=scholarship-requirements" 
-                       class="text-xs text-slate-400 hover:text-slate-200 transition">
+                       class="text-xs text-slate-300 hover:text-white transition">
                         Panduan Berkas
                     </a>
                 </div>
@@ -276,7 +280,7 @@ declare(strict_types=1);
                     <?php if (!empty($categoriesStats)): ?>
                         <?php foreach ($categoriesStats as $cs): ?>
                             <a href="<?= BASE_URL ?>/index.php?page=forum&category=<?= urlencode($cs['category']) ?>" 
-                               class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-xs">
+                                class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-xs">
                                 <span class="font-medium text-slate-700"><?= Security::e($cs['category']) ?></span>
                                 <span class="px-2 py-0.5 bg-slate-100 text-slate-600 font-semibold rounded text-[11px]">
                                     <?= (int)$cs['count'] ?>
@@ -293,16 +297,16 @@ declare(strict_types=1);
             <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-slate-500"></i>
-                    <span>Etika Komunitas</span>
+                    <span>Etika Komunitas UTM</span>
                 </h3>
                 <ul class="mt-3 space-y-2.5 text-xs text-slate-600">
                     <li class="flex items-start gap-2">
                         <i class="fa-solid fa-check text-emerald-600 mt-0.5 flex-shrink-0 text-[11px]"></i>
-                        <span>Gunakan bahasa yang sopan, santun, dan saling menghormati pendapat.</span>
+                        <span>Gunakan bahasa yang sopan, santun, dan saling menghormati pendapat civitas akademika.</span>
                     </li>
                     <li class="flex items-start gap-2">
                         <i class="fa-solid fa-check text-emerald-600 mt-0.5 flex-shrink-0 text-[11px]"></i>
-                        <span>Fokus pada topik diskusi akademik, proyek, dan kolaborasi positif.</span>
+                        <span>Fokus pada topik diskusi akademik, proyek inovasi, dan kolaborasi positif kampus.</span>
                     </li>
                     <li class="flex items-start gap-2">
                         <i class="fa-solid fa-check text-emerald-600 mt-0.5 flex-shrink-0 text-[11px]"></i>

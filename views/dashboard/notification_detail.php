@@ -49,7 +49,7 @@ declare(strict_types=1);
             <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500">Terdapat halaman tindak lanjut untuk pengumuman ini:</span>
                 <a href="<?= Security::e($notification['link_url']) ?>" 
-                   class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                   class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
                     <span>Buka Halaman Terkait</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>

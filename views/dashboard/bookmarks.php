@@ -108,7 +108,7 @@ declare(strict_types=1);
                             Disimpan <?= date('d M Y', strtotime($item['saved_at'])) ?>
                         </span>
                         <a href="<?= $actionLink ?>" 
-                           class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition shadow-sm">
+                           class="px-3 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white font-semibold rounded-lg transition shadow-sm">
                             Lihat Rincian
                         </a>
                     </div>
@@ -125,7 +125,7 @@ declare(strict_types=1);
                 Anda dapat menandai kegiatan, pelatihan bersertifikat, atau informasi beasiswa menarik saat menjelajahi katalog untuk ditinjau nanti.
             </p>
             <div class="mt-5">
-                <a href="<?= BASE_URL ?>/index.php?page=search" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition inline-block">
+                <a href="<?= BASE_URL ?>/index.php?page=search" class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-block shadow-sm">
                     Mulai Jelajah
                 </a>
             </div>

@@ -8,7 +8,7 @@ SOP dan aturan wajib bagi seluruh Agen AI (Antigravity, Claude Code, Gemini CLI,
 
 Sebelum melakukan perubahan kode, membuat berkas, atau mengeksekusi instruksi pengembangan antarmuka, agen **WAJIB MENANYAKAN NAMA PENGGUNA TERLEBIH DAHULU**:
 
-> **"Halo! Sebelum kita mulai mengedit kode atau menambahkan fitur baru, nama kamu siapa ya? (Pilih: Candra, David, Danil, Robi, Riadi, atau Moh. Busiri)"**
+> **"Halo! Sebelum kita mulai mengedit kode atau menambahkan fitur baru, nama kamu siapa ya? (Pilih: Ariffian Candra, David Febrianto, Danial, Robby, Ahmad Riady, atau Moh. Busiri)"**
 
 ---
 
@@ -18,11 +18,11 @@ Setelah pengguna menjawab namanya, agen **HANYA BOLEH MENYENTUH DAN MENGUBAH** b
 
 | Nama Anggota | Peran & Modul | Rentang UI | Berkas Kontroler & View yang Boleh Disentuh |
 | :--- | :--- | :--- | :--- |
-| **Candra Wijaya** | Modul 1: Autentikasi & Profil | `UI-01` s/d `UI-10` | `controllers/AuthController.php`<br>`views/auth/*`<br>`index.php` (rute login, register, profile) |
-| **David Pratama** | Modul 2: Dashboard & Aktivitas | `UI-11` s/d `UI-20` | `controllers/DashboardController.php`<br>`views/dashboard/*`<br>`index.php` (rute dashboard, search, calendar) |
-| **Danil Saputra** | Modul 3: Event & Ticketing | `UI-21` s/d `UI-30` | `controllers/EventController.php`<br>`views/events/*`<br>`index.php` (rute events, tickets) |
-| **Robi Firmansyah** | Modul 4: Pelatihan & Kompetisi | `UI-31` s/d `UI-40` | `controllers/TrainingController.php`<br>`views/training/*`<br>`index.php` (rute training, competitions) |
-| **Riadi Santoso** | Modul 5: Forum & Beasiswa | `UI-41` s/d `UI-50` | `controllers/ForumController.php`<br>`views/forum/*`<br>`index.php` (rute forum, scholarships) |
+| **Muhammad Ariffian Candra Pramana** | Modul 1: Autentikasi & Profil | `UI-01` s/d `UI-10` | `controllers/AuthController.php`<br>`views/auth/*`<br>`index.php` (rute login, register, profile) |
+| **David Febrianto** | Modul 2: Dashboard & Aktivitas | `UI-11` s/d `UI-20` | `controllers/DashboardController.php`<br>`views/dashboard/*`<br>`index.php` (rute dashboard, search, calendar) |
+| **Muhammad Danial Ahza Latif** | Modul 3: Event & Ticketing | `UI-21` s/d `UI-30` | `controllers/EventController.php`<br>`views/events/*`<br>`index.php` (rute events, tickets) |
+| **Robby Augusta Putra** | Modul 4: Pelatihan & Kompetisi | `UI-31` s/d `UI-40` | `controllers/TrainingController.php`<br>`views/training/*`<br>`index.php` (rute training, competitions) |
+| **Ahmad Riady** | Modul 5: Forum & Beasiswa | `UI-41` s/d `UI-50` | `controllers/ForumController.php`<br>`views/forum/*`<br>`index.php` (rute forum, scholarships) |
 | **Moh. Busiri** | Modul 6 (Lead): Admin & Kontrol | `UI-51` s/d `UI-60` | `controllers/AdminController.php`<br>`views/admin/*`<br>Berkas Core & Config (`core/*`, `config/*`, `index.php`) |
 
 ---

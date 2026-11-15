@@ -2,45 +2,49 @@
 declare(strict_types=1);
 
 /**
- * UI-46: Direktori Informasi Beasiswa Aktif
- * Modul 5: Riadi (Forum Komunitas & Beasiswa)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-46: DIREKTORI INFORMASI BEASISWA AKTIF
+ * ============================================================================
+ * Modul 5: Riadi Santoso (Forum Komunitas & Beasiswa)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 rounded">
                     Bantuan Pendidikan
                 </span>
-                <span class="text-xs text-slate-400">Modul 5 &bull; UI-46</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Direktori Beasiswa Mahasiswa
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Peluang beasiswa prestasi, bantuan dana riset, dan tunjangan kemitraan industri aktif
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Peluang beasiswa prestasi, bantuan dana riset, dan tunjangan kemitraan industri aktif untuk mahasiswa UTM.
             </p>
         </div>
 
         <!-- Aksi Cepat Beasiswa -->
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
             <a href="<?= BASE_URL ?>/index.php?page=scholarship-requirements" 
-               class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-file-circle-check text-slate-500"></i>
+               class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-xs">
+                <i class="fa-solid fa-file-circle-check text-slate-400"></i>
                 <span>Panduan Berkas</span>
             </a>
             <?php if (Auth::check()): ?>
                 <a href="<?= BASE_URL ?>/index.php?page=scholarship-bookmarks" 
-                   class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                    <i class="fa-regular fa-bookmark text-slate-500"></i>
+                   class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-xs">
+                    <i class="fa-regular fa-bookmark text-slate-400"></i>
                     <span>Tersimpan</span>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
-                   class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition inline-flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-clock-rotate-left text-slate-300"></i>
                     <span>Pelacak Linimasa</span>
                 </a>
             <?php endif; ?>
@@ -53,15 +57,15 @@ declare(strict_types=1);
             <input type="hidden" name="page" value="scholarships">
 
             <div class="sm:col-span-6 relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                 <input type="text" name="q" value="<?= Security::e($search) ?>" 
-                       placeholder="Cari nama beasiswa atau yayasan/penyelenggara..." 
-                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                       placeholder="Cari nama beasiswa atau mitra penyedia..." 
+                       class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
             </div>
 
             <div class="sm:col-span-3">
                 <select name="status" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all" <?= $status === 'all' ? 'selected' : '' ?>>Semua Status Pendaftaran</option>
                     <option value="open" <?= $status === 'open' ? 'selected' : '' ?>>Pendaftaran Masih Dibuka</option>
                     <option value="closed" <?= $status === 'closed' ? 'selected' : '' ?>>Pendaftaran Sudah Ditutup</option>
@@ -70,7 +74,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-2">
                 <select name="min_gpa" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="" <?= $minGpa === '' ? 'selected' : '' ?>>Semua IPK Minimal</option>
                     <option value="3.00" <?= $minGpa === '3.00' ? 'selected' : '' ?>>IPK &le; 3.00</option>
                     <option value="3.25" <?= $minGpa === '3.25' ? 'selected' : '' ?>>IPK &le; 3.25</option>
@@ -80,7 +84,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-1">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Cari
                 </button>
             </div>
@@ -96,7 +100,7 @@ declare(strict_types=1);
                 $isSaved      = in_array((int)$s['id'], $bookmarkedIds, true);
                 $isOpen       = ($s['status'] === 'open' && $daysLeft >= 0);
             ?>
-                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
                     <div>
                         <!-- Header Kartu: Mitra & Status -->
                         <div class="flex items-start justify-between gap-3 mb-3">
@@ -106,24 +110,24 @@ declare(strict_types=1);
 
                             <?php if ($isOpen): ?>
                                 <?php if ($daysLeft <= 7): ?>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded whitespace-nowrap">
+                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded whitespace-nowrap uppercase">
                                         <?= $daysLeft === 0 ? 'Hari Terakhir' : 'Tersisa ' . $daysLeft . ' Hari' ?>
                                     </span>
                                 <?php else: ?>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded whitespace-nowrap">
+                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded whitespace-nowrap uppercase">
                                         Pendaftaran Dibuka
                                     </span>
                                 <?php endif; ?>
                             <?php else: ?>
-                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded whitespace-nowrap">
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded whitespace-nowrap uppercase">
                                     Ditutup
                                 </span>
                             <?php endif; ?>
                         </div>
 
                         <!-- Judul Beasiswa -->
-                        <h2 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">
-                            <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$s['id'] ?>" class="hover:text-blue-600 transition">
+                        <h2 class="text-base font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition">
+                            <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$s['id'] ?>">
                                 <?= Security::e($s['title']) ?>
                             </a>
                         </h2>
@@ -150,7 +154,7 @@ declare(strict_types=1);
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                         <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$s['id'] ?>" 
                            class="text-xs font-semibold text-blue-600 hover:text-blue-700 transition inline-flex items-center gap-1">
-                            <span>Rincian & Persyaratan</span>
+                            <span>Rincian &amp; Persyaratan</span>
                             <i class="fa-solid fa-chevron-right text-[10px]"></i>
                         </a>
 
@@ -178,7 +182,7 @@ declare(strict_types=1);
                 </p>
                 <div class="mt-4">
                     <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                       class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition inline-flex items-center gap-2">
+                       class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
                         Reset Filter
                     </a>
                 </div>

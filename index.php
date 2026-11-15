@@ -45,7 +45,7 @@ if ($page === '') {
 switch ($page) {
 
     // ------------------------------------------------------------------------
-    // RUTE: LANDING PAGE (Beranda Publik Refactored)
+    // RUTE: LANDING PAGE (Beranda Publik Modern Gaya Dicoding)
     // ------------------------------------------------------------------------
     case 'landing':
         // Ambil agenda kurasi kegiatan terdekat dari database
@@ -62,108 +62,101 @@ switch ($page) {
             $upcomingEvents = [];
         }
 
-        $pageTitle = 'Pusat Agenda, Sertifikasi & Prestasi Mahasiswa';
+        $pageTitle = 'Bangun Karir & Prestasi Akademik Impianmu';
         require_once __DIR__ . '/views/layouts/header.php';
         require_once __DIR__ . '/views/layouts/navbar.php';
         require_once __DIR__ . '/views/layouts/alerts.php';
         ?>
-        <main class="flex-1">
-            <!-- Hero Section: Split Layout Modern dengan Background Gedung Kampus Ber-efek Blur -->
-            <section class="relative overflow-hidden bg-slate-50 border-b border-slate-200">
-                <!-- Lapisan Background Gedung Kampus dengan Efek Blur Estetik & Kontras Jelas -->
-                <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-                    <img src="<?= BASE_URL ?>/assets/img/campus-hero.jpg" 
-                         alt="Gedung Kampus" 
-                         class="w-full h-full object-cover filter blur-[4px] scale-105 opacity-65">
-                    <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/35"></div>
-                </div>
-
-                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <main class="flex-1 bg-white">
+            
+            <!-- 1. HERO SECTION: Split Layout Modern ala Dicoding Indonesia -->
+            <section class="relative bg-gradient-to-b from-slate-50/70 via-white to-white border-b border-slate-200/80 py-16 sm:py-20 lg:py-24 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                         
-                        <!-- Kolom Kiri: Editorial Kampus Lugas & CTA Bersih -->
+                        <!-- Kolom Kiri: Editorial Lugas & Tajuk Tegas ala Dicoding -->
                         <div class="lg:col-span-7 space-y-6">
-                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                                Pusat Agenda, Sertifikasi & Prestasi Mahasiswa
+                            
+                            <!-- Tagline Pill -->
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold shadow-xs">
+                                <i class="fa-solid fa-graduation-cap text-xs"></i>
+                                <span>Portal Resmi Kemahasiswaan &bull; Universitas Trunojoyo Madura</span>
+                            </div>
+
+                            <!-- Judul Utama Tegas -->
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.18]">
+                                Satu Ekosistem untuk Kegiatan, Pelatihan &amp; Prestasi Kampus UTM
                             </h1>
+
+                            <!-- Deskripsi Singkat & Lugas -->
                             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                                Platform terintegrasi untuk publikasi acara akademik, registrasi pelatihan bersertifikat, dan direktori kompetisi kampus secara transparan dan terstandarisasi.
+                                Sentralisasi agenda seminar akademik antar-fakultas, pendaftaran pelatihan keterampilan ber-SKP, direktori kompetisi mahasiswa, dan informasi beasiswa terpadu Universitas Trunojoyo Madura.
                             </p>
-                            <div class="pt-2 flex flex-wrap items-center gap-3">
+
+                            <!-- Tombol Aksi Ganda (Dark Slate Dicoding & Outlined) -->
+                            <div class="pt-2 flex flex-wrap items-center gap-3.5">
                                 <?php if (Auth::check()): ?>
                                     <a href="<?= BASE_URL ?>/index.php?page=<?= Auth::isAdmin() ? 'admin-dashboard' : 'dashboard' ?>" 
-                                       class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg transition shadow-sm inline-flex items-center justify-center">
-                                        Buka Dashboard Saya
+                                       class="px-6 py-3 bg-[#2d3e50] hover:bg-[#1e293b] text-white text-sm font-bold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-gauge-high text-xs"></i>
+                                        <span>Buka Dashboard Saya</span>
                                     </a>
                                 <?php else: ?>
-                                    <a href="<?= BASE_URL ?>/index.php?page=login" 
-                                       class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg transition shadow-sm inline-flex items-center justify-center">
-                                        Masuk ke Portal
+                                    <a href="<?= BASE_URL ?>/index.php?page=register" 
+                                       class="px-6 py-3 bg-[#2d3e50] hover:bg-[#1e293b] text-white text-sm font-bold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                        <span>Mulai Sekarang</span>
                                     </a>
                                     <a href="<?= BASE_URL ?>/index.php?page=events" 
-                                       class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition inline-flex items-center justify-center">
+                                       class="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold rounded-lg transition inline-flex items-center justify-center">
                                         Jelajahi Kegiatan
                                     </a>
                                 <?php endif; ?>
                             </div>
+
+                            <!-- Bar Metrik Sosial Proof UTM -->
+                            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div>
+                                    <span class="text-2xl font-extrabold text-slate-900 block">7</span>
+                                    <span class="text-xs text-slate-500 font-medium">Fakultas Aktif</span>
+                                </div>
+                                <div>
+                                    <span class="text-2xl font-extrabold text-slate-900 block">35+</span>
+                                    <span class="text-xs text-slate-500 font-medium">Program Studi</span>
+                                </div>
+                                <div>
+                                    <span class="text-2xl font-extrabold text-slate-900 block">15.000+</span>
+                                    <span class="text-xs text-slate-500 font-medium">Mahasiswa UTM</span>
+                                </div>
+                                <div>
+                                    <span class="text-2xl font-extrabold text-slate-900 block">Unggul</span>
+                                    <span class="text-xs text-slate-500 font-medium">Akreditasi BAN-PT</span>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <!-- Kolom Kanan: Kotak Agenda Kurasi Kegiatan Terdekat -->
+                        <!-- Kolom Kanan: Gedung Ikonik Graha Utama UTM (Rapi, Bersih, Bebas Elemen Melayang) -->
                         <div class="lg:col-span-5">
-                            <div class="bg-white/95 backdrop-blur-md rounded-xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-                                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-                                    <div>
-                                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Agenda Terdekat</h2>
-                                        <p class="text-xs text-slate-500 mt-0.5">Jadwal kegiatan akademik mendatang</p>
+                            <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
+                                <div class="relative">
+                                    <img src="<?= BASE_URL ?>/assets/img/campus-hero.jpg" 
+                                         alt="Gedung Graha Utama Rektorat Universitas Trunojoyo Madura" 
+                                         class="w-full h-80 sm:h-96 object-cover object-center">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#2d3e50] text-white rounded">
+                                            Kampus Terpadu
+                                        </span>
+                                        <p class="text-base font-bold mt-1.5 leading-snug">Gedung Graha Utama Rektorat</p>
+                                        <p class="text-xs text-slate-300 mt-0.5">Universitas Trunojoyo Madura &bull; Bangkalan</p>
                                     </div>
-                                    <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-slate-700 hover:text-slate-900 transition">
-                                        Lihat Semua &rarr;
-                                    </a>
                                 </div>
-
-                                <div class="space-y-3">
-                                    <?php if (!empty($upcomingEvents)): ?>
-                                        <?php 
-                                        $monthNames = [
-                                            1 => 'JAN', 2 => 'FEB', 3 => 'MAR', 4 => 'APR',
-                                            5 => 'MEI', 6 => 'JUN', 7 => 'JUL', 8 => 'AGU',
-                                            9 => 'SEP', 10 => 'OKT', 11 => 'NOV', 12 => 'DES'
-                                        ];
-                                        foreach ($upcomingEvents as $evt): 
-                                            $evtTime = strtotime($evt['start_date']);
-                                            $evtDay = date('d', $evtTime);
-                                            $evtMonth = $monthNames[(int)date('n', $evtTime)] ?? date('M', $evtTime);
-                                        ?>
-                                            <div class="flex items-start gap-3.5 p-3 rounded-lg hover:bg-slate-50 transition border border-transparent hover:border-slate-100">
-                                                <!-- Kotak Kalender Minimalis -->
-                                                <div class="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex flex-col items-center justify-center flex-shrink-0 text-center">
-                                                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider leading-none"><?= $evtMonth ?></span>
-                                                    <span class="text-base font-extrabold text-slate-900 leading-tight mt-0.5"><?= $evtDay ?></span>
-                                                </div>
-
-                                                <!-- Detail Event -->
-                                                <div class="flex-1 min-w-0">
-                                                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5 truncate">
-                                                        <?= Security::e($evt['category_name'] ?? 'Akademik') ?>
-                                                    </span>
-                                                    <h3 class="text-sm font-semibold text-slate-900 leading-snug truncate">
-                                                        <a href="<?= BASE_URL ?>/index.php?page=events" class="hover:text-slate-700 transition">
-                                                            <?= Security::e($evt['title']) ?>
-                                                        </a>
-                                                    </h3>
-                                                    <p class="text-xs text-slate-500 mt-1 flex items-center gap-2">
-                                                        <span>Kuota: <?= (int)$evt['quota'] ?> Kursi</span>
-                                                        <span class="text-slate-300">&bull;</span>
-                                                        <span class="truncate"><?= Security::e($evt['location']) ?></span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <div class="py-8 text-center text-sm text-slate-500">
-                                            Belum ada agenda mendatang yang dipublikasikan.
-                                        </div>
-                                    <?php endif; ?>
+                                <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+                                    <div class="flex items-center gap-2 text-slate-700">
+                                        <i class="fa-solid fa-award text-amber-500 text-sm"></i>
+                                        <span class="font-semibold">Akreditasi Institusi: UNGGUL</span>
+                                    </div>
+                                    <span class="text-slate-400 font-mono text-[11px]">BAN-PT</span>
                                 </div>
                             </div>
                         </div>
@@ -172,44 +165,287 @@ switch ($page) {
                 </div>
             </section>
 
-            <!-- Seksi 3 Layanan Utama Berbasis Tipografi Elegan -->
-            <section class="py-14 bg-white border-b border-slate-200">
+            <!-- 2. ALUR KEGIATAN & PENGEMBANGAN MAHASISWA (Ciri Khas Learning Path Dicoding) -->
+            <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="max-w-xl mb-10">
-                        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Arsitektur Ekosistem</h2>
-                        <p class="text-2xl font-bold text-slate-900 tracking-tight mt-1">Tiga Layanan Utama Mahasiswa</p>
+                    
+                    <div class="max-w-2xl mb-12">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-md inline-block mb-2">
+                            Pilar Pengembangan Kampus
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Alur Kegiatan &amp; Portofolio Mahasiswa UTM
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Kurasi program terstruktur lintas 7 fakultas untuk memperkaya portofolio akademik, riset, dan keterampilan profesional mahasiswa Universitas Trunojoyo Madura.
+                        </p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-y border-slate-200">
-                        <!-- Layanan 1 -->
-                        <div class="py-8 md:pr-8">
-                            <span class="text-xs font-mono font-bold text-slate-400">01</span>
-                            <h3 class="text-base font-bold text-slate-900 mt-3 mb-2">Event & Tiket Digital</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Penerbitan tiket digital kegiatan seminar dan konferensi akademik dengan kode unik tiket serta verifikasi presensi terpusat.
+                    <!-- Grid 4 Alur Keahlian Lintas Fakultas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Alur 1: Sains & Keteknikan -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4 group-hover:bg-[#2d3e50] group-hover:text-white transition">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded uppercase tracking-wider">
+                                    Fakultas Teknik
+                                </span>
+                                <h3 class="text-base font-bold text-slate-900 mt-2.5 leading-snug">
+                                    Sains &amp; Rekayasa Teknologi
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Informatika, otomasi mekatronika, sistem tenaga listrik, tata kelola industri, dan inkubasi perangkat lunak cerdas.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">FT &bull; 8 Program Studi</span>
+                                <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat Alur</a>
+                            </div>
+                        </div>
+
+                        <!-- Alur 2: Ekonomi, Bisnis & Syariah -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:bg-[#2d3e50] group-hover:text-white transition">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded uppercase tracking-wider">
+                                    FEB &amp; Keislaman
+                                </span>
+                                <h3 class="text-base font-bold text-slate-900 mt-2.5 leading-snug">
+                                    Ekonomi, Bisnis &amp; Syariah
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Manajemen keuangan, akuntansi publik, riset pembangunan ekonomi daerah, hukum bisnis syariah, dan kewirausahaan.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">FEB &amp; FIK &bull; 8 Prodi</span>
+                                <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat Alur</a>
+                            </div>
+                        </div>
+
+                        <!-- Alur 3: Pertanian, Bioindustri & Pesisir -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-[#2d3e50] group-hover:text-white transition">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded uppercase tracking-wider">
+                                    Fakultas Pertanian
+                                </span>
+                                <h3 class="text-base font-bold text-slate-900 mt-2.5 leading-snug">
+                                    Pertanian &amp; Bioindustri Pesisir
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Agribisnis, agroekoteknologi, hilirisasi produk pangan lokal, ilmu kelautan, serta konservasi perairan Madura.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">Faperta &bull; 5 Program Studi</span>
+                                <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat Alur</a>
+                            </div>
+                        </div>
+
+                        <!-- Alur 4: Hukum, Sosial & Humaniora -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:bg-[#2d3e50] group-hover:text-white transition">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded uppercase tracking-wider">
+                                    Hukum, Sosial &amp; Edukasi
+                                </span>
+                                <h3 class="text-base font-bold text-slate-900 mt-2.5 leading-snug">
+                                    Hukum, Sosial &amp; Pendidikan
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Advokasi hukum, studi sosiologi dan budaya, ilmu komunikasi, psikologi terapan, serta inovasi pendidikan guru.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">FH, FISIB, FKIP &bull; 14 Prodi</span>
+                                <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat Alur</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. AGENDA & PELATIHAN TERDEKAT (Kartu Kegiatan Terkurasi dari Database) -->
+            <section class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Jadwal Terjadwal</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                                Agenda Kegiatan &amp; Pelatihan Terdekat
+                            </h2>
+                        </div>
+                        <a href="<?= BASE_URL ?>/index.php?page=events" class="text-xs font-semibold text-blue-600 hover:text-blue-700 transition">
+                            Lihat Semua Kegiatan
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <?php if (!empty($upcomingEvents)): ?>
+                            <?php 
+                            $monthNames = [
+                                1 => 'JAN', 2 => 'FEB', 3 => 'MAR', 4 => 'APR',
+                                5 => 'MEI', 6 => 'JUN', 7 => 'JUL', 8 => 'AGU',
+                                9 => 'SEP', 10 => 'OKT', 11 => 'NOV', 12 => 'DES'
+                            ];
+                            foreach ($upcomingEvents as $evt): 
+                                $evtTime = strtotime($evt['start_date']);
+                                $evtDay = date('d', $evtTime);
+                                $evtMonth = $monthNames[(int)date('n', $evtTime)] ?? date('M', $evtTime);
+                            ?>
+                                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between">
+                                    <div>
+                                        <!-- Header Kartu: Tanggal & Kategori -->
+                                        <div class="flex items-center justify-between gap-3 mb-4">
+                                            <div class="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex flex-col items-center justify-center flex-shrink-0 text-center">
+                                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider leading-none"><?= $evtMonth ?></span>
+                                                <span class="text-base font-extrabold text-slate-900 leading-tight mt-0.5"><?= $evtDay ?></span>
+                                            </div>
+                                            <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded uppercase">
+                                                <?= Security::e($evt['category_name'] ?? 'Akademik') ?>
+                                            </span>
+                                        </div>
+
+                                        <!-- Judul Event -->
+                                        <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                                            <a href="<?= BASE_URL ?>/index.php?page=event-detail&id=<?= (int)$evt['id'] ?>" class="hover:text-blue-600 transition">
+                                                <?= Security::e($evt['title']) ?>
+                                            </a>
+                                        </h3>
+
+                                        <!-- Lokasi & Kuota -->
+                                        <div class="mt-3 space-y-1.5 text-xs text-slate-500">
+                                            <div class="flex items-center gap-2">
+                                                <i class="fa-solid fa-location-dot text-slate-400 w-3.5 text-center"></i>
+                                                <span class="truncate"><?= Security::e($evt['location'] ?? 'Kampus Utama') ?></span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <i class="fa-solid fa-users text-slate-400 w-3.5 text-center"></i>
+                                                <span>Kuota: <?= (int)$evt['quota'] ?> Kursi</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Footer Kartu -->
+                                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                        <span class="text-xs font-bold text-emerald-700">
+                                            <?= ((float)($evt['price'] ?? 0) <= 0) ? 'Gratis' : 'Rp ' . number_format((float)$evt['price'], 0, ',', '.') ?>
+                                        </span>
+                                        <a href="<?= BASE_URL ?>/index.php?page=event-detail&id=<?= (int)$evt['id'] ?>" 
+                                           class="text-xs font-semibold text-slate-900 hover:text-blue-600 transition">
+                                            Detail Kegiatan
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <div class="col-span-3 py-12 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
+                                Belum ada agenda mendatang yang dipublikasikan saat ini.
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 4. NILAI UNGGUL & FASILITAS KAMPUS (Ekosistem UTM) -->
+            <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="max-w-xl mb-12">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Standar Mutu &amp; Integrasi</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+                            Mengapa Memilih Campus Connect UTM
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-base mb-4">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900">Lintas 7 Fakultas UTM</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                Sentralisasi seluruh informasi dan agenda dari Fakultas Teknik, FEB, FH, Faperta, FISIB, FKIP, dan FIK dalam satu pintu.
                             </p>
                         </div>
 
-                        <!-- Layanan 2 -->
-                        <div class="py-8 md:px-8">
-                            <span class="text-xs font-mono font-bold text-slate-400">02</span>
-                            <h3 class="text-base font-bold text-slate-900 mt-3 mb-2">Pelatihan & Sertifikasi</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Penguatan kompetensi praktis mahasiswa melalui kelas workshop terstruktur, distribusi silabus instruktur, dan catatan kehadiran tervalidasi.
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-base mb-4">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900">Rekam SKP &amp; SKPI Resmi</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                Setiap sertifikat kegiatan terverifikasi otomatis masuk catatan Satuan Kredit Partisipasi dan portofolio ijazah mahasiswa.
                             </p>
                         </div>
 
-                        <!-- Layanan 3 -->
-                        <div class="py-8 md:pl-8">
-                            <span class="text-xs font-mono font-bold text-slate-400">03</span>
-                            <h3 class="text-base font-bold text-slate-900 mt-3 mb-2">Kompetisi & Beasiswa</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Direktori terpadu untuk pemantauan batas waktu lomba inovasi nasional, registrasi delegasi kampus, dan kurasi program beasiswa aktif.
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-base mb-4">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900">Presensi Graha Utama &amp; Aula</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                Penerbitan e-ticket berbasis kode presensi aman untuk seminar di Graha Utama, Cakra Hall, dan ruang kuliah bersama.
                             </p>
                         </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-base mb-4">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900">Direktori Beasiswa Terpadu</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                Notifikasi periodik beasiswa KIP Kuliah, Bank Indonesia, Djarum Plus, Pemprov Jatim, dan pendanaan riset mandiri.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5. CALL TO ACTION BANNER (Dark Slate ala Dicoding) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="bg-[#2d3e50] rounded-2xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-md">
+                    <div class="space-y-2 max-w-xl text-center md:text-left">
+                        <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                            Akselerasi Prestasimu di Universitas Trunojoyo Madura
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Bergabung bersama ribuan mahasiswa aktif dari 7 fakultas untuk mengakses seluruh agenda kegiatan, pelatihan bersertifikat, dan peluang beasiswa kampus.
+                        </p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <?php if (Auth::check()): ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=<?= Auth::isAdmin() ? 'admin-dashboard' : 'dashboard' ?>" 
+                               class="px-6 py-3.5 bg-white hover:bg-slate-100 text-[#2d3e50] font-bold text-xs uppercase tracking-wider rounded-lg transition shadow-sm inline-block">
+                                Buka Dashboard Saya
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=register" 
+                               class="px-6 py-3.5 bg-white hover:bg-slate-100 text-[#2d3e50] font-bold text-xs uppercase tracking-wider rounded-lg transition shadow-sm inline-block">
+                                Daftar Akun Mahasiswa
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>
+
         </main>
         <?php
         require_once __DIR__ . '/views/layouts/footer.php';

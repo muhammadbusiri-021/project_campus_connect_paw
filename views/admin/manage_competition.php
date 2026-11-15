@@ -2,41 +2,45 @@
 declare(strict_types=1);
 
 /**
- * UI-57: Manajemen Direktori Kompetisi & Lomba Prestasi
- * Modul 6: Lead / Aku (Admin Dashboard & Control)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-54: MANAJEMEN DIREKTORI KOMPETISI & LOMBA PRESTASI
+ * ============================================================================
+ * Modul 6: Moh. Busiri (Admin Dashboard & Control)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-gauge-high"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-gauge-high text-slate-400"></i>
             <span>Dashboard</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Manajemen Kompetisi</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Manajemen Kompetisi</span>
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 rounded">
                     Prestasi Mahasiswa
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-57</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Manajemen Direktori Kompetisi
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Kurasi informasi ajang lomba prestasi nasional, panduan teknis rulebook, dan batas proposal
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Kurasi informasi ajang lomba prestasi nasional, panduan teknis rulebook, dan batas proposal mahasiswa UTM.
             </p>
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=competitions" 
-           class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 self-start sm:self-auto">
+           class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2 self-start sm:self-auto">
             <i class="fa-solid fa-arrow-up-right-from-square text-slate-400"></i>
             <span>Lihat Tampilan Publik</span>
         </a>
@@ -48,15 +52,15 @@ declare(strict_types=1);
             <input type="hidden" name="page" value="admin-competitions">
 
             <div class="sm:col-span-8 relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
                 <input type="text" name="q" value="<?= Security::e($search) ?>" 
                        placeholder="Cari judul kompetisi, penyelenggara, atau kata kunci..." 
-                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                       class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
             </div>
 
             <div class="sm:col-span-3">
                 <select name="category" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all">Semua Bidang Kompetisi</option>
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?= Security::e($cat['category']) ?>" <?= $category === $cat['category'] ? 'selected' : '' ?>>
@@ -68,7 +72,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-1">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Filter
                 </button>
             </div>
@@ -82,7 +86,7 @@ declare(strict_types=1);
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         <th class="px-5 py-3.5">Nama Kompetisi</th>
-                        <th class="px-5 py-3.5">Bidang & Penyelenggara</th>
+                        <th class="px-5 py-3.5">Bidang &amp; Penyelenggara</th>
                         <th class="px-5 py-3.5">Batas Akhir (Deadline)</th>
                         <th class="px-5 py-3.5">Tautan Rulebook</th>
                         <th class="px-5 py-3.5 text-right">Aksi</th>
@@ -107,7 +111,7 @@ declare(strict_types=1);
                                 </td>
 
                                 <td class="px-5 py-4">
-                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded block w-fit mb-1">
+                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded block w-fit mb-1 uppercase">
                                         <?= Security::e($c['category']) ?>
                                     </span>
                                     <span class="text-slate-600"><?= Security::e($c['organizer']) ?></span>
@@ -115,7 +119,7 @@ declare(strict_types=1);
 
                                 <td class="px-5 py-4">
                                     <p class="font-semibold text-slate-800"><?= date('d M Y', $deadlineTime) ?></p>
-                                    <span class="text-[10px] font-bold <?= $daysLeft <= 7 ? 'text-amber-600' : 'text-slate-400' ?>">
+                                    <span class="text-[10px] font-bold uppercase <?= $daysLeft <= 7 ? 'text-amber-600' : 'text-slate-400' ?>">
                                         <?= $daysLeft >= 0 ? $daysLeft . ' Hari Lagi' : 'Telah Berakhir' ?>
                                     </span>
                                 </td>
@@ -134,7 +138,7 @@ declare(strict_types=1);
 
                                 <td class="px-5 py-4 text-right">
                                     <a href="<?= BASE_URL ?>/index.php?page=competition-detail&id=<?= (int)$c['id'] ?>" 
-                                       class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-sm">
+                                       class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
                                         Rincian
                                     </a>
                                 </td>

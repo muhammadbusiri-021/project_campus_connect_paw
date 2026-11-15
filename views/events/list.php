@@ -45,12 +45,12 @@ declare(strict_types=1);
     <!-- Filter Tab Kategori Cepat -->
     <div class="flex flex-wrap items-center gap-2 mb-8 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=events" 
-           class="px-3.5 py-1.5 rounded-full transition <?= empty($categoryId) ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+           class="px-3.5 py-1.5 rounded-full transition <?= empty($categoryId) ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
             Semua Rumpun
         </a>
         <?php foreach ($categories as $cat): ?>
             <a href="<?= BASE_URL ?>/index.php?page=events&category=<?= $cat['id'] ?>" 
-               class="px-3.5 py-1.5 rounded-full transition <?= $categoryId === (int)$cat['id'] ? 'bg-slate-900 text-white font-medium shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
+               class="px-3.5 py-1.5 rounded-full transition <?= $categoryId === (int)$cat['id'] ? 'bg-[#2d3e50] text-white font-semibold shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50' ?>">
                 <?= Security::e($cat['name']) ?>
             </a>
         <?php endforeach; ?>
@@ -117,17 +117,24 @@ declare(strict_types=1);
 
                     <!-- Footer Kartu: Sisa Kuota & Tombol Aksi -->
                     <div class="p-5 pt-0">
-                        <div class="py-3 border-t border-slate-100 flex items-center justify-between text-xs mb-3">
-                            <div>
-                                <span class="text-slate-400 block text-[10px] uppercase font-semibold">Biaya</span>
-                                <span class="font-bold text-slate-900"><?= $isFree ? 'Gratis' : ('Rp ' . number_format($price, 0, ',', '.')) ?></span>
-                            </div>
+                        <div class="py-2.5 border-t border-slate-100 text-xs mb-3">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <div>
+                                    <span class="text-slate-400 block text-[10px] uppercase font-semibold">Biaya</span>
+                                    <span class="font-bold text-slate-900"><?= $isFree ? 'Gratis' : ('Rp ' . number_format($price, 0, ',', '.')) ?></span>
+                                </div>
 
-                            <div class="text-right">
-                                <span class="text-slate-400 block text-[10px] uppercase font-semibold">Sisa Kuota</span>
-                                <span class="font-semibold <?= $isFull ? 'text-rose-600' : 'text-slate-900' ?>">
-                                    <?= $isFull ? 'Kuota Penuh' : ($remaining . ' Kursi') ?>
-                                </span>
+                                <div class="text-right">
+                                    <span class="text-slate-400 block text-[10px] uppercase font-semibold">Sisa Kuota</span>
+                                    <span class="font-semibold <?= $isFull ? 'text-rose-600' : 'text-slate-900' ?>">
+                                        <?= $isFull ? 'Kuota Penuh' : ($remaining . ' Kursi') ?>
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Bilah Progres Kuota ala Dicoding -->
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <?php $pct = $quota > 0 ? min(100, round(($registered / $quota) * 100)) : 100; ?>
+                                <div class="h-full rounded-full <?= $isFull ? 'bg-rose-500' : ($pct > 80 ? 'bg-amber-500' : 'bg-[#2d3e50]') ?>" style="width: <?= $pct ?>%"></div>
                             </div>
                         </div>
 
@@ -139,7 +146,7 @@ declare(strict_types=1);
 
                             <?php if (!$isFull): ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=event-register&id=<?= $evt['id'] ?>" 
-                                   class="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg text-center transition shadow-sm">
+                                   class="flex-1 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg text-center transition shadow-sm">
                                     Daftar Tiket
                                 </a>
                             <?php else: ?>

@@ -42,7 +42,7 @@ if ($status === 'attended') {
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         
         <!-- Header Tiket -->
-        <div class="bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="bg-[#2d3e50] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-1">
                     CampusConnect &bull; Tiket Masuk Seminar Resmi

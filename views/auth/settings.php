@@ -50,7 +50,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            required 
                            autocomplete="current-password"
                            placeholder="Masukkan kata sandi lama Anda"
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Kata Sandi Baru -->
@@ -64,7 +64,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            required 
                            autocomplete="new-password"
                            placeholder="Minimal 8 karakter"
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Konfirmasi Kata Sandi Baru -->
@@ -78,13 +78,13 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            required 
                            autocomplete="new-password"
                            placeholder="Ketik ulang kata sandi baru"
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Tombol Submit -->
                 <div class="pt-2">
                     <button type="submit" 
-                            class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium transition shadow-sm">
+                            class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-xs font-semibold transition shadow-sm">
                         Simpan Kata Sandi Baru
                     </button>
                 </div>

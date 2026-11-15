@@ -5,24 +5,32 @@ declare(strict_types=1);
  * ============================================================================
  * CAMPUS CONNECT - UI-34: JADWAL KELAS PELATIHAN MAHASISWA
  * ============================================================================
- * Linimasa sesi pelatihan aktif yang diikuti oleh mahasiswa.
+ * Linimasa sesi pelatihan aktif yang diikuti oleh mahasiswa UTM.
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 ?>
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Header Jadwal -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 mb-8 border-b border-slate-200 gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 mb-8 border-b border-slate-200/80 gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                    Jadwal Belajar
+                </span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Jadwal Kelas Pelatihan Saya
             </h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                Pantau linimasa sesi pembelajaran aktif dan akses materi bimbingan teknis.
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Pantau linimasa sesi pembelajaran aktif dan akses materi bimbingan teknis terstruktur.
             </p>
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=training" 
-           class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-2">
+           class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
             <i class="fa-solid fa-plus text-slate-300"></i>
             <span>Daftar Pelatihan Lain</span>
         </a>
@@ -57,35 +65,35 @@ declare(strict_types=1);
                     <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-2 mb-1.5">
-                                <span class="px-2 py-0.5 text-[10px] font-semibold rounded uppercase border <?= $statusBadge ?>">
+                                <span class="px-2.5 py-0.5 text-[10px] font-bold rounded uppercase border <?= $statusBadge ?>">
                                     <?= $statusLabel ?>
                                 </span>
                                 <span class="text-xs text-slate-400">&bull;</span>
-                                <span class="text-xs text-slate-500">Terdaftar: <?= date('d M Y', strtotime($item['enrolled_at'])) ?></span>
+                                <span class="text-xs text-slate-500 font-mono">Terdaftar: <?= date('d M Y', strtotime($item['enrolled_at'])) ?></span>
                             </div>
 
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900">
-                                <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= $item['training_id'] ?>" class="hover:text-slate-700 transition">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                                <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= $item['training_id'] ?>" class="hover:text-blue-600 transition">
                                     <?= Security::e($item['title']) ?>
                                 </a>
                             </h3>
 
                             <p class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-3">
-                                <span><i class="fa-solid fa-chalkboard-user text-slate-400 mr-1"></i><?= Security::e($item['instructor']) ?></span>
+                                <span><i class="fa-solid fa-chalkboard-user text-slate-400 mr-1.5"></i><?= Security::e($item['instructor']) ?></span>
                                 <span class="text-slate-300">&bull;</span>
-                                <span><i class="fa-regular fa-calendar text-slate-400 mr-1"></i><?= date('d M', $startDate) ?> &ndash; <?= date('d M Y', $endDate) ?></span>
+                                <span><i class="fa-regular fa-calendar text-slate-400 mr-1.5"></i><?= date('d M', $startDate) ?> s/d <?= date('d M Y', $endDate) ?></span>
                             </p>
                         </div>
 
                         <div class="flex items-center gap-2 flex-shrink-0">
                             <a href="<?= BASE_URL ?>/index.php?page=training-material&id=<?= $item['training_id'] ?>" 
-                               class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
+                               class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-pdf text-xs"></i>
                                 <span>Modul Silabus</span>
                             </a>
 
                             <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= $item['training_id'] ?>" 
-                               class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
+                               class="px-3.5 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs">
                                 Detail
                             </a>
                         </div>
@@ -98,10 +106,7 @@ declare(strict_types=1);
                     <i class="fa-solid fa-graduation-cap text-base"></i>
                 </div>
                 <h3 class="text-sm font-bold text-slate-900">Belum Ada Pelatihan Diikuti</h3>
-                <p class="text-xs text-slate-500 mt-1">Daftar kelas pelatihan sekarang untuk meningkatkan keterampilan dan portofolio Anda.</p>
-                <a href="<?= BASE_URL ?>/index.php?page=training" class="inline-block mt-4 text-xs font-semibold text-slate-900 hover:underline">
-                    Jelajahi Katalog Pelatihan &rarr;
-                </a>
+                <p class="text-xs text-slate-500 mt-1">Jelajahi katalog pelatihan untuk mendaftarkan diri pada program bimbingan teknis yang sesuai.</p>
             </div>
         <?php endif; ?>
     </div>

@@ -19,6 +19,9 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
         
         <!-- Header Identitas Halaman -->
         <div class="text-center">
+            <a href="<?= BASE_URL ?>/index.php" class="inline-block mb-3 focus:outline-none group">
+                <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-12 w-auto mx-auto object-contain transition group-hover:scale-105">
+            </a>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">
                 Pendaftaran Akun Mahasiswa
             </h1>
@@ -43,8 +46,8 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                            id="name" 
                            name="name" 
                            required 
-                           placeholder="contoh: Candra Wijaya" 
-                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                           placeholder="contoh: Muhammad Ariffian" 
+                           class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                 </div>
 
                 <!-- Grid Baris: NIM & Email Kampus -->
@@ -58,7 +61,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                                name="nim" 
                                required 
                                placeholder="contoh: 230101007" 
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
 
                     <div>
@@ -69,29 +72,73 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                                id="email" 
                                name="email" 
                                required 
-                               placeholder="nim@mhs.kampus.ac.id" 
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               placeholder="nim@student.trunojoyo.ac.id" 
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
                 </div>
 
-                <!-- Bidang Input: Program Studi -->
+                <!-- Bidang Input: Program Studi (Universitas Trunojoyo Madura) -->
                 <div>
                     <label for="prodi" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Program Studi
+                        Fakultas &amp; Program Studi
                     </label>
                     <select id="prodi" 
                             name="prodi" 
                             required 
-                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                        <option value="" disabled selected>Pilih Program Studi Anda</option>
-                        <option value="Teknik Informatika">Teknik Informatika (Fakultas Ilmu Komputer)</option>
-                        <option value="Sistem Informasi">Sistem Informasi (Fakultas Ilmu Komputer)</option>
-                        <option value="Teknik Komputer">Teknik Komputer (Fakultas Ilmu Komputer)</option>
-                        <option value="Teknik Elektro">Teknik Elektro (Fakultas Teknik)</option>
-                        <option value="Teknik Industri">Teknik Industri (Fakultas Teknik)</option>
-                        <option value="Manajemen Bisnis">Manajemen Bisnis (Fakultas Ekonomi &amp; Bisnis)</option>
-                        <option value="Akuntansi">Akuntansi (Fakultas Ekonomi &amp; Bisnis)</option>
-                        <option value="Desain Komunikasi Visual">Desain Komunikasi Visual (Fakultas Seni &amp; Desain)</option>
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
+                        <option value="" disabled selected>Pilih Program Studi (7 Fakultas UTM)</option>
+                        
+                        <optgroup label="Fakultas Teknik (FT)">
+                            <option value="Teknik Informatika">S1 Teknik Informatika</option>
+                            <option value="Sistem Informasi">S1 Sistem Informasi</option>
+                            <option value="Teknik Industri">S1 Teknik Industri</option>
+                            <option value="Teknik Elektro">S1 Teknik Elektro</option>
+                            <option value="Teknik Mesin">S1 Teknik Mesin</option>
+                            <option value="Teknik Mekatronika">S1 Teknik Mekatronika</option>
+                            <option value="D3 Manajemen Informatika">D3 Manajemen Informatika</option>
+                            <option value="D3 Teknik Mesin">D3 Teknik Mesin</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Ekonomi dan Bisnis (FEB)">
+                            <option value="Manajemen">S1 Manajemen</option>
+                            <option value="Akuntansi">S1 Akuntansi</option>
+                            <option value="Ekonomi Pembangunan">S1 Ekonomi Pembangunan</option>
+                            <option value="D3 Akuntansi Sektor Publik">D3 Akuntansi Sektor Publik</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Hukum (FH)">
+                            <option value="Ilmu Hukum">S1 Ilmu Hukum</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Pertanian (Faperta)">
+                            <option value="Agribisnis">S1 Agribisnis</option>
+                            <option value="Agroekoteknologi">S1 Agroekoteknologi</option>
+                            <option value="Teknologi Industri Pertanian">S1 Teknologi Industri Pertanian (TIP)</option>
+                            <option value="Ilmu Kelautan">S1 Ilmu Kelautan</option>
+                            <option value="Manajemen Sumberdaya Perairan">S1 Manajemen Sumberdaya Perairan (MSP)</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Ilmu Sosial dan Ilmu Budaya (FISIB)">
+                            <option value="Sosiologi">S1 Sosiologi</option>
+                            <option value="Ilmu Komunikasi">S1 Ilmu Komunikasi</option>
+                            <option value="Sastra Inggris">S1 Sastra Inggris</option>
+                            <option value="Psikologi">S1 Psikologi</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Keguruan dan Ilmu Pendidikan (FKIP)">
+                            <option value="Pendidikan Guru Sekolah Dasar">S1 PGSD</option>
+                            <option value="Pendidikan Guru PAUD">S1 PG PAUD</option>
+                            <option value="Pendidikan Informatika">S1 Pendidikan Informatika</option>
+                            <option value="Pendidikan IPA">S1 Pendidikan IPA</option>
+                            <option value="Pendidikan Bahasa dan Sastra Indonesia">S1 PBSI</option>
+                        </optgroup>
+
+                        <optgroup label="Fakultas Keislaman (FIK)">
+                            <option value="Hukum Bisnis Syariah">S1 Hukum Bisnis Syariah</option>
+                            <option value="Ekonomi Syariah">S1 Ekonomi Syariah</option>
+                            <option value="Manajemen Zakat dan Wakaf">S1 Manajemen Zakat dan Wakaf</option>
+                            <option value="Hukum Keluarga Islam">S1 Hukum Keluarga Islam (AHS)</option>
+                        </optgroup>
                     </select>
                 </div>
 
@@ -106,7 +153,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                                name="password" 
                                required 
                                placeholder="Minimal 8 karakter" 
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
 
                     <div>
@@ -118,7 +165,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                                name="password_confirm" 
                                required 
                                placeholder="Ulangi kata sandi" 
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
                 </div>
 
@@ -132,7 +179,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                 <!-- Tombol Submit -->
                 <div class="pt-2">
                     <button type="submit" 
-                            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                            class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-user-plus text-slate-300 text-xs"></i>
                         <span>Daftar Akun Mahasiswa</span>
                     </button>

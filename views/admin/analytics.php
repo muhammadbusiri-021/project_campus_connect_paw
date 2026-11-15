@@ -2,8 +2,11 @@
 declare(strict_types=1);
 
 /**
- * UI-59: Analitik Partisipasi Mahasiswa & Sebaran Fakultas
- * Modul 6: Lead / Aku (Admin Dashboard & Control)
+ * ============================================================================
+ * CAMPUS CONNECT - UI-51: ANALITIK PARTISIPASI MAHASISWA & SEBARAN FAKULTAS
+ * ============================================================================
+ * Modul 6: Moh. Busiri (Admin Dashboard & Control)
+ * Standar Desain: Dicoding Dark Slate (#2d3e50).
  */
 
 $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_name'] : 'Semua Fakultas';
@@ -12,34 +15,35 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
     
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs text-slate-500">
-        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-gauge-high"></i>
+        <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="hover:text-slate-900 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-gauge-high text-slate-400"></i>
             <span>Dashboard</span>
         </a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-        <span class="text-slate-800 font-medium">Analitik Portal</span>
+        <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+        <span class="text-slate-800 font-semibold">Analitik Portal</span>
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 rounded">
                     Intelijen Data
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-59</span>
+                <span class="text-xs text-slate-400">&bull;</span>
+                <span class="text-xs text-slate-500">Universitas Trunojoyo Madura</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Analitik & Statistik Kemahasiswaan
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Analitik &amp; Statistik Kemahasiswaan
             </h1>
-            <p class="text-sm text-slate-500 mt-1">
-                Visualisasi distribusi partisipasi kegiatan, sebaran fakultas, dan rasio kehadiran
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Visualisasi distribusi partisipasi kegiatan, sebaran 7 fakultas, dan rasio kehadiran presensi mahasiswa UTM.
             </p>
         </div>
 
         <a href="<?= BASE_URL ?>/index.php?page=admin-reports" 
-           class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 self-start sm:self-auto">
-            <i class="fa-solid fa-file-export"></i>
+           class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-file-export text-slate-300"></i>
             <span>Ekspor Laporan</span>
         </a>
     </div>
@@ -47,25 +51,25 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
     <!-- 4 Metrik Ringkasan Analitik -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Tiket Dipesan</span>
-            <span class="text-2xl font-bold text-slate-900 mt-1 block"><?= number_format($totalRegistered) ?></span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Tiket Dipesan</span>
+            <span class="text-2xl font-black text-slate-900 mt-1 block"><?= number_format($totalRegistered) ?></span>
             <p class="text-[11px] text-slate-400 mt-1">Akumulasi seluruh kegiatan</p>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Presensi Hadir</span>
-            <span class="text-2xl font-bold text-emerald-600 mt-1 block"><?= number_format($totalAttended) ?></span>
-            <p class="text-[11px] text-slate-400 mt-1">Terverifikasi di gate</p>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Presensi Hadir</span>
+            <span class="text-2xl font-black text-emerald-600 mt-1 block"><?= number_format($totalAttended) ?></span>
+            <p class="text-[11px] text-slate-400 mt-1">Terverifikasi di gate UTM</p>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Rasio Kehadiran</span>
-            <span class="text-2xl font-bold text-blue-600 mt-1 block"><?= $attendanceRate ?>%</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Rasio Kehadiran</span>
+            <span class="text-2xl font-black text-blue-600 mt-1 block"><?= $attendanceRate ?>%</span>
             <p class="text-[11px] text-slate-400 mt-1">Konversi pendaftar ke hadir</p>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Fakultas Teraktif</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Fakultas Teraktif</span>
             <span class="text-sm font-bold text-slate-900 mt-2 block truncate"><?= Security::e($topFaculty) ?></span>
             <p class="text-[11px] text-slate-400 mt-1">Partisipasi tertinggi</p>
         </div>
@@ -74,13 +78,13 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
     <!-- Grid Analisis: Sebaran Fakultas + Sebaran Kategori -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         
-        <!-- 1. Distribusi Mahasiswa per Fakultas -->
+        <!-- 1. Distribusi Mahasiswa per Fakultas UTM -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
+            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-building-columns text-slate-400"></i>
-                <span>Sebaran Mahasiswa per Fakultas</span>
+                <span>Sebaran Mahasiswa per Fakultas UTM</span>
             </h2>
-            <p class="text-xs text-slate-500 mb-5">Proporsi akun mahasiswa aktif yang terdaftar di sistem</p>
+            <p class="text-xs text-slate-500 mb-5">Proporsi akun mahasiswa aktif yang terdaftar di sistem dari 7 fakultas</p>
 
             <div class="space-y-4">
                 <?php if (!empty($facultyDistribution)): 
@@ -96,7 +100,7 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
                                 <span class="font-bold text-slate-900"><?= $cnt ?> Mahasiswa</span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-blue-600 rounded-full" style="width: <?= max(8, $pct) ?>%"></div>
+                                <div class="h-full bg-[#2d3e50] rounded-full transition-all" style="width: <?= max(8, $pct) ?>%"></div>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -108,11 +112,11 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
 
         <!-- 2. Sebaran Kategori Kegiatan -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
+            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-tags text-slate-400"></i>
                 <span>Distribusi Kategori Kegiatan</span>
             </h2>
-            <p class="text-xs text-slate-500 mb-5">Klasifikasi program kegiatan yang diselenggarakan</p>
+            <p class="text-xs text-slate-500 mb-5">Klasifikasi program kegiatan yang diselenggarakan di kampus UTM</p>
 
             <div class="space-y-4">
                 <?php if (!empty($eventCategoryDistribution)): 
@@ -128,7 +132,7 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
                                 <span class="font-bold text-slate-900"><?= $cnt ?> Agenda</span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-purple-600 rounded-full" style="width: <?= max(8, $pct) ?>%"></div>
+                                <div class="h-full bg-slate-700 rounded-full transition-all" style="width: <?= max(8, $pct) ?>%"></div>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -141,11 +145,11 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
 
     <!-- 3. Top 5 Event Paling Diminati -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
+        <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-2">
             <i class="fa-solid fa-fire text-amber-500"></i>
             <span>Top Kegiatan Paling Diminati</span>
         </h2>
-        <p class="text-xs text-slate-500 mb-5">Kegiatan dengan jumlah registrasi peserta terbanyak</p>
+        <p class="text-xs text-slate-500 mb-5">Kegiatan dengan jumlah registrasi peserta terbanyak di UTM</p>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -169,13 +173,13 @@ $topFaculty = !empty($facultyDistribution) ? $facultyDistribution[0]['faculty_na
                                 <td class="px-4 py-3 font-bold text-slate-500">
                                     #<?= $idx + 1 ?>
                                 </td>
-                                <td class="px-4 py-3 font-semibold text-slate-900">
+                                <td class="px-4 py-3 font-bold text-slate-900">
                                     <?= Security::e($te['title']) ?>
                                 </td>
                                 <td class="px-4 py-3 text-slate-600">
                                     <?= $quota ?> Kursi
                                 </td>
-                                <td class="px-4 py-3 font-bold text-blue-600">
+                                <td class="px-4 py-3 font-bold text-[#2d3e50]">
                                     <?= $registered ?> Peserta
                                 </td>
                                 <td class="px-4 py-3">

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * UI-56: Manajemen Program Pelatihan & Bootcamp
+ * UI-57: Manajemen Program Pelatihan & Bootcamp
  * Modul 6: Lead / Aku (Admin Dashboard & Control)
  */
 ?>
@@ -22,16 +22,16 @@ declare(strict_types=1);
     <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 rounded-full">
                     Sertifikasi & Keterampilan
                 </span>
-                <span class="text-xs text-slate-400">Modul 6 &bull; UI-56</span>
+                <span class="text-xs text-slate-400">Modul 6 &bull; UI-57</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Manajemen Program Pelatihan
             </h1>
             <p class="text-sm text-slate-500 mt-1">
-                Kelola kurikulum bootcamp, status pembukaan kelas, dan kapasitas kuota peserta
+                Kelola kurikulum bootcamp, status pembukaan kelas, dan kapasitas kuota peserta Universitas Trunojoyo Madura
             </p>
         </div>
 
@@ -50,12 +50,12 @@ declare(strict_types=1);
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
                 <input type="text" name="q" value="<?= Security::e($search) ?>" 
                        placeholder="Cari judul pelatihan atau nama instruktur..." 
-                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                       class="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
             </div>
 
             <div class="sm:col-span-3">
                 <select name="status" onchange="this.form.submit()" 
-                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     <option value="all" <?= $status === 'all' ? 'selected' : '' ?>>Semua Status Pelatihan</option>
                     <option value="open" <?= $status === 'open' ? 'selected' : '' ?>>Pendaftaran Terbuka</option>
                     <option value="ongoing" <?= $status === 'ongoing' ? 'selected' : '' ?>>Sedang Berjalan</option>
@@ -65,7 +65,7 @@ declare(strict_types=1);
 
             <div class="sm:col-span-1">
                 <button type="submit" 
-                        class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-sm">
+                        class="w-full py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm">
                     Filter
                 </button>
             </div>
@@ -96,7 +96,7 @@ declare(strict_types=1);
                             <tr class="hover:bg-slate-50/80 transition">
                                 <td class="px-5 py-4">
                                     <h3 class="font-bold text-slate-900 text-sm">
-                                        <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= (int)$t['id'] ?>" class="hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=training-detail&id=<?= (int)$t['id'] ?>" class="hover:text-[#2d3e50] transition">
                                             <?= Security::e($t['title']) ?>
                                         </a>
                                     </h3>
@@ -121,7 +121,7 @@ declare(strict_types=1);
                                             <span class="text-slate-400"><?= $pct ?>%</span>
                                         </div>
                                         <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                            <div class="h-full bg-blue-600 rounded-full" style="width: <?= min(100, $pct) ?>%"></div>
+                                            <div class="h-full bg-[#2d3e50] rounded-full" style="width: <?= min(100, $pct) ?>%"></div>
                                         </div>
                                     </div>
                                 </td>
@@ -149,7 +149,7 @@ declare(strict_types=1);
                                         <input type="hidden" name="training_id" value="<?= (int)$t['id'] ?>">
                                         
                                         <select name="status" onchange="this.form.submit()" 
-                                                class="px-2 py-1 bg-white border border-slate-300 rounded text-xs text-slate-700 font-medium">
+                                                class="px-2 py-1 bg-white border border-slate-300 rounded text-xs text-slate-700 font-medium focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
                                             <option value="open" <?= $t['status'] === 'open' ? 'selected' : '' ?>>Buka</option>
                                             <option value="ongoing" <?= $t['status'] === 'ongoing' ? 'selected' : '' ?>>Berjalan</option>
                                             <option value="completed" <?= $t['status'] === 'completed' ? 'selected' : '' ?>>Selesai</option>

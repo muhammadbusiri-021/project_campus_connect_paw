@@ -22,6 +22,9 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
         
         <!-- Header Identitas Halaman -->
         <div class="text-center">
+            <a href="<?= BASE_URL ?>/index.php" class="inline-block mb-3 focus:outline-none group">
+                <img src="<?= BASE_URL ?>/assets/img/logo_campus_connect.png" alt="Campus Connect Logo" class="h-14 w-auto mx-auto object-contain transition group-hover:scale-105">
+            </a>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">
                 Aktivasi Akun Mahasiswa
             </h1>
@@ -68,7 +71,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                             <input type="hidden" name="email" value="<?= Security::e($user['email']) ?>">
 
                             <button type="submit" 
-                                    class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                                    class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
                                 <span>Aktifkan Akun Sekarang</span>
                             </button>
@@ -76,7 +79,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                     <?php else: ?>
                         <div class="pt-2">
                             <a href="<?= BASE_URL ?>/index.php?page=login" 
-                               class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                               class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-arrow-right-to-bracket text-slate-300 text-xs"></i>
                                 <span>Akun Aktif, Masuk ke Portal</span>
                             </a>
@@ -99,7 +102,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
                                required 
                                value="<?= Security::e($email) ?>"
                                placeholder="contoh: nim@mhs.kampus.ac.id" 
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
                     </div>
 
                     <div class="p-3 bg-slate-50 border border-slate-200/60 rounded-lg text-[11px] text-slate-500 leading-relaxed">
@@ -108,7 +111,7 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
 
                     <div class="pt-2">
                         <button type="submit" 
-                                class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
+                                class="w-full py-2.5 px-4 bg-[#2d3e50] hover:bg-[#1e2b37] text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
                             <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
                             <span>Aktifkan Akun Sekarang</span>
                         </button>
