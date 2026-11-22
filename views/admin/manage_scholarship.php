@@ -82,12 +82,12 @@ declare(strict_types=1);
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Nama Program Beasiswa</th>
-                        <th class="px-5 py-3.5">Mitra / Penyelenggara</th>
-                        <th class="px-5 py-3.5">IPK Min.</th>
-                        <th class="px-5 py-3.5">Batas Pendaftaran</th>
-                        <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5 text-right">Ubah Status</th>
+                        <th class="px-5 py-3.5 min-w-[280px]">Nama Program Beasiswa</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[160px]">Mitra / Penyelenggara</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[90px]">IPK Min.</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[150px]">Batas Pendaftaran</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[100px]">Status</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[160px]">Ubah Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -99,7 +99,7 @@ declare(strict_types=1);
                             <tr class="hover:bg-slate-50/80 transition">
                                 <td class="px-5 py-4">
                                     <h3 class="font-bold text-slate-900 text-sm">
-                                        <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$s['id'] ?>" class="hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$s['id'] ?>" class="hover:text-[#2d3e50] transition">
                                             <?= Security::e($s['title']) ?>
                                         </a>
                                     </h3>
@@ -108,44 +108,47 @@ declare(strict_types=1);
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <span class="font-bold text-slate-800"><?= Security::e($s['provider']) ?></span>
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    <span class="px-2 py-0.5 text-xs font-mono font-bold bg-slate-100 text-slate-700 rounded">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="px-2.5 py-1 text-xs font-mono font-bold bg-slate-100 text-slate-700 rounded-lg">
                                         <?= number_format((float)$s['min_gpa'], 2) ?>
                                     </span>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <p class="font-semibold text-slate-800"><?= date('d M Y', $deadlineTime) ?></p>
                                     <span class="text-[10px] font-bold uppercase <?= $daysLeft <= 7 ? 'text-amber-600' : 'text-slate-400' ?>">
                                         <?= $daysLeft >= 0 ? $daysLeft . ' Hari Lagi' : 'Selesai' ?>
                                     </span>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($s['status'] === 'open'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase">
-                                            Buka
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg uppercase inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-door-open"></i>
+                                            <span>Buka</span>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded uppercase">
-                                            Tutup
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded-lg uppercase inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-lock"></i>
+                                            <span>Tutup</span>
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
-                                    <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-scholarships" class="inline">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
+                                    <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-scholarships" class="inline m-0">
                                         <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
                                         <input type="hidden" name="action" value="toggle_scholarship_status">
                                         <input type="hidden" name="scholarship_id" value="<?= (int)$s['id'] ?>">
                                         <input type="hidden" name="status" value="<?= $s['status'] === 'open' ? 'closed' : 'open' ?>">
                                         <button type="submit" 
-                                                class="px-2.5 py-1 rounded text-xs font-semibold transition <?= $s['status'] === 'open' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
-                                            <?= $s['status'] === 'open' ? 'Tutup Program' : 'Buka Program' ?>
+                                                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap inline-flex items-center gap-1.5 <?= $s['status'] === 'open' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
+                                            <i class="fa-solid <?= $s['status'] === 'open' ? 'fa-lock' : 'fa-door-open' ?>"></i>
+                                            <span><?= $s['status'] === 'open' ? 'Tutup Program' : 'Buka Program' ?></span>
                                         </button>
                                     </form>
                                 </td>

@@ -126,6 +126,17 @@ class Security
     }
 
     /**
+     * Alias praktis untuk setFlash.
+     *
+     * @param string $type Jenis notifikasi: 'success', 'danger', 'error', 'warning', 'info'
+     * @param string $message Isi pesan notifikasi
+     */
+    public static function flash(string $type, string $message): void
+    {
+        self::setFlash($type, $message);
+    }
+
+    /**
      * Mengambil notifikasi flash aktif dan langsung menghapusnya dari sesi (one-time read).
      *
      * @return array{type: string, message: string}|null

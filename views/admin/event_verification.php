@@ -132,12 +132,12 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Peserta</th>
-                        <th class="px-5 py-3.5">Kode Tiket</th>
-                        <th class="px-5 py-3.5">Program Studi</th>
-                        <th class="px-5 py-3.5">Waktu Daftar</th>
-                        <th class="px-5 py-3.5">Status Presensi</th>
-                        <th class="px-5 py-3.5 text-right">Aksi Check-in</th>
+                        <th class="px-5 py-3.5 min-w-[220px]">Peserta</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[140px]">Kode Tiket</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[160px]">Program Studi</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[150px]">Waktu Daftar</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[130px]">Status Presensi</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[160px]">Aksi Check-in</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -149,47 +149,48 @@ $pctAttended = $totalRegistered > 0 ? round(($totalAttended / $totalRegistered) 
                                     <p class="text-[11px] text-slate-500 font-mono mt-0.5">NIM: <?= Security::e($att['user_nim']) ?></p>
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-1 rounded border border-slate-200">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
                                         <?= Security::e($att['ticket_code']) ?>
                                     </span>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <p class="text-slate-700"><?= Security::e($att['prodi'] ?? 'Teknik Informatika') ?></p>
                                 </td>
 
-                                <td class="px-5 py-4 text-slate-500 text-[11px] font-mono">
+                                <td class="px-5 py-4 whitespace-nowrap text-slate-500 text-[11px] font-mono">
                                     <?= date('d M Y, H:i', strtotime($att['registered_at'])) ?>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($att['status'] === 'attended'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase inline-flex items-center gap-1">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg uppercase inline-flex items-center gap-1">
                                             <i class="fa-solid fa-check"></i>
                                             <span>Hadir</span>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded uppercase">
-                                            Belum Check-in
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded-lg uppercase inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-clock"></i>
+                                            <span>Belum Check-in</span>
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
                                     <?php if ($att['status'] !== 'attended'): ?>
-                                        <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-event-verification&event_id=<?= (int)$selectedEventId ?>">
+                                        <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-event-verification&event_id=<?= (int)$selectedEventId ?>" class="inline m-0">
                                             <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
                                             <input type="hidden" name="action" value="check_in">
                                             <input type="hidden" name="registration_id" value="<?= (int)$att['id'] ?>">
                                             <button type="submit" 
-                                                    class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold transition shadow-sm inline-flex items-center gap-1.5">
+                                                    class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition shadow-sm whitespace-nowrap inline-flex items-center gap-1.5">
                                                 <i class="fa-solid fa-clipboard-check"></i>
                                                 <span>Check-in Hadir</span>
                                             </button>
                                         </form>
                                     <?php else: ?>
-                                        <span class="text-[11px] text-emerald-600 font-semibold inline-flex items-center gap-1">
+                                        <span class="text-[11px] text-emerald-600 font-semibold whitespace-nowrap inline-flex items-center gap-1">
                                             <i class="fa-solid fa-circle-check"></i>
                                             <span>Terverifikasi</span>
                                         </span>

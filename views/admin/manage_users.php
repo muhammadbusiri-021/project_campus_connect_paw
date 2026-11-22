@@ -87,12 +87,12 @@ declare(strict_types=1);
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Pengguna</th>
-                        <th class="px-5 py-3.5">NIM & Program Studi</th>
-                        <th class="px-5 py-3.5">Peran</th>
-                        <th class="px-5 py-3.5">Status Akun</th>
-                        <th class="px-5 py-3.5">Terdaftar</th>
-                        <th class="px-5 py-3.5 text-right">Aksi</th>
+                        <th class="px-5 py-3.5 min-w-[240px]">Pengguna</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[180px]">NIM &amp; Program Studi</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[100px]">Peran</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[110px]">Status Akun</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[120px]">Terdaftar</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[190px]">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -114,61 +114,66 @@ declare(strict_types=1);
                                     </div>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <p class="font-semibold text-slate-800"><?= Security::e($u['nim']) ?></p>
                                     <p class="text-[11px] text-slate-500 mt-0.5 truncate max-w-[200px]">
                                         <?= Security::e($u['prodi'] ?? 'Biro Kemahasiswaan') ?>
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($u['role'] === 'admin'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-[#2d3e50] text-white rounded uppercase tracking-wider">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-[#2d3e50] text-white rounded-lg uppercase tracking-wider">
                                             Admin
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded uppercase tracking-wider">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 rounded-lg uppercase tracking-wider">
                                             Mahasiswa
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($u['status'] === 'active'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
-                                            Aktif
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Aktif</span>
                                         </span>
                                     <?php elseif ($u['status'] === 'inactive'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded">
-                                            Nonaktif
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-ban"></i>
+                                            <span>Nonaktif</span>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded">
-                                            Pending
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-clock"></i>
+                                            <span>Pending</span>
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-slate-500 text-[11px]">
+                                <td class="px-5 py-4 whitespace-nowrap text-slate-500 text-[11px]">
                                     <?= date('d M Y', strtotime($u['created_at'])) ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
-                                    <div class="flex items-center justify-end gap-2">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center justify-end gap-2">
                                         <a href="<?= BASE_URL ?>/index.php?page=admin-user-detail&id=<?= (int)$u['id'] ?>" 
-                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition shadow-xs">
-                                            Detail
+                                           class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition shadow-xs whitespace-nowrap inline-flex items-center gap-1.5">
+                                            <i class="fa-regular fa-eye text-slate-400"></i>
+                                            <span>Detail</span>
                                         </a>
 
                                         <?php if ($u['id'] !== Auth::id()): ?>
-                                            <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-users" class="inline">
+                                            <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-users" class="inline m-0">
                                                 <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
                                                 <input type="hidden" name="action" value="toggle_status">
                                                 <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
                                                 <input type="hidden" name="status" value="<?= $u['status'] === 'active' ? 'inactive' : 'active' ?>">
                                                 <button type="submit" 
-                                                        class="px-2.5 py-1 rounded-lg text-xs font-semibold transition <?= $u['status'] === 'active' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
-                                                    <?= $u['status'] === 'active' ? 'Nonaktifkan' : 'Aktifkan' ?>
+                                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap inline-flex items-center gap-1.5 <?= $u['status'] === 'active' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
+                                                    <i class="fa-solid <?= $u['status'] === 'active' ? 'fa-user-slash' : 'fa-user-check' ?>"></i>
+                                                    <span><?= $u['status'] === 'active' ? 'Nonaktifkan' : 'Aktifkan' ?></span>
                                                 </button>
                                             </form>
                                         <?php endif; ?>

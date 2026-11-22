@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+  body { width: 1920px; height: 1080px; background: #ffffff; padding: 50px 70px; position: relative; overflow: hidden; }
+  
+  .accent-bar { display: flex; width: 90px; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 20px; }
+  .accent-1 { flex: 1; background: #0d9488; }
+  .accent-2 { flex: 1; background: #f97316; }
+  
+  .slide-header { margin-bottom: 35px; }
+  .slide-title { font-size: 34px; font-weight: 800; color: #0f172a; }
+  .slide-subtitle { font-size: 16px; color: #64748b; margin-top: 5px; }
+  
+  .canvas {
+    position: relative;
+    width: 100%;
+    height: 780px;
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 30px;
+  }
+  
+  .db-table {
+    position: absolute;
+    width: 440px;
+    background: #ffffff;
+    border: 2px solid #7c3aed;
+    border-radius: 14px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .db-header {
+    background: #7c3aed;
+    color: #ffffff;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .db-table.beasiswa { border-color: #d97706; }
+  .db-table.beasiswa .db-header { background: #d97706; }
+
+  .db-rows { padding: 10px 16px; font-size: 12.5px; }
+  .db-row { display: flex; justify-content: space-between; padding: 3.5px 0; border-bottom: 1px solid #f1f5f9; }
+  .db-row:last-child { border-bottom: none; }
+  .col-name { font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 6px; }
+  .col-type { font-family: monospace; font-size: 11.5px; color: #64748b; font-weight: 600; }
+  
+  .key-badge { font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 4px; }
+  .key-pk { background: #fee2e2; color: #b91c1c; }
+  .key-fk { background: #dbeafe; color: #1d4ed8; }
+
+  .relation-badge {
+    position: absolute;
+    background: #7c3aed;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+  .relation-badge.amber { background: #d97706; }
+
+  /* Stepper Info Box */
+  .stepper-box {
+    position: absolute;
+    bottom: 25px;
+    left: 40px;
+    right: 40px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px 30px;
+  }
+  .stepper-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 12px; text-transform: uppercase; }
+  .stepper-steps { display: flex; justify-content: space-between; }
+  .step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    width: 23%;
+  }
+  .step-num { font-size: 11px; font-weight: 800; color: #d97706; }
+  .step-name { font-size: 13px; font-weight: 700; color: #1e293b; margin-top: 2px; }
+  .step-desc { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+  .slide-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 70px;
+    right: 70px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+  <div class="accent-bar">
+    <div class="accent-1"></div>
+    <div class="accent-2"></div>
+  </div>
+
+  <div class="slide-header">
+    <h1 class="slide-title">Desain Database: Modul Forum &amp; Beasiswa Bertahap</h1>
+    <p class="slide-subtitle">Relasi Diskusi ke Balasan &bull; Skema Transaksi Pendaftaran Beasiswa Mahasiswa dengan Status Bertahap</p>
+  </div>
+
+  <div class="canvas">
+    
+    <svg style="position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none;">
+      <!-- Forum to Replies -->
+      <path d="M 480 140 L 640 140" stroke="#7c3aed" stroke-width="3" fill="none" />
+      
+      <!-- Scholarships to Applications -->
+      <path d="M 480 340 L 640 340" stroke="#d97706" stroke-width="3" fill="none" />
+    </svg>
+
+    <!-- Table 1: FORUM_DISCUSSIONS -->
+    <div class="db-table" style="top: 30px; left: 40px;">
+      <div class="db-header"><span>FORUM_DISCUSSIONS (Thread Forum)</span></div>
+      <div class="db-rows">
+        <div class="db-row"><div class="col-name"><span class="key-badge key-pk">PK</span> id</div><div class="col-type">INT (Auto Inc)</div></div>
+        <div class="db-row"><div class="col-name"><span class="key-badge key-fk">FK</span> user_id</div><div class="col-type">INT (FK Users)</div></div>
+        <div class="db-row"><div class="col-name">category, title</div><div class="col-type">VARCHAR(255)</div></div>
+        <div class="db-row"><div class="col-name">content</div><div class="col-type">TEXT</div></div>
+        <div class="db-row"><div class="col-name">view_count, status</div><div class="col-type">INT, ENUM</div></div>
+      </div>
+    </div>
+
+    <div class="relation-badge" style="top: 127px; left: 535px;">1 : N</div>
+
+    <!-- Table 2: FORUM_REPLIES -->
+    <div class="db-table" style="top: 30px; left: 640px; width: 440px;">
+      <div class="db-header"><span>FORUM_REPLIES (Komentar Balasan)</span></div>
+      <div class="db-rows">
+        <div class="db-row"><div class="col-name"><span class="key-badge key-pk">PK</span> id</div><div class="col-type">INT (Auto Inc)</div></div>
+        <div class="db-row"><div class="col-name"><span class="key-badge key-fk">FK</span> discussion_id, user_id</div><div class="col-type">INT, INT (FK Users)</div></div>
+        <div class="db-row"><div class="col-name">reply_text</div><div class="col-type">TEXT</div></div>
+        <div class="db-row"><div class="col-name">created_at</div><div class="col-type">TIMESTAMP</div></div>
+      </div>
+    </div>
+
+    <!-- Table 3: SCHOLARSHIPS -->
+    <div class="db-table beasiswa" style="top: 240px; left: 40px;">
+      <div class="db-header"><span>SCHOLARSHIPS (Direktori Program Beasiswa)</span></div>
+      <div class="db-rows">
+        <div class="db-row"><div class="col-name"><span class="key-badge key-pk">PK</span> id</div><div class="col-type">INT (Auto Inc)</div></div>
+        <div class="db-row"><div class="col-name">title, provider</div><div class="col-type">VARCHAR(200), VARCHAR</div></div>
+        <div class="db-row"><div class="col-name">min_gpa</div><div class="col-type">DECIMAL(3,2) (IPK Minimal)</div></div>
+        <div class="db-row"><div class="col-name">deadline, status</div><div class="col-type">DATE, ENUM('open','closed')</div></div>
+      </div>
+    </div>
+
+    <div class="relation-badge amber" style="top: 327px; left: 535px;">1 : N</div>
+
+    <!-- Table 4: SCHOLARSHIP_APPLICATIONS (REVISI STATUS BERTAHAP) -->
+    <div class="db-table beasiswa" style="top: 240px; left: 640px; width: 480px;">
+      <div class="db-header"><span>SCHOLARSHIP_APPLICATIONS (Pendaftaran Bertahap)</span></div>
+      <div class="db-rows">
+        <div class="db-row"><div class="col-name"><span class="key-badge key-pk">PK</span> id</div><div class="col-type">INT (Auto Inc)</div></div>
+        <div class="db-row"><div class="col-name"><span class="key-badge key-fk">FK</span> scholarship_id</div><div class="col-type">INT (FK Scholarships)</div></div>
+        <div class="db-row"><div class="col-name"><span class="key-badge key-fk">FK</span> user_id</div><div class="col-type">INT (FK Users - Mahasiswa)</div></div>
+        <div class="db-row"><div class="col-name">tahapan_seleksi</div><div class="col-type">ENUM('berkas','adm','interview','lolos')</div></div>
+        <div class="db-row"><div class="col-name">status_hasil</div><div class="col-type">ENUM('proses','diterima','ditolak')</div></div>
+        <div class="db-row"><div class="col-name">berkas_syarat_url</div><div class="col-type">VARCHAR(255)</div></div>
+      </div>
+    </div>
+
+    <!-- STEPPER EXPLANATION (REVISI DOSEN) -->
+    <div class="stepper-box">
+      <div class="stepper-title">Menjawab Revisi Dosen: Form Status Bertahap Pendaftaran Beasiswa</div>
+      <div class="stepper-steps">
+        <div class="step-card">
+          <div class="step-num">TAHAP 01</div>
+          <div class="step-name">Pengajuan Berkas</div>
+          <div class="step-desc">Mahasiswa mengunggah berkas KHS, KTM, dan Surat Rekomendasi Jurusan.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">TAHAP 02</div>
+          <div class="step-name">Seleksi Administrasi</div>
+          <div class="step-desc">Verifikasi kelayakan IPK minimal dan keabsahan berkas oleh Tim Kemahasiswaan.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">TAHAP 03</div>
+          <div class="step-name">Sesi Wawancara</div>
+          <div class="step-desc">Uji kelayakan komitmen dan wawancara daring / tatap muka bersama mitra beasiswa.</div>
+        </div>
+        <div class="step-card" style="border-color:#10b981; background:#ecfdf5;">
+          <div class="step-num" style="color:#059669;">TAHAP 04</div>
+          <div class="step-name" style="color:#065f46;">Pengumuman &amp; SK</div>
+          <div class="step-desc">Penerbitan Surat Keputusan Rektorat dan pencairan dana tunjangan beasiswa.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slide-footer">
+    <span>Campus Connect UTM | Pemrograman Aplikasi Web (PHP &amp; MySQL)</span>
+    <span>Status Form Bertahap &bull; Tracing Siklus Beasiswa Mahasiswa</span>
+  </div>
+
+</body>
+</html>

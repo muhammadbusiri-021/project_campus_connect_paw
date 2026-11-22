@@ -85,11 +85,11 @@ declare(strict_types=1);
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Nama Kompetisi</th>
-                        <th class="px-5 py-3.5">Bidang &amp; Penyelenggara</th>
-                        <th class="px-5 py-3.5">Batas Akhir (Deadline)</th>
-                        <th class="px-5 py-3.5">Tautan Rulebook</th>
-                        <th class="px-5 py-3.5 text-right">Aksi</th>
+                        <th class="px-5 py-3.5 min-w-[280px]">Nama Kompetisi</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[170px]">Bidang &amp; Penyelenggara</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[150px]">Batas Akhir (Deadline)</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[120px]">Tautan Rulebook</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[110px]">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -101,7 +101,7 @@ declare(strict_types=1);
                             <tr class="hover:bg-slate-50/80 transition">
                                 <td class="px-5 py-4">
                                     <h3 class="font-bold text-slate-900 text-sm">
-                                        <a href="<?= BASE_URL ?>/index.php?page=competition-detail&id=<?= (int)$c['id'] ?>" class="hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=competition-detail&id=<?= (int)$c['id'] ?>" class="hover:text-[#2d3e50] transition">
                                             <?= Security::e($c['title']) ?>
                                         </a>
                                     </h3>
@@ -110,24 +110,24 @@ declare(strict_types=1);
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded block w-fit mb-1 uppercase">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-700 rounded-lg block w-fit mb-1 uppercase">
                                         <?= Security::e($c['category']) ?>
                                     </span>
-                                    <span class="text-slate-600"><?= Security::e($c['organizer']) ?></span>
+                                    <span class="text-slate-600 font-medium"><?= Security::e($c['organizer']) ?></span>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <p class="font-semibold text-slate-800"><?= date('d M Y', $deadlineTime) ?></p>
                                     <span class="text-[10px] font-bold uppercase <?= $daysLeft <= 7 ? 'text-amber-600' : 'text-slate-400' ?>">
                                         <?= $daysLeft >= 0 ? $daysLeft . ' Hari Lagi' : 'Telah Berakhir' ?>
                                     </span>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if (!empty($c['rulebook_url'])): ?>
                                         <a href="<?= Security::e($c['rulebook_url']) ?>" target="_blank" rel="noopener noreferrer" 
-                                           class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1">
+                                           class="text-[#2d3e50] hover:underline font-semibold inline-flex items-center gap-1.5">
                                             <span>Rulebook</span>
                                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                         </a>
@@ -136,10 +136,11 @@ declare(strict_types=1);
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
                                     <a href="<?= BASE_URL ?>/index.php?page=competition-detail&id=<?= (int)$c['id'] ?>" 
-                                       class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
-                                        Rincian
+                                       class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition shadow-xs whitespace-nowrap inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-eye text-slate-400"></i>
+                                        <span>Rincian</span>
                                     </a>
                                 </td>
                             </tr>

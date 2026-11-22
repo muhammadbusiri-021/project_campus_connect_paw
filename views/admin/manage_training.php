@@ -78,12 +78,12 @@ declare(strict_types=1);
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Judul Pelatihan</th>
-                        <th class="px-5 py-3.5">Instruktur</th>
-                        <th class="px-5 py-3.5">Jadwal Pelaksanaan</th>
-                        <th class="px-5 py-3.5">Kapasitas Kuota</th>
-                        <th class="px-5 py-3.5">Status Kelas</th>
-                        <th class="px-5 py-3.5 text-right">Ubah Status</th>
+                        <th class="px-5 py-3.5 min-w-[240px]">Judul Pelatihan</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap">Instruktur</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap">Jadwal Pelaksanaan</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[140px]">Kapasitas Kuota</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap">Status Kelas</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[140px]">Ubah Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -105,19 +105,19 @@ declare(strict_types=1);
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <span class="font-semibold text-slate-800"><?= Security::e($t['instructor']) ?></span>
                                 </td>
 
-                                <td class="px-5 py-4 text-slate-600">
-                                    <p><?= date('d M Y', strtotime($t['start_date'])) ?></p>
+                                <td class="px-5 py-4 whitespace-nowrap text-slate-600">
+                                    <p class="font-semibold text-slate-800"><?= date('d M Y', strtotime($t['start_date'])) ?></p>
                                     <p class="text-[11px] text-slate-400 mt-0.5">s/d <?= date('d M Y', strtotime($t['end_date'])) ?></p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <div class="w-32">
                                         <div class="flex items-center justify-between text-[11px] mb-1">
-                                            <span class="font-semibold text-slate-800"><?= $enrolled ?> / <?= $quota ?></span>
+                                             <span class="font-semibold text-slate-800"><?= $enrolled ?> / <?= $quota ?></span>
                                             <span class="text-slate-400"><?= $pct ?>%</span>
                                         </div>
                                         <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -126,30 +126,33 @@ declare(strict_types=1);
                                     </div>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($t['status'] === 'open'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
-                                            Buka Pendaftaran
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-door-open"></i>
+                                            <span>Buka</span>
                                         </span>
                                     <?php elseif ($t['status'] === 'ongoing'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded">
-                                            Sedang Berjalan
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-spinner"></i>
+                                            <span>Berjalan</span>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded">
-                                            Selesai
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded-lg inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-check"></i>
+                                            <span>Selesai</span>
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
-                                    <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-training" class="inline-flex items-center gap-1.5">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
+                                    <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-training" class="inline-flex items-center justify-end gap-1.5 m-0">
                                         <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
                                         <input type="hidden" name="action" value="update_training_status">
                                         <input type="hidden" name="training_id" value="<?= (int)$t['id'] ?>">
                                         
                                         <select name="status" onchange="this.form.submit()" 
-                                                class="px-2 py-1 bg-white border border-slate-300 rounded text-xs text-slate-700 font-medium focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
+                                                class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 font-semibold focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none cursor-pointer">
                                             <option value="open" <?= $t['status'] === 'open' ? 'selected' : '' ?>>Buka</option>
                                             <option value="ongoing" <?= $t['status'] === 'ongoing' ? 'selected' : '' ?>>Berjalan</option>
                                             <option value="completed" <?= $t['status'] === 'completed' ? 'selected' : '' ?>>Selesai</option>

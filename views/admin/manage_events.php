@@ -97,11 +97,11 @@ declare(strict_types=1);
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Nama Kegiatan</th>
-                        <th class="px-5 py-3.5">Jadwal &amp; Lokasi</th>
-                        <th class="px-5 py-3.5">Kuota Peserta</th>
-                        <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5 text-right">Aksi</th>
+                        <th class="px-5 py-3.5 min-w-[280px]">Nama Kegiatan</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[170px]">Jadwal &amp; Lokasi</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[140px]">Kuota Peserta</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap min-w-[110px]">Status</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap min-w-[240px]">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs">
@@ -119,7 +119,7 @@ declare(strict_types=1);
                                         </span>
                                     </div>
                                     <h3 class="font-bold text-slate-900 text-sm">
-                                        <a href="<?= BASE_URL ?>/index.php?page=event-detail&id=<?= (int)$evt['id'] ?>" class="hover:text-blue-600 transition">
+                                        <a href="<?= BASE_URL ?>/index.php?page=event-detail&id=<?= (int)$evt['id'] ?>" class="hover:text-[#2d3e50] transition">
                                             <?= Security::e($evt['title']) ?>
                                         </a>
                                     </h3>
@@ -128,14 +128,14 @@ declare(strict_types=1);
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <p class="font-semibold text-slate-800"><?= date('d M Y', strtotime($evt['start_date'])) ?></p>
                                     <p class="text-[11px] text-slate-500 mt-0.5 truncate max-w-[200px]">
                                         <?= Security::e($evt['location']) ?>
                                     </p>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <div class="w-36">
                                         <div class="flex items-center justify-between text-[11px] mb-1">
                                             <span class="font-bold text-slate-800"><?= $registered ?> / <?= $quota ?></span>
@@ -147,37 +147,39 @@ declare(strict_types=1);
                                     </div>
                                 </td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <?php if ($evt['status'] === 'published'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded uppercase">
                                             Published
                                         </span>
                                     <?php elseif ($evt['status'] === 'draft'): ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded uppercase">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 rounded uppercase">
                                             Draft
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded uppercase">
+                                        <span class="px-2.5 py-1 text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded uppercase">
                                             Dibatalkan
                                         </span>
                                     <?php endif; ?>
                                 </td>
 
-                                <td class="px-5 py-4 text-right">
-                                    <div class="flex items-center justify-end gap-2">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center justify-end gap-2">
                                         <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification&event_id=<?= (int)$evt['id'] ?>" 
-                                           class="px-2.5 py-1 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded text-xs font-semibold transition shadow-xs">
-                                            Presensi (<?= (int)$evt['total_attended'] ?>)
+                                           class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition shadow-xs whitespace-nowrap inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-clipboard-check text-slate-400"></i>
+                                            <span>Presensi (<?= (int)$evt['total_attended'] ?>)</span>
                                         </a>
 
-                                        <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-events" class="inline">
+                                        <form method="POST" action="<?= BASE_URL ?>/index.php?page=admin-events" class="inline m-0">
                                             <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
                                             <input type="hidden" name="action" value="update_event_status">
                                             <input type="hidden" name="event_id" value="<?= (int)$evt['id'] ?>">
                                             <input type="hidden" name="status" value="<?= $evt['status'] === 'published' ? 'draft' : 'published' ?>">
                                             <button type="submit" 
-                                                    class="px-2.5 py-1 rounded text-xs font-semibold transition <?= $evt['status'] === 'published' ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
-                                                <?= $evt['status'] === 'published' ? 'Tarik ke Draft' : 'Publikasikan' ?>
+                                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap inline-flex items-center gap-1.5 <?= $evt['status'] === 'published' ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' ?>">
+                                                <i class="fa-solid <?= $evt['status'] === 'published' ? 'fa-box-archive' : 'fa-globe' ?>"></i>
+                                                <span><?= $evt['status'] === 'published' ? 'Tarik ke Draft' : 'Publikasikan' ?></span>
                                             </button>
                                         </form>
                                     </div>
