@@ -217,13 +217,64 @@ class AdminController
     {
         Auth::requireAdmin();
 
+        // Tangani penambahan kegiatan baru (POST)
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create_event') {
+            Security::verifyCsrf();
+            $admin = Auth::user();
+            $title = trim($_POST['title'] ?? '');
+            $categoryId = (int)($_POST['category_id'] ?? 1);
+            $speaker = trim($_POST['speaker'] ?? '');
+            $startDate = trim($_POST['start_date'] ?? date('Y-m-d H:i:s'));
+            $endDate = trim($_POST['end_date'] ?? date('Y-m-d H:i:s', strtotime('+3 hours')));
+            $location = trim($_POST['location'] ?? 'Graha Utama Rektorat UTM');
+            $quota = max(1, (int)($_POST['quota'] ?? 50));
+            $price = max(0, (float)($_POST['price'] ?? 0));
+            $scope = trim($_POST['scope'] ?? 'umum'); // umum, fakultas, prodi
+            $prodiTarget = trim($_POST['prodi_target'] ?? '');
+            $fakultasTarget = trim($_POST['fakultas_target'] ?? '');
+            $isOnline = isset($_POST['is_online']) ? 1 : 0;
+            $description = trim($_POST['description'] ?? '');
+            $bannerImage = trim($_POST['banner_image'] ?? 'assets/img/default-event.jpg');
+            $statusEvent = trim($_POST['status'] ?? 'published');
+
+            // Penguncian lingkup otomatis jika Admin Prodi atau Admin Fakultas
+            if (Auth::isAdminProdi()) {
+                $scope = 'prodi';
+                $fakultasTarget = $admin['fakultas'] ?? 'Fakultas Teknik';
+                if (!empty($admin['jurusan_id'])) {
+                    $deptRow = Database::fetch("SELECT nama_jurusan FROM departments WHERE id = ?", [$admin['jurusan_id']]);
+                    $prodiTarget = $deptRow['nama_jurusan'] ?? ($admin['prodi'] ?? 'Teknik Informatika');
+                }
+            } elseif (Auth::isAdminFakultas()) {
+                $scope = 'fakultas';
+                $fakultasTarget = $admin['fakultas'] ?? 'Fakultas Teknik';
+            }
+
+            if ($title !== '') {
+                Database::insert(
+                    "INSERT INTO events (category_id, created_by, title, description, speaker, start_date, end_date, location, quota, price, scope, prodi_target, fakultas_target, is_online, banner_image, status, created_at)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())",
+                    [
+                        $categoryId, Auth::id(), $title, $description, $speaker, $startDate, $endDate,
+                        $location, $quota, $price, $scope, $prodiTarget, $fakultasTarget, $isOnline, $bannerImage, $statusEvent
+                    ]
+                );
+                Security::flash('success', 'Agenda kegiatan baru "' . Security::e($title) . '" berhasil diterbitkan.');
+            } else {
+                Security::flash('error', 'Judul kegiatan tidak boleh kosong.');
+            }
+
+            header('Location: ' . BASE_URL . '/index.php?page=admin-events');
+            exit;
+        }
+
         // Tangani update status event via POST
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_event_status') {
             Security::verifyCsrf();
             $eventId   = (int)($_POST['event_id'] ?? 0);
             $newStatus = trim($_POST['status'] ?? 'published');
 
-            if (in_array($newStatus, ['draft', 'published', 'cancelled'], true) && $eventId > 0) {
+            if (in_array($newStatus, ['draft', 'published', 'rejected', 'completed'], true) && $eventId > 0) {
                 Database::execute(
                     "UPDATE events SET status = ? WHERE id = ?",
                     [$newStatus, $eventId]
@@ -269,6 +320,7 @@ class AdminController
         $events = Database::fetchAll($sql, $params);
 
         $categories = Database::fetchAll("SELECT * FROM event_categories ORDER BY name ASC");
+        $departments = Database::fetchAll("SELECT * FROM departments ORDER BY nama_jurusan ASC");
 
         $pageTitle = 'Manajemen Event Kampus';
         require_once ROOT_PATH . '/views/layouts/header.php';

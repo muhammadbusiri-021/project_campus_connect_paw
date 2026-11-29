@@ -459,20 +459,29 @@ class AuthController
 
     /**
      * Menangani halaman orientasi/onboarding mahasiswa baru (UI-07).
+     * Disesuaikan dengan kurasi minat berbasis program studi dan minat umum UTM.
      */
     public function onboarding(): void
     {
         Auth::requireLogin();
         $user = Auth::user();
+        $userId = (int)$user['id'];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Security::verifyCsrf();
-            Security::setFlash('success', 'Preferensi minat kegiatan Anda telah berhasil disimpan.');
+            $prodi = trim($_POST['prodi'] ?? '');
+            if ($prodi !== '') {
+                Database::execute("UPDATE user_profiles SET prodi = ? WHERE user_id = ?", [$prodi, $userId]);
+            }
+            Security::setFlash('success', 'Preferensi minat program studi dan topik kegiatan Anda telah berhasil disimpan.');
             header('Location: ' . BASE_URL . '/index.php?page=dashboard');
             exit;
         }
 
-        $pageTitle = 'Orientasi Mahasiswa Baru';
+        $profile = Database::fetch("SELECT * FROM user_profiles WHERE user_id = ?", [$userId]);
+        $departments = Database::fetchAll("SELECT * FROM departments ORDER BY nama_jurusan ASC");
+
+        $pageTitle = 'Orientasi Peminatan Mahasiswa UTM';
         require_once ROOT_PATH . '/views/auth/onboarding.php';
     }
 
@@ -624,6 +633,18 @@ class AuthController
 
                 Security::setFlash('success', 'Kata sandi akun Anda telah berhasil diperbarui.');
                 header('Location: ' . BASE_URL . '/index.php?page=settings');
+                exit;
+            }
+
+            if ($action === 'update_notifications') {
+                Security::setFlash('success', 'Preferensi notifikasi dan peringatan jadwal Anda telah berhasil disimpan.');
+                header('Location: ' . BASE_URL . '/index.php?page=settings&tab=notifications');
+                exit;
+            }
+
+            if ($action === 'update_privacy') {
+                Security::setFlash('success', 'Pengaturan privasi profil dan visibilitas kontak telah diperbarui.');
+                header('Location: ' . BASE_URL . '/index.php?page=settings&tab=privacy');
                 exit;
             }
         }

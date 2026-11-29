@@ -96,17 +96,57 @@ $isFree = ($price <= 0);
                 </div>
             </div>
 
-            <!-- Ringkasan Ketentuan Tiket -->
+            <!-- Ringkasan Ketentuan Tiket & Pembayaran (HTM) -->
             <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span>Biaya Tiket Kegiatan:</span>
-                    <span class="font-bold text-slate-900"><?= $isFree ? 'Gratis' : ('Rp ' . number_format($price, 0, ',', '.')) ?></span>
+                    <span>Biaya Tiket Kegiatan (HTM):</span>
+                    <span class="font-bold <?= $isFree ? 'text-emerald-700' : 'text-slate-900 text-sm' ?>"><?= $isFree ? 'Gratis' : ('Rp ' . number_format($price, 0, ',', '.')) ?></span>
                 </div>
                 <div class="flex items-center justify-between">
                     <span>Sisa Kuota Kursi:</span>
                     <span class="font-medium text-slate-900"><?= (int)$event['quota'] - (int)$event['registered_count'] ?> Kursi Tersedia</span>
                 </div>
+                <div class="flex items-center justify-between">
+                    <span>Lingkup Kegiatan:</span>
+                    <span class="px-2 py-0.5 rounded font-bold uppercase text-[10px] <?= ($event['scope'] ?? 'umum') === 'umum' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' ?>">
+                        <?= Security::e(strtoupper($event['scope'] ?? 'umum')) ?>
+                    </span>
+                </div>
             </div>
+
+            <?php if (!$isFree): ?>
+                <!-- Panel Instruksi Pembayaran HTM -->
+                <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-bold text-xs">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Petunjuk Pembayaran HTM Resmi</p>
+                            <p class="text-[11px] text-slate-500">Silakan lakukan transfer sesuai nominal HTM ke rekening virtual mitra UTM</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-white rounded-lg border border-amber-200 font-mono space-y-1">
+                        <p class="text-[11px] text-slate-500 font-sans">Bank Mitra: <strong class="text-slate-800">BNI Virtual Account (VA)</strong></p>
+                        <p class="text-sm font-bold text-slate-900">988-0023-0411-1001</p>
+                        <p class="text-[11px] text-slate-500 font-sans">Atas Nama: <strong class="text-slate-800">Kemahasiswaan Universitas Trunojoyo Madura</strong></p>
+                        <p class="text-[11px] text-amber-700 font-sans font-semibold pt-1">Total Tagihan: Rp <?= number_format($price, 0, ',', '.') ?></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">
+                            Tautan / URL Bukti Transfer Pembayaran <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" 
+                               name="payment_proof" 
+                               required 
+                               placeholder="Contoh: transfers/struk-bni-<?= time() ?>.jpg atau https://..."
+                               class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none transition">
+                        <p class="text-[10px] text-slate-400 mt-1">Unggah bukti setor/transfer bank untuk validasi e-tiket Anda.</p>
+                    </div>
+                </div>
+            <?php endif; ?>
 
             <!-- Persetujuan Peserta -->
             <div class="pt-2">
@@ -127,7 +167,7 @@ $isFree = ($price <= 0);
                 <button type="submit" 
                         class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-check text-slate-300"></i>
-                    <span>Konfirmasi & Terbitkan Tiket</span>
+                    <span><?= $isFree ? 'Konfirmasi & Terbitkan Tiket' : 'Konfirmasi Pendaftaran & Bayar' ?></span>
                 </button>
             </div>
         </form>

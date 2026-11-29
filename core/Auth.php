@@ -55,13 +55,46 @@ class Auth
     }
 
     /**
-     * Memeriksa apakah pengguna yang sedang login memiliki hak akses Administrator.
+     * Memeriksa apakah pengguna yang sedang login memiliki hak akses Administrator
+     * (Super Admin Universitas, Admin Fakultas, atau Admin Program Studi).
      *
      * @return bool
      */
     public static function isAdmin(): bool
     {
-        return self::check() && self::role() === 'admin';
+        $role = self::role();
+        return self::check() && in_array($role, ['super_admin', 'admin_fakultas', 'admin_prodi', 'admin'], true);
+    }
+
+    /**
+     * Memeriksa apakah pengguna adalah Super Admin Rektorat / Universitas.
+     *
+     * @return bool
+     */
+    public static function isSuperAdmin(): bool
+    {
+        $role = self::role();
+        return self::check() && ($role === 'super_admin' || $role === 'admin');
+    }
+
+    /**
+     * Memeriksa apakah pengguna adalah Administrator tingkat Fakultas.
+     *
+     * @return bool
+     */
+    public static function isAdminFakultas(): bool
+    {
+        return self::check() && self::role() === 'admin_fakultas';
+    }
+
+    /**
+     * Memeriksa apakah pengguna adalah Administrator tingkat Program Studi / Jurusan.
+     *
+     * @return bool
+     */
+    public static function isAdminProdi(): bool
+    {
+        return self::check() && self::role() === 'admin_prodi';
     }
 
     /**
@@ -123,12 +156,14 @@ class Auth
         }
 
         $_SESSION['user'] = [
-            'id'     => (int)$user['id'],
-            'nim'    => $user['nim'] ?? null,
-            'name'   => $user['name'] ?? '',
-            'email'  => $user['email'] ?? '',
-            'role'   => $user['role'] ?? 'mahasiswa',
-            'status' => $user['status'] ?? 'active',
+            'id'         => (int)$user['id'],
+            'nim'        => $user['nim'] ?? null,
+            'name'       => $user['name'] ?? '',
+            'email'      => $user['email'] ?? '',
+            'role'       => $user['role'] ?? 'mahasiswa',
+            'jurusan_id' => isset($user['jurusan_id']) && $user['jurusan_id'] !== null ? (int)$user['jurusan_id'] : null,
+            'fakultas'   => $user['fakultas'] ?? null,
+            'status'     => $user['status'] ?? 'active',
         ];
     }
 

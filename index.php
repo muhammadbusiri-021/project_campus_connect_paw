@@ -770,6 +770,51 @@ switch ($page) {
         break;
 
     // ------------------------------------------------------------------------
+    // RUTE REVISI DOSEN (GALERI, PENGHARGAAN PRODI, SHOWCASE & REALTIME NOTIF)
+    // ------------------------------------------------------------------------
+    case 'gallery':
+    case 'event-gallery':
+        require_once ROOT_PATH . '/views/events/gallery.php';
+        break;
+
+    case 'admin-gallery':
+    case 'admin_gallery':
+        require_once ROOT_PATH . '/views/admin/manage_gallery.php';
+        break;
+
+    case 'department-awards':
+    case 'department_awards':
+        require_once ROOT_PATH . '/views/training/department_awards.php';
+        break;
+
+    case 'admin-department-awards':
+    case 'admin_department_awards':
+        require_once ROOT_PATH . '/views/admin/manage_department_awards.php';
+        break;
+
+    case 'showcase':
+    case 'peta-ui':
+    case 'demo':
+        require_once ROOT_PATH . '/views/dashboard/showcase.php';
+        break;
+
+    case 'api-check-notifications':
+        header('Content-Type: application/json; charset=UTF-8');
+        if (!Auth::check()) {
+            echo json_encode(['success' => false, 'notifications' => []]);
+            exit;
+        }
+        $userId = (int)Auth::id();
+        $recentNotifs = Database::fetchAll(
+            "SELECT id, title, message, link_url, created_at FROM notifications 
+             WHERE user_id = ? AND is_read = 0 
+             ORDER BY created_at DESC LIMIT 5",
+            [$userId]
+        );
+        echo json_encode(['success' => true, 'notifications' => $recentNotifs]);
+        exit;
+
+    // ------------------------------------------------------------------------
     // RUTE FALLBACK (404 NOT FOUND)
     // ------------------------------------------------------------------------
     default:

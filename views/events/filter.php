@@ -25,7 +25,7 @@ declare(strict_types=1);
 
     <!-- Panel Form Filter Lanjutan -->
     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-8">
-        <form method="GET" action="<?= BASE_URL ?>/index.php" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-end">
+        <form method="GET" action="<?= BASE_URL ?>/index.php" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-4 items-end">
             <input type="hidden" name="page" value="event-filter">
 
             <!-- Filter Format Pelaksanaan -->
@@ -67,12 +67,34 @@ declare(strict_types=1);
                 </select>
             </div>
 
+            <!-- Filter Tanggal Mulai -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Dari Tanggal
+                </label>
+                <input type="date" 
+                       name="start_date" 
+                       value="<?= Security::e($startDate ?? '') ?>" 
+                       class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
+            </div>
+
+            <!-- Filter Tanggal Selesai -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Sampai Tanggal
+                </label>
+                <input type="date" 
+                       name="end_date" 
+                       value="<?= Security::e($endDate ?? '') ?>" 
+                       class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-[#2d3e50]/20 focus:border-[#2d3e50] outline-none">
+            </div>
+
             <!-- Tombol Terapkan Filter -->
             <div>
                 <button type="submit" 
                         class="w-full py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
                     <i class="fa-solid fa-filter text-slate-300"></i>
-                    <span>Terapkan Filter</span>
+                    <span>Terapkan</span>
                 </button>
             </div>
         </form>

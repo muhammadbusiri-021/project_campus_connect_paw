@@ -28,6 +28,33 @@ declare(strict_types=1);
         </a>
     </div>
 
+    <!-- Banner Peringatan Evaluasi Wajib (Syarat Klaim E-Sertifikat) -->
+    <?php if (!empty($pendingEvaluations)): ?>
+        <div class="mb-6 p-4 sm:p-5 bg-amber-50 border border-amber-200 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-bell text-base"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-amber-900">
+                        Syarat E-Sertifikat: <?= count($pendingEvaluations) ?> Kegiatan Belum Dievaluasi
+                    </h3>
+                    <p class="text-xs text-amber-700 mt-0.5 leading-relaxed">
+                        Sesuai pedoman akademik UTM, Anda wajib mengisi formulir evaluasi kepuasan kegiatan untuk mengaktifkan e-sertifikat kehadiran resmi.
+                    </p>
+                </div>
+            </div>
+            <?php 
+                $firstPending = reset($pendingEvaluations);
+            ?>
+            <a href="<?= BASE_URL ?>/index.php?page=event-review&id=<?= (int)$firstPending['event_id'] ?>" 
+               class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap self-start sm:self-auto">
+                <i class="fa-solid fa-star text-amber-200"></i>
+                <span>Isi Evaluasi Sekarang</span>
+            </a>
+        </div>
+    <?php endif; ?>
+
     <!-- Filter Tab Waktu Pelaksanaan -->
     <div class="flex items-center gap-2 mb-6 text-xs">
         <a href="<?= BASE_URL ?>/index.php?page=my-events&filter=all" 
@@ -52,6 +79,7 @@ declare(strict_types=1);
                     $startDate = strtotime($evt['start_date']);
                     $isPast = ($startDate < time());
                     $status = $evt['status'];
+                    $hasReviewed = (int)($evt['has_reviewed'] ?? 0);
 
                     $statusBadge = 'bg-blue-50 text-blue-700 border-blue-200';
                     $statusLabel = 'Terdaftar';
@@ -66,10 +94,23 @@ declare(strict_types=1);
                 ?>
                     <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition">
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2 mb-1.5">
+                            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
                                 <span class="px-2 py-0.5 text-[10px] font-semibold rounded uppercase border <?= $statusBadge ?>">
                                     <?= $statusLabel ?>
                                 </span>
+                                <?php if ($status === 'attended' || $isPast): ?>
+                                    <?php if ($hasReviewed > 0): ?>
+                                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded uppercase border bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center gap-1">
+                                            <i class="fa-solid fa-check text-[9px]"></i>
+                                            <span>Evaluasi Selesai</span>
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded uppercase border bg-amber-50 text-amber-700 border-amber-200 flex items-center gap-1">
+                                            <i class="fa-solid fa-triangle-exclamation text-[9px]"></i>
+                                            <span>Wajib Evaluasi</span>
+                                        </span>
+                                    <?php endif; ?>
+                                <?php endif; ?>
                                 <span class="text-xs text-slate-400">&bull;</span>
                                 <span class="text-xs font-mono text-slate-500 font-semibold">
                                     <?= Security::e($evt['ticket_code']) ?>
@@ -99,10 +140,18 @@ declare(strict_types=1);
                             </a>
 
                             <?php if ($status === 'attended' || $isPast): ?>
-                                <a href="<?= BASE_URL ?>/index.php?page=event-review&id=<?= $evt['event_id'] ?>" 
-                                   class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
-                                    Ulasan
-                                </a>
+                                <?php if ($hasReviewed === 0): ?>
+                                    <a href="<?= BASE_URL ?>/index.php?page=event-review&id=<?= $evt['event_id'] ?>" 
+                                       class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <span>Isi Evaluasi</span>
+                                    </a>
+                                <?php else: ?>
+                                    <a href="<?= BASE_URL ?>/index.php?page=event-review&id=<?= $evt['event_id'] ?>" 
+                                       class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium rounded-lg transition">
+                                        Edit Ulasan
+                                    </a>
+                                <?php endif; ?>
                             <?php endif; ?>
                         </div>
                     </div>

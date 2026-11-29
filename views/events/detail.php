@@ -217,13 +217,31 @@ $isFree = ($price <= 0);
                     <p class="text-[11px] text-slate-400 text-center mt-2">
                         Pendaftaran ditutup karena seluruh kursi telah terisi.
                     </p>
+                <?php elseif (($event['scope'] ?? 'umum') !== 'umum' && !Auth::isMahasiswa()): ?>
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-center mb-2">
+                        <i class="fa-solid fa-graduation-cap text-lg text-amber-600 mb-1"></i>
+                        <p class="text-xs font-bold text-amber-900">Akses Khusus Mahasiswa UTM</p>
+                        <p class="text-[11px] text-amber-700 mt-0.5 leading-relaxed">
+                            <?php if (!Auth::check()): ?>
+                                Pendaftaran kegiatan internal ini khusus untuk mahasiswa aktif UTM. Silakan masuk terlebih dahulu.
+                            <?php else: ?>
+                                Pendaftaran kegiatan ini khusus diperuntukkan bagi akun mahasiswa aktif UTM.
+                            <?php endif; ?>
+                        </p>
+                    </div>
+                    <?php if (!Auth::check()): ?>
+                        <a href="<?= BASE_URL ?>/index.php?page=login" 
+                           class="w-full py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold rounded-xl text-center block transition shadow-sm">
+                            Masuk Sebagai Mahasiswa
+                        </a>
+                    <?php endif; ?>
                 <?php else: ?>
                     <a href="<?= BASE_URL ?>/index.php?page=event-register&id=<?= $event['id'] ?>" 
                        class="w-full py-3 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm">
-                        Daftar Sekarang
+                        <?= $isFree ? 'Daftar Sekarang (Gratis)' : 'Daftar & Bayar Tiket' ?>
                     </a>
                     <p class="text-[11px] text-slate-400 text-center mt-2">
-                        Konfirmasi instan dengan penerbitan e-tiket otomatis.
+                        <?= $isFree ? 'Konfirmasi instan dengan penerbitan e-tiket otomatis.' : 'Pendaftaran berbayar (HTM) dengan verifikasi transfer.' ?>
                     </p>
                 <?php endif; ?>
 

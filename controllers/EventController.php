@@ -191,6 +191,19 @@ class EventController
             $params[] = $categoryId;
         }
 
+        $startDate = trim($_GET['start_date'] ?? '');
+        $endDate   = trim($_GET['end_date'] ?? '');
+
+        if ($startDate !== '') {
+            $sql .= " AND DATE(e.start_date) >= ?";
+            $params[] = $startDate;
+        }
+
+        if ($endDate !== '') {
+            $sql .= " AND DATE(e.start_date) <= ?";
+            $params[] = $endDate;
+        }
+
         $sql .= " ORDER BY e.start_date ASC";
         $events = Database::fetchAll($sql, $params);
 
@@ -227,6 +240,14 @@ class EventController
             exit;
         }
 
+        // Proteksi Hak Akses Pendaftaran: Jika event bersifat internal kampus/fakultas/prodi, hanya mahasiswa aktif yang dapat mendaftar
+        $eventScope = $event['scope'] ?? 'umum';
+        if ($eventScope !== 'umum' && !Auth::isMahasiswa()) {
+            Security::setFlash('warning', 'Pendaftaran kegiatan ini khusus diperuntukkan bagi mahasiswa aktif Universitas Trunojoyo Madura.');
+            header('Location: ' . BASE_URL . '/index.php?page=event-detail&id=' . $eventId);
+            exit;
+        }
+
         // Cek apakah kuota masih mencukupi
         $quota = (int)$event['quota'];
         $registered = (int)$event['registered_count'];
@@ -255,10 +276,16 @@ class EventController
             $ticketCode = 'CC-EVT-' . strtoupper(substr(md5(uniqid((string)$userId, true)), 0, 8));
             $qrUrl = 'tickets/qr-' . strtolower($ticketCode) . '.png';
 
+            $price = (float)$event['price'];
+            $paymentProof = null;
+            if ($price > 0) {
+                $paymentProof = trim($_POST['payment_proof'] ?? 'transfers/bukti-bayar-' . time() . '.jpg');
+            }
+
             $regId = Database::insert(
-                "INSERT INTO event_registrations (event_id, user_id, ticket_code, qr_code_url, status, registered_at)
-                 VALUES (?, ?, ?, ?, 'registered', NOW())",
-                [$eventId, $userId, $ticketCode, $qrUrl]
+                "INSERT INTO event_registrations (event_id, user_id, ticket_code, qr_code_url, payment_proof, status, registered_at)
+                 VALUES (?, ?, ?, ?, ?, 'registered', NOW())",
+                [$eventId, $userId, $ticketCode, $qrUrl, $paymentProof]
             );
 
             // Berikan notifikasi sistem ke mahasiswa
@@ -331,7 +358,8 @@ class EventController
         $userId = (int)$user['id'];
         $filter = trim($_GET['filter'] ?? 'all'); // all, upcoming, past
 
-        $sql = "SELECT er.*, e.title, e.start_date, e.end_date, e.location, e.speaker, c.name AS category_name
+        $sql = "SELECT er.*, e.title, e.start_date, e.end_date, e.location, e.speaker, c.name AS category_name,
+                       (SELECT COUNT(*) FROM event_reviews rv WHERE rv.event_id = e.id AND rv.user_id = er.user_id) AS has_reviewed
                 FROM event_registrations er
                 JOIN events e ON er.event_id = e.id
                 LEFT JOIN event_categories c ON e.category_id = c.id
@@ -346,6 +374,11 @@ class EventController
 
         $sql .= " ORDER BY e.start_date ASC";
         $myEvents = Database::fetchAll($sql, $params);
+
+        // Filter kegiatan yang butuh evaluasi pasca acara
+        $pendingEvaluations = array_filter($myEvents, function($evt) {
+            return ($evt['status'] === 'attended' || strtotime($evt['start_date']) < time()) && (int)($evt['has_reviewed'] ?? 0) === 0;
+        });
 
         $pageTitle = 'Tiket & Event Saya';
         require_once ROOT_PATH . '/views/layouts/header.php';
@@ -366,7 +399,8 @@ class EventController
         $regId = (int)($_GET['id'] ?? 0);
 
         $ticket = Database::fetch(
-            "SELECT er.*, e.title, e.start_date, e.end_date, e.location, e.speaker, c.name AS category_name
+            "SELECT er.*, e.title, e.start_date, e.end_date, e.location, e.speaker, c.name AS category_name,
+                    (SELECT COUNT(*) FROM event_reviews rv WHERE rv.event_id = e.id AND rv.user_id = er.user_id) AS has_reviewed
              FROM event_registrations er
              JOIN events e ON er.event_id = e.id
              LEFT JOIN event_categories c ON e.category_id = c.id
@@ -443,17 +477,30 @@ class EventController
                     "UPDATE event_reviews SET rating = ?, review_text = ?, created_at = NOW() WHERE id = ?",
                     [$rating, $reviewText, $existingReview['id']]
                 );
-                Security::setFlash('success', 'Ulasan Anda berhasil diperbarui.');
+                Security::setFlash('success', 'Ulasan dan evaluasi Anda berhasil diperbarui.');
             } else {
                 Database::insert(
                     "INSERT INTO event_reviews (event_id, user_id, rating, review_text, created_at)
                      VALUES (?, ?, ?, ?, NOW())",
                     [$eventId, $userId, $rating, $reviewText]
                 );
-                Security::setFlash('success', 'Terima kasih, ulasan Anda telah berhasil disimpan.');
+
+                // Kirim notifikasi sistem bahwa evaluasi selesai & sertifikat telah aktif
+                Database::insert(
+                    "INSERT INTO notifications (user_id, title, message, is_read, link_url, created_at)
+                     VALUES (?, ?, ?, 0, ?, NOW())",
+                    [
+                        $userId,
+                        'E-Sertifikat Aktif: ' . $event['title'],
+                        'Terima kasih telah melengkapi formulir evaluasi kegiatan. E-Sertifikat kepesertaan resmi Anda kini telah aktif dan dapat dicetak.',
+                        'index.php?page=event-ticket&id=' . ($reg['id'] ?? 0)
+                    ]
+                );
+
+                Security::setFlash('success', 'Terima kasih, evaluasi kegiatan Anda berhasil disimpan. E-Sertifikat resmi kini telah aktif.');
             }
 
-            header('Location: ' . BASE_URL . '/index.php?page=event-detail&id=' . $eventId);
+            header('Location: ' . BASE_URL . '/index.php?page=event-ticket&id=' . ($reg['id'] ?? 0));
             exit;
         }
 

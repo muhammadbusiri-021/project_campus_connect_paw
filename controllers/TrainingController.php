@@ -148,6 +148,25 @@ class TrainingController
             exit;
         }
 
+        // Deteksi Bentrok Jadwal (Event atau Pelatihan Lain di Tanggal yang Sama)
+        $conflicts = Database::fetchAll(
+            "SELECT e.title, e.start_date, e.end_date, 'event' AS item_type
+             FROM event_registrations er
+             JOIN events e ON er.event_id = e.id
+             WHERE er.user_id = ? AND er.status != 'cancelled'
+               AND (DATE(e.start_date) <= DATE(?) AND DATE(e.end_date) >= DATE(?))
+             UNION ALL
+             SELECT t.title, t.start_date, t.end_date, 'training' AS item_type
+             FROM training_registrations tr
+             JOIN trainings t ON tr.training_id = t.id
+             WHERE tr.user_id = ? AND tr.training_id != ? AND tr.status = 'enrolled'
+               AND (DATE(t.start_date) <= DATE(?) AND DATE(t.end_date) >= DATE(?))",
+            [
+                $userId, $training['end_date'], $training['start_date'],
+                $userId, $trainingId, $training['end_date'], $training['start_date']
+            ]
+        );
+
         // Handle POST Request
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Security::verifyCsrf();
@@ -169,6 +188,21 @@ class TrainingController
                     'index.php?page=training-schedule'
                 ]
             );
+
+            // Jika ada bentrok jadwal, kirim notifikasi peringatan khusus
+            if (!empty($conflicts)) {
+                $conflictTitles = implode(', ', array_column($conflicts, 'title'));
+                Database::insert(
+                    "INSERT INTO notifications (user_id, title, message, is_read, link_url, created_at)
+                     VALUES (?, ?, ?, 0, ?, NOW())",
+                    [
+                        $userId,
+                        'Peringatan Bentrok Jadwal: ' . $training['title'],
+                        'Peringatan: Jadwal pelatihan ini beririsan dengan agenda lain yang telah Anda ikuti: ' . $conflictTitles . '. Harap perhatikan waktu pelaksanaan agar tidak terlewat.',
+                        'index.php?page=training-schedule'
+                    ]
+                );
+            }
 
             Security::setFlash('success', 'Selamat, pendaftaran pelatihan berhasil. Silakan cek silabus dan jadwal kelas.');
             header('Location: ' . BASE_URL . '/index.php?page=training-schedule');

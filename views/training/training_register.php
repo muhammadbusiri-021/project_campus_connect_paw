@@ -44,6 +44,32 @@ $endDate = strtotime($training['end_date']);
             </p>
         </div>
 
+        <?php if (!empty($conflicts)): ?>
+            <!-- Peringatan Bentrok Jadwal Kegiatan Kampus -->
+            <div class="m-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                </div>
+                <div class="flex-1 text-xs">
+                    <p class="font-bold text-amber-900 mb-1">Peringatan Bentrok Jadwal Kegiatan</p>
+                    <p class="text-amber-700 leading-relaxed mb-2">
+                        Sistem mendeteksi bahwa rentang tanggal pelatihan ini beririsan dengan agenda lain yang telah Anda ikuti:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 font-semibold text-amber-900">
+                        <?php foreach ($conflicts as $cf): ?>
+                            <li>
+                                <?= Security::e($cf['title']) ?> 
+                                <span class="font-normal text-amber-700">(<?= date('d M Y', strtotime($cf['start_date'])) ?> s/d <?= date('d M Y', strtotime($cf['end_date'])) ?>)</span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p class="text-[11px] text-amber-600 mt-2">
+                        Anda tetap dapat melanjutkan pendaftaran, namun pastikan Anda dapat membagi waktu dengan baik agar presensi kehadiran tetap terpenuhi.
+                    </p>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <form method="POST" action="<?= BASE_URL ?>/index.php?page=training-register&id=<?= $training['id'] ?>" class="p-6 sm:p-8 space-y-6">
             <input type="hidden" name="csrf_token" value="<?= Security::csrfToken() ?>">
             <input type="hidden" name="training_id" value="<?= $training['id'] ?>">

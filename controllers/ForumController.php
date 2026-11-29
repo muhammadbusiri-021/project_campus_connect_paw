@@ -544,6 +544,77 @@ class ForumController
     {
         Auth::requireLogin();
         $userId = Auth::id();
+        $user = Auth::user();
+
+        // Tangani pengajuan formulir beasiswa bertahap (POST)
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'apply_scholarship') {
+            Security::verifyCsrf();
+            $scholarshipId = (int)($_POST['scholarship_id'] ?? 0);
+            $fullName = trim($_POST['full_name'] ?? ($user['name'] ?? ''));
+            $nim = trim($_POST['nim'] ?? ($user['nim'] ?? ''));
+            $prodi = trim($_POST['prodi'] ?? ($user['prodi'] ?? 'Teknik Informatika'));
+            $fakultas = trim($_POST['fakultas'] ?? ($user['fakultas'] ?? 'Fakultas Teknik'));
+            $ipk = (float)($_POST['ipk'] ?? 3.50);
+            $semester = (int)($_POST['semester'] ?? 5);
+            $notes = trim($_POST['notes'] ?? 'Pengajuan berkas beasiswa online oleh mahasiswa.');
+            $ktmDoc = trim($_POST['document_ktm'] ?? 'documents/ktm-' . $nim . '.pdf');
+            $khsDoc = trim($_POST['document_khs'] ?? 'documents/transkrip-' . $nim . '.pdf');
+            $rekomendasiDoc = trim($_POST['document_rekomendasi'] ?? 'documents/rekomendasi-' . $nim . '.pdf');
+            $pernyataanDoc = trim($_POST['document_surat_pernyataan'] ?? 'documents/pernyataan-' . $nim . '.pdf');
+
+            $sch = Database::fetch("SELECT * FROM scholarships WHERE id = ?", [$scholarshipId]);
+            if ($sch && $scholarshipId > 0) {
+                $existing = Database::fetch(
+                    "SELECT id FROM scholarship_applications WHERE scholarship_id = ? AND user_id = ?",
+                    [$scholarshipId, $userId]
+                );
+
+                if ($existing) {
+                    Security::flash('warning', 'Anda sudah memiliki pengajuan aktif untuk program beasiswa ini.');
+                } else {
+                    Database::insert(
+                        "INSERT INTO scholarship_applications (scholarship_id, user_id, full_name, nim, prodi, fakultas, ipk, semester, document_ktm, document_khs, document_rekomendasi, document_surat_pernyataan, current_stage, status, notes, created_at)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pemberkasan', 'under_review', ?, NOW())",
+                        [
+                            $scholarshipId, $userId, $fullName, $nim, $prodi, $fakultas, $ipk, $semester,
+                            $ktmDoc, $khsDoc, $rekomendasiDoc, $pernyataanDoc, $notes
+                        ]
+                    );
+
+                    Database::insert(
+                        "INSERT INTO notifications (user_id, title, message, is_read, link_url, created_at)
+                         VALUES (?, ?, ?, 0, 'index.php?page=scholarship-status', NOW())",
+                        [
+                            $userId,
+                            'Pengajuan Beasiswa Terkirim: ' . $sch['title'],
+                            'Berkas pendaftaran seleksi bertahap Anda telah berhasil dicatat pada tahap Pemberkasan.'
+                        ]
+                    );
+
+                    Security::flash('success', 'Selamat, pendaftaran seleksi beasiswa "' . Security::e($sch['title']) . '" berhasil diajukan.');
+                }
+            } else {
+                Security::flash('error', 'Program beasiswa tidak ditemukan.');
+            }
+
+            header('Location: ' . BASE_URL . '/index.php?page=scholarship-status');
+            exit;
+        }
+
+        // Ambil daftar pengajuan beasiswa bertahap mahasiswa
+        $myApplications = Database::fetchAll(
+            "SELECT sa.*, s.title as scholarship_title, s.provider as scholarship_provider,
+                    s.coverage as scholarship_coverage, s.deadline as scholarship_deadline, s.min_gpa
+             FROM scholarship_applications sa
+             JOIN scholarships s ON sa.scholarship_id = s.id
+             WHERE sa.user_id = ?
+             ORDER BY sa.created_at DESC",
+            [$userId]
+        );
+
+        $availableScholarships = Database::fetchAll(
+            "SELECT id, title, provider, min_gpa, deadline FROM scholarships WHERE status = 'open' ORDER BY title ASC"
+        );
 
         // Ambil beasiswa tersimpan mahasiswa untuk pelacakan linimasa
         $trackedScholarships = Database::fetchAll(

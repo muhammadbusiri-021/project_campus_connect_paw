@@ -81,18 +81,6 @@ require_once ROOT_PATH . '/views/layouts/alerts.php';
             </form>
         </div>
 
-        <!-- Box Hint Kredensial Pengujian (Demo Evaluator Dosen) -->
-        <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4 text-xs text-slate-600">
-            <div class="flex items-center gap-2 font-semibold text-slate-800 mb-2">
-                <i class="fa-solid fa-circle-info text-slate-500 text-xs"></i>
-                <span>Kredensial Demo Pengujian Sistem:</span>
-            </div>
-            <div class="space-y-1 font-mono text-[11px] text-slate-600">
-                <p><span class="font-sans font-medium text-slate-700">Admin:</span> admin@kampus.ac.id | sandi: password123</p>
-                <p><span class="font-sans font-medium text-slate-700">Mahasiswa:</span> 230101001 | sandi: password123</p>
-            </div>
-        </div>
-
         <!-- Tautan Menuju Registrasi -->
         <div class="text-center text-xs text-slate-500">
             <span>Belum memiliki akun mahasiswa?</span>

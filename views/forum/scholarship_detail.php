@@ -150,20 +150,28 @@ $isOpen       = ($scholarship['status'] === 'open' && $daysLeft >= 0);
                         <span>Kembali ke Daftar Beasiswa</span>
                     </a>
 
-                    <?php if ($isOpen && !empty($scholarship['link_url'])): ?>
-                        <a href="<?= Security::e($scholarship['link_url']) ?>" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="px-6 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                            <span>Buka Portal Pendaftaran Resmi</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
+                           class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-list-check text-xs text-emerald-200"></i>
+                            <span>Daftar Seleksi Bertahap UTM</span>
                         </a>
-                    <?php else: ?>
-                        <button disabled 
-                                class="px-5 py-2.5 bg-slate-100 text-slate-400 border border-slate-200 text-xs font-semibold rounded-lg cursor-not-allowed">
-                            Pendaftaran Sudah Ditutup
-                        </button>
-                    <?php endif; ?>
+
+                        <?php if ($isOpen && !empty($scholarship['link_url'])): ?>
+                            <a href="<?= Security::e($scholarship['link_url']) ?>" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                <span>Portal Mitra Resmi</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        <?php else: ?>
+                            <button disabled 
+                                    class="px-5 py-2.5 bg-slate-100 text-slate-400 border border-slate-200 text-xs font-semibold rounded-lg cursor-not-allowed">
+                                Pendaftaran Ditutup
+                            </button>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
 
