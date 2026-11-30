@@ -69,7 +69,7 @@ class AuthController
                 Auth::login($user);
                 Security::setFlash('success', 'Selamat datang kembali, ' . Security::e($user['name']) . '!');
 
-                $redirect = ($user['role'] === 'admin') ? 'admin-dashboard' : 'dashboard';
+                $redirect = Auth::isAdmin() ? 'admin-dashboard' : 'dashboard';
                 header('Location: ' . BASE_URL . '/index.php?page=' . $redirect);
                 exit;
 

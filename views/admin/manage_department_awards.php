@@ -11,10 +11,6 @@ declare(strict_types=1);
 
 Auth::requireAdmin();
 
-$pageTitle = 'Validasi Penghargaan Prestasi Mahasiswa Jurusan';
-require_once ROOT_PATH . '/views/layouts/header.php';
-require_once ROOT_PATH . '/views/layouts/navbar.php';
-
 // Proses Aksi Validasi (Setujui / Tolak)
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'validate_award') {
     Security::verifyCsrf();
@@ -31,6 +27,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) 
         exit;
     }
 }
+
+$pageTitle = 'Validasi Penghargaan Prestasi Mahasiswa Jurusan';
+require_once ROOT_PATH . '/views/layouts/header.php';
+require_once ROOT_PATH . '/views/layouts/navbar.php';
 
 // Ambil data seluruh usulan penghargaan
 $awards = Database::fetchAll(

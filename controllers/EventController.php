@@ -240,6 +240,13 @@ class EventController
             exit;
         }
 
+        // Proteksi Hak Akses: Administrator tidak dapat mendaftar sebagai peserta
+        if (Auth::isAdmin()) {
+            Security::setFlash('warning', 'Akun Administrator tidak dapat mendaftar kegiatan ini. Pendaftaran hanya diperuntukkan bagi mahasiswa.');
+            header('Location: ' . BASE_URL . '/index.php?page=event-detail&id=' . $eventId);
+            exit;
+        }
+
         // Proteksi Hak Akses Pendaftaran: Jika event bersifat internal kampus/fakultas/prodi, hanya mahasiswa aktif yang dapat mendaftar
         $eventScope = $event['scope'] ?? 'umum';
         if ($eventScope !== 'umum' && !Auth::isMahasiswa()) {

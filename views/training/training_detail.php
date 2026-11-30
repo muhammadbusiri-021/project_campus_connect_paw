@@ -156,6 +156,18 @@ $percentage = $quota > 0 ? min(100, round(($enrolled / $quota) * 100)) : 0;
                             class="w-full py-3 bg-slate-100 text-slate-400 border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-wider cursor-not-allowed">
                         Kuota Kursi Penuh
                     </button>
+                <?php elseif (Auth::isAdmin()): ?>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-center mb-2">
+                        <i class="fa-solid fa-shield-halved text-lg text-slate-600 mb-1"></i>
+                        <p class="text-xs font-bold text-slate-900">Mode Administrator</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                            Anda masuk sebagai Administrator. Akun admin tidak dapat mendaftar kelas pelatihan mahasiswa.
+                        </p>
+                    </div>
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-manage-training" 
+                       class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl text-center block transition shadow-sm">
+                        <i class="fa-solid fa-gear mr-1.5"></i> Kelola di Admin Panel
+                    </a>
                 <?php else: ?>
                     <a href="<?= BASE_URL ?>/index.php?page=training-register&id=<?= $training['id'] ?>" 
                        class="w-full py-3 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-xl text-center block transition shadow-sm">

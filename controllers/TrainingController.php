@@ -123,6 +123,13 @@ class TrainingController
             exit;
         }
 
+        // Proteksi Hak Akses: Administrator tidak dapat mendaftar kelas pelatihan
+        if (Auth::isAdmin()) {
+            Security::setFlash('warning', 'Akun Administrator tidak dapat mendaftar kelas pelatihan ini. Pendaftaran hanya dibuka untuk mahasiswa.');
+            header('Location: ' . BASE_URL . '/index.php?page=training-detail&id=' . $trainingId);
+            exit;
+        }
+
         if ($training['status'] !== 'open') {
             Security::setFlash('error', 'Pendaftaran kelas ini telah ditutup.');
             header('Location: ' . BASE_URL . '/index.php?page=training-detail&id=' . $trainingId);

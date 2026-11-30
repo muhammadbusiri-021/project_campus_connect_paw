@@ -26,6 +26,12 @@ class DashboardController
     public function index(): void
     {
         Auth::requireLogin();
+
+        if (Auth::isAdmin()) {
+            header('Location: ' . BASE_URL . '/index.php?page=admin-dashboard');
+            exit;
+        }
+
         $user = Auth::user();
         $userId = (int)$user['id'];
 

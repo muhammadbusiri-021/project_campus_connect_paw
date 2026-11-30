@@ -227,13 +227,12 @@ class ForumController
                 exit;
             }
 
-            Database::execute(
+            $newId = (int)Database::insert(
                 "INSERT INTO forum_discussions (user_id, category, title, content, view_count, status, created_at, updated_at)
                  VALUES (?, ?, ?, ?, 0, 'open', NOW(), NOW())",
                 [$currentUser['id'], $category, $title, $content]
             );
 
-            $newId = (int)Database::lastInsertId();
             Security::flash('success', 'Topik diskusi berhasil diterbitkan.');
             header('Location: ' . BASE_URL . '/index.php?page=discussion-detail&id=' . $newId);
             exit;
@@ -549,6 +548,13 @@ class ForumController
         // Tangani pengajuan formulir beasiswa bertahap (POST)
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'apply_scholarship') {
             Security::verifyCsrf();
+
+            if (Auth::isAdmin()) {
+                Security::flash('warning', 'Akun Administrator tidak dapat mengajukan beasiswa. Fitur ini khusus bagi mahasiswa aktif.');
+                header('Location: ' . BASE_URL . '/index.php?page=scholarship-status');
+                exit;
+            }
+
             $scholarshipId = (int)($_POST['scholarship_id'] ?? 0);
             $fullName = trim($_POST['full_name'] ?? ($user['name'] ?? ''));
             $nim = trim($_POST['nim'] ?? ($user['nim'] ?? ''));

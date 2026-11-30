@@ -39,13 +39,21 @@ declare(strict_types=1);
             </p>
         </div>
 
-        <div class="flex items-center gap-2.5 self-start sm:self-auto">
-            <button type="button" 
-                    onclick="document.getElementById('modalApplyScholarship').classList.toggle('hidden')"
-                    class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-plus text-emerald-200"></i>
-                <span>Ajukan Pendaftaran Beasiswa</span>
-            </button>
+        <div class="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+            <?php if (!Auth::isAdmin()): ?>
+                <button type="button" 
+                        onclick="document.getElementById('modalApplyScholarship').classList.toggle('hidden')"
+                        class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-plus text-emerald-200"></i>
+                    <span>Ajukan Pendaftaran Beasiswa</span>
+                </button>
+            <?php else: ?>
+                <a href="<?= BASE_URL ?>/index.php?page=admin-manage-scholarship" 
+                   class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-slate-300"></i>
+                    <span>Kelola Beasiswa (Admin)</span>
+                </a>
+            <?php endif; ?>
             <a href="<?= BASE_URL ?>/index.php?page=scholarship-requirements" 
                class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2">
                 <i class="fa-solid fa-file-circle-check text-slate-400"></i>

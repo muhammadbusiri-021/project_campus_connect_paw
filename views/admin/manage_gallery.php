@@ -11,11 +11,6 @@ declare(strict_types=1);
 
 Auth::requireAdmin();
 
-$pageTitle = 'Kelola Galeri Dokumentasi Kegiatan | Admin Campus Connect';
-require_once ROOT_PATH . '/views/layouts/header.php';
-require_once ROOT_PATH . '/views/layouts/navbar.php';
-require_once ROOT_PATH . '/views/layouts/alerts.php';
-
 $currentUser = Auth::user();
 
 // Proses Penambahan Dokumentasi Galeri Baru
@@ -56,6 +51,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) 
         exit;
     }
 }
+
+$pageTitle = 'Kelola Galeri Dokumentasi Kegiatan | Admin Campus Connect';
+require_once ROOT_PATH . '/views/layouts/header.php';
+require_once ROOT_PATH . '/views/layouts/navbar.php';
+require_once ROOT_PATH . '/views/layouts/alerts.php';
 
 // Ambil seluruh galeri
 $galleries = Database::fetchAll(

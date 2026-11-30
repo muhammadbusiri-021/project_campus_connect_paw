@@ -151,11 +151,19 @@ $isOpen       = ($scholarship['status'] === 'open' && $daysLeft >= 0);
                     </a>
 
                     <div class="flex items-center gap-2 flex-wrap">
-                        <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
-                           class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-list-check text-xs text-emerald-200"></i>
-                            <span>Daftar Seleksi Bertahap UTM</span>
-                        </a>
+                        <?php if (Auth::isAdmin()): ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=admin-manage-scholarship" 
+                               class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-gear text-xs"></i>
+                                <span>Kelola di Admin Panel</span>
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
+                               class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-list-check text-xs text-emerald-200"></i>
+                                <span>Daftar Seleksi Bertahap UTM</span>
+                            </a>
+                        <?php endif; ?>
 
                         <?php if ($isOpen && !empty($scholarship['link_url'])): ?>
                             <a href="<?= Security::e($scholarship['link_url']) ?>" 

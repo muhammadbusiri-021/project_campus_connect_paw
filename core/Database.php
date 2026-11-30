@@ -121,6 +121,17 @@ class Database
     }
 
     /**
+     * Mengambil ID baris terakhir yang dimasukkan (last insert id).
+     *
+     * @param string|null $name
+     * @return string|false
+     */
+    public static function lastInsertId(?string $name = null): string|false
+    {
+        return self::pdo()->lastInsertId($name);
+    }
+
+    /**
      * Menjalankan kueri eksekusi (UPDATE, DELETE, atau DDL) dan mengembalikan status boolean.
      *
      * @param string $sql

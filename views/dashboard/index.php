@@ -19,20 +19,28 @@ declare(strict_types=1);
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-white/15">
             <!-- Info Profil & Sambutan -->
-            <div class="flex items-start gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-xl font-extrabold text-white flex-shrink-0 shadow-inner">
+            <div class="flex items-start gap-4 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-lg sm:text-xl font-extrabold text-white flex-shrink-0 shadow-inner">
                     <?= strtoupper(substr($user['name'] ?? 'M', 0, 1)) ?>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2 mb-1">
-                        <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                            Mahasiswa Aktif
-                        </span>
-                        <span class="text-xs text-slate-300">&bull;</span>
-                        <span class="text-xs text-slate-300 font-mono">NIM: <?= Security::e($user['nim'] ?? '-') ?></span>
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <?php if (Auth::isAdmin()): ?>
+                            <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                <?= strtoupper(str_replace('_', ' ', (string)($user['role'] ?? 'ADMINISTRATOR'))) ?>
+                            </span>
+                            <span class="text-xs text-slate-300">&bull;</span>
+                            <span class="text-xs text-slate-300 font-mono truncate"><?= Security::e($user['email'] ?? '-') ?></span>
+                        <?php else: ?>
+                            <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                Mahasiswa Aktif
+                            </span>
+                            <span class="text-xs text-slate-300">&bull;</span>
+                            <span class="text-xs text-slate-300 font-mono">NIM: <?= Security::e($user['nim'] ?? '-') ?></span>
+                        <?php endif; ?>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                        Selamat Datang, <?= Security::e($user['name'] ?? 'Mahasiswa') ?>!
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white truncate">
+                        Selamat Datang, <?= Security::e($user['name'] ?? 'Civitas Akademika') ?>!
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-xl leading-relaxed">
                         Pantau seluruh agenda akademik, pelatihan bersertifikat, dan riwayat presensi kegiatan Anda dalam satu portal terpadu.
@@ -41,14 +49,14 @@ declare(strict_types=1);
             </div>
 
             <!-- Tombol Aksi Cepat Header -->
-            <div class="flex items-center gap-3 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                 <a href="<?= BASE_URL ?>/index.php?page=search" 
-                   class="px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2">
+                   class="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2">
                     <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     <span>Cari Kegiatan</span>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?page=calendar" 
-                   class="px-4 py-2.5 bg-white hover:bg-slate-100 text-[#2d3e50] text-xs font-bold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                   class="px-3.5 py-2 bg-white hover:bg-slate-100 text-[#2d3e50] text-xs font-bold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-calendar-days text-xs"></i>
                     <span>Kalender Saya</span>
                 </a>
