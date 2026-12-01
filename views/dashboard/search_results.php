@@ -231,11 +231,19 @@ declare(strict_types=1);
                                     </p>
                                 </div>
                                 <div class="flex items-center gap-2 flex-shrink-0">
-                                    <a href="<?= Security::e($sch['registration_link']) ?>" target="_blank" rel="noopener noreferrer" 
-                                       class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-sm">
-                                        <span>Daftar Beasiswa</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                    </a>
+                                    <?php if (Auth::isAdmin()): ?>
+                                        <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
+                                           class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-gear text-[10px]"></i>
+                                            <span>Kelola Beasiswa</span>
+                                        </a>
+                                    <?php else: ?>
+                                        <a href="<?= BASE_URL ?>/index.php?page=scholarship-detail&id=<?= (int)$sch['id'] ?>" 
+                                           class="px-3.5 py-1.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-sm">
+                                            <span>Lihat Beasiswa</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         <?php endforeach; ?>

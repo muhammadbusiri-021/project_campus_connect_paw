@@ -281,287 +281,146 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
     </div>
 
     <!-- 5. Drawer Navigasi Mobile & Tablet (< lg) -->
-    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-        <?php if ($isAuth): ?>
-            <!-- Header Profil Pengguna di Drawer Mobile -->
-            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-full bg-[#2d3e50] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                        <?= strtoupper(substr($user['name'] ?? 'U', 0, 1)) ?>
-                    </div>
-                    <div class="min-w-0">
-                        <p class="text-xs font-bold text-slate-800 truncate"><?= Security::e($user['name'] ?? '') ?></p>
-                        <div class="flex items-center gap-1.5 mt-0.5">
-                            <span class="px-1.5 py-0.2 text-[9px] font-bold rounded uppercase tracking-wider <?= $isAdmin ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' ?>">
-                                <?= $isAdmin ? 'Admin' : 'Mahasiswa' ?>
-                            </span>
-                            <span class="text-[10px] text-slate-400 font-mono truncate"><?= Security::e($isAdmin ? ($user['email'] ?? '') : ($user['nim'] ?? '')) ?></span>
-                        </div>
-                    </div>
-                </div>
-                <a href="<?= BASE_URL ?>/index.php?page=logout" 
-                   class="p-2 text-rose-600 hover:bg-rose-50 rounded-lg text-xs transition" 
-                   title="Keluar">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                </a>
-            </div>
-        <?php endif; ?>
-
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-4 space-y-2">
         <?php if (!$isAuth): ?>
-            <!-- Navigasi Publik / Tamu -->
-            <div class="space-y-1">
-                <a href="<?= BASE_URL ?>/index.php?page=landing" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold <?= $currentPage === 'landing' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-house w-4 text-center"></i>
-                    <span>Beranda</span>
-                </a>
+            <a href="<?= BASE_URL ?>/index.php?page=landing" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Beranda
+            </a>
 
-                <!-- Dropdown Event Mobile -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/50 p-1.5 space-y-1">
-                    <span class="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Menu Event</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=events" 
-                       class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium <?= $currentPage === 'events' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-calendar-days text-blue-500 w-4 text-center"></i>
-                        <span>Agenda Kegiatan</span>
+            <!-- Dropdown Event Mobile (Tamu) -->
+            <div>
+                <button type="button" 
+                        onclick="toggleMobileEventDropdown('mobile-event-guest', 'mobile-chevron-guest')"
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                    <span>Event</span>
+                    <i id="mobile-chevron-guest" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
+                </button>
+                <div id="mobile-event-guest" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
+                        <span>Agenda Event</span>
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=gallery" 
-                       class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium <?= $currentPage === 'gallery' ? 'bg-white shadow-xs font-bold text-indigo-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-images text-indigo-500 w-4 text-center"></i>
-                        <span>Galeri Dokumentasi Foto</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
+                        <span>Galeri Kegiatan</span>
                     </a>
                 </div>
-
-                <a href="<?= BASE_URL ?>/index.php?page=training" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold <?= $currentPage === 'training' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-chalkboard-user w-4 text-center"></i>
-                    <span>Pelatihan &amp; Workshop</span>
-                </a>
-                <a href="<?= BASE_URL ?>/index.php?page=competitions" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold <?= $currentPage === 'competitions' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-trophy w-4 text-center text-amber-500"></i>
-                    <span>Direktori Kompetisi</span>
-                </a>
-                <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold <?= $currentPage === 'scholarships' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-graduation-cap w-4 text-center"></i>
-                    <span>Info Beasiswa</span>
-                </a>
-                <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold <?= $currentPage === 'forum' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-comments w-4 text-center"></i>
-                    <span>Forum Mahasiswa</span>
-                </a>
             </div>
 
-            <!-- Tombol Aksi Autentikasi Tamu -->
-            <div class="pt-3 border-t border-slate-200 flex flex-col gap-2">
-                <a href="<?= BASE_URL ?>/index.php?page=login" 
-                   class="w-full text-center px-4 py-2.5 border border-slate-300 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition">
-                    Masuk ke Akun
+            <a href="<?= BASE_URL ?>/index.php?page=training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Beasiswa
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=forum" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Forum
+            </a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <a href="<?= BASE_URL ?>/index.php?page=login" class="w-full text-center px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50">
+                    Masuk
                 </a>
-                <a href="<?= BASE_URL ?>/index.php?page=register" 
-                   class="w-full text-center px-4 py-2.5 bg-[#2d3e50] text-white text-xs font-bold rounded-lg hover:bg-[#1e2b37] transition shadow-sm">
-                    Daftar Akun Baru
+                <a href="<?= BASE_URL ?>/index.php?page=register" class="w-full text-center px-4 py-2 bg-[#2d3e50] text-white text-sm font-medium rounded-lg hover:bg-[#1e2b37]">
+                    Daftar Akun
                 </a>
             </div>
-
         <?php elseif ($isAdmin): ?>
-            <!-- Navigasi Administrator Mobile -->
-            <div class="space-y-1">
-                <span class="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Panel Kendali Admin</span>
-                
-                <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold <?= $currentPage === 'admin-dashboard' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-chart-line w-4 text-center"></i>
-                    <span>Ringkasan Sistem</span>
-                </a>
-                <a href="<?= BASE_URL ?>/index.php?page=admin-users" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-users w-4 text-center"></i>
-                    <span>Kelola Pengguna</span>
-                </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Ringkasan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-users" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Kelola Pengguna
+            </a>
 
-                <!-- Submenu Event Admin -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Event &amp; Presensi</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-events' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-calendar-check text-blue-500 w-4 text-center"></i>
+            <!-- Dropdown Event Mobile (Admin) -->
+            <div>
+                <button type="button" 
+                        onclick="toggleMobileEventDropdown('mobile-event-admin', 'mobile-chevron-admin')"
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                    <span>Event</span>
+                    <i id="mobile-chevron-admin" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
+                </button>
+                <div id="mobile-event-admin" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-calendar-check text-blue-500 w-4"></i>
                         <span>Kelola Event</span>
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-gallery' ? 'bg-white shadow-xs font-bold text-indigo-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-images text-indigo-500 w-4 text-center"></i>
-                        <span>Kelola Galeri Foto</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-event-verification' ? 'bg-white shadow-xs font-bold text-emerald-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-qrcode text-emerald-600 w-4 text-center"></i>
-                        <span>Verifikasi Presensi QR</span>
-                    </a>
-                </div>
-
-                <!-- Submenu Akademik & Beasiswa Admin -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pelatihan &amp; Prestasi</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-training" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-training' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-chalkboard-user text-blue-500 w-4 text-center"></i>
-                        <span>Kelola Pelatihan</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-competitions" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-competitions' ? 'bg-white shadow-xs font-bold text-amber-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-trophy text-amber-500 w-4 text-center"></i>
-                        <span>Kelola Kompetisi</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-department-awards" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-department-awards' ? 'bg-white shadow-xs font-bold text-amber-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-award text-amber-600 w-4 text-center"></i>
-                        <span>Validasi Penghargaan Prodi</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-scholarships' ? 'bg-white shadow-xs font-bold text-emerald-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-graduation-cap text-emerald-600 w-4 text-center"></i>
-                        <span>Kelola Beasiswa</span>
-                    </a>
-                </div>
-
-                <!-- Laporan & Tools -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Laporan &amp; Ringkasan</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-analytics' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-chart-pie text-blue-500 w-4 text-center"></i>
-                        <span>Analitik Partisipasi</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-reports" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'admin-reports' ? 'bg-white shadow-xs font-bold text-slate-900' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-file-invoice text-slate-500 w-4 text-center"></i>
-                        <span>Rekap Laporan &amp; Ekspor</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=showcase" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-blue-600 hover:bg-white">
-                        <i class="fa-solid fa-map text-blue-500 w-4 text-center"></i>
-                        <span>Peta 60 Antarmuka</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
+                        <span>Kelola Galeri</span>
                     </a>
                 </div>
             </div>
 
-        <?php else: ?>
-            <!-- Navigasi Mahasiswa Aktif Mobile -->
-            <div class="space-y-1">
-                <a href="<?= BASE_URL ?>/index.php?page=dashboard" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold <?= $currentPage === 'dashboard' ? 'bg-[#2d3e50] text-white' : 'text-slate-700 hover:bg-slate-50' ?>">
-                    <i class="fa-solid fa-gauge-high w-4 text-center"></i>
-                    <span>Dashboard Utama</span>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-department-awards" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Validasi Penghargaan Prodi
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Kelola Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Kelola Beasiswa
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Analitik &amp; Laporan
+            </a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="<?= BASE_URL ?>/index.php?page=logout" class="block px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50">
+                    Keluar
                 </a>
+            </div>
+        <?php else: ?>
+            <a href="<?= BASE_URL ?>/index.php?page=dashboard" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Dashboard
+            </a>
 
-                <!-- Submenu Event Mahasiswa -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Agenda &amp; Dokumentasi</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=events" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'events' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-calendar-days text-blue-500 w-4 text-center"></i>
-                        <span>Agenda Kegiatan Kampus</span>
+            <!-- Dropdown Event Mobile (Mahasiswa) -->
+            <div>
+                <button type="button" 
+                        onclick="toggleMobileEventDropdown('mobile-event-mhs', 'mobile-chevron-mhs')"
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                    <span>Event</span>
+                    <i id="mobile-chevron-mhs" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
+                </button>
+                <div id="mobile-event-mhs" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
+                        <span>Agenda Event</span>
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=gallery" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'gallery' ? 'bg-white shadow-xs font-bold text-indigo-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-images text-indigo-500 w-4 text-center"></i>
-                        <span>Galeri Dokumentasi Foto</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=event" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= ($currentPage === 'my_activities' && ($_GET['tab'] ?? '') === 'event') ? 'bg-white shadow-xs font-bold text-emerald-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-ticket text-emerald-600 w-4 text-center"></i>
-                        <span>Tiket Acara Saya</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
+                        <span>Galeri Kegiatan</span>
                     </a>
                 </div>
+            </div>
 
-                <!-- Submenu Pelatihan & Prestasi Mahasiswa -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pelatihan &amp; Prestasi</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=training" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'training' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-chalkboard-user text-blue-500 w-4 text-center"></i>
-                        <span>Katalog Pelatihan</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=my_activities&tab=training" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= ($currentPage === 'my_activities' && ($_GET['tab'] ?? '') === 'training') ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-book-open-reader text-blue-600 w-4 text-center"></i>
-                        <span>Kelas Pelatihan Saya</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=competitions" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'competitions' ? 'bg-white shadow-xs font-bold text-amber-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-trophy text-amber-500 w-4 text-center"></i>
-                        <span>Direktori Kompetisi</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=department-awards" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'department-awards' ? 'bg-white shadow-xs font-bold text-amber-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-award text-amber-600 w-4 text-center"></i>
-                        <span>Penghargaan Prestasi Prodi</span>
-                    </a>
-                </div>
-
-                <!-- Submenu Beasiswa Mahasiswa -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Beasiswa &amp; Seleksi</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'scholarships' ? 'bg-white shadow-xs font-bold text-emerald-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-graduation-cap text-emerald-600 w-4 text-center"></i>
-                        <span>Direktori Beasiswa</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'scholarship-status' ? 'bg-white shadow-xs font-bold text-emerald-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-list-check text-emerald-600 w-4 text-center"></i>
-                        <span>Pelacak Seleksi Bertahap</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=scholarship-bookmarks" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'scholarship-bookmarks' ? 'bg-white shadow-xs font-bold text-slate-800' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-regular fa-bookmark text-slate-500 w-4 text-center"></i>
-                        <span>Beasiswa Tersimpan</span>
-                    </a>
-                </div>
-
-                <!-- Forum Diskusi & Fitur Personal -->
-                <div class="rounded-lg border border-slate-100 bg-slate-50/60 p-2 space-y-1">
-                    <span class="px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Komunitas &amp; Utilitas</span>
-                    <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'forum' ? 'bg-white shadow-xs font-bold text-blue-700' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-comments text-blue-500 w-4 text-center"></i>
-                        <span>Forum Diskusi Kampus</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=calendar" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'calendar' ? 'bg-white shadow-xs font-bold text-slate-800' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-calendar-days text-slate-500 w-4 text-center"></i>
-                        <span>Kalender Saya</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=bookmarks" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium <?= $currentPage === 'bookmarks' ? 'bg-white shadow-xs font-bold text-slate-800' : 'text-slate-700 hover:bg-white' ?>">
-                        <i class="fa-solid fa-bookmark text-slate-500 w-4 text-center"></i>
-                        <span>Daftar Simpanan</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=showcase" 
-                       class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-blue-600 hover:bg-white">
-                        <i class="fa-solid fa-map text-blue-500 w-4 text-center"></i>
-                        <span>Peta 60 Antarmuka</span>
-                    </a>
-                </div>
-
-                <!-- Profil & Akun -->
-                <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
-                    <a href="<?= BASE_URL ?>/index.php?page=profile" 
-                       class="text-xs font-semibold text-slate-700 hover:text-slate-900 inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-id-card text-slate-500"></i>
-                        <span>Profil Saya</span>
-                    </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=settings" 
-                       class="text-xs font-semibold text-slate-700 hover:text-slate-900 inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-gear text-slate-500"></i>
-                        <span>Pengaturan</span>
-                    </a>
-                </div>
+            <a href="<?= BASE_URL ?>/index.php?page=department-awards" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Penghargaan Prodi
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=training" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Pelatihan
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=scholarships" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Beasiswa
+            </a>
+            <a href="<?= BASE_URL ?>/index.php?page=forum" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                Forum
+            </a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="<?= BASE_URL ?>/index.php?page=logout" class="block px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50">
+                    Keluar
+                </a>
             </div>
         <?php endif; ?>
     </div>
+    <script>
+    function toggleMobileEventDropdown(menuId, chevronId) {
+        const menu = document.getElementById(menuId);
+        const chevron = document.getElementById(chevronId);
+        if (menu) menu.classList.toggle('hidden');
+        if (chevron) chevron.classList.toggle('rotate-180');
+    }
+    </script>
 </header>
 
 <?php if ($isAuth): ?>

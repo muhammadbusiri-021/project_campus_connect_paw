@@ -36,7 +36,13 @@ declare(strict_types=1);
                 <i class="fa-solid fa-file-circle-check text-slate-400"></i>
                 <span>Panduan Berkas</span>
             </a>
-            <?php if (Auth::check()): ?>
+            <?php if (Auth::isAdmin()): ?>
+                <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-gear text-slate-300"></i>
+                    <span>Kelola Beasiswa (Admin)</span>
+                </a>
+            <?php elseif (Auth::check()): ?>
                 <a href="<?= BASE_URL ?>/index.php?page=scholarship-bookmarks" 
                    class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition inline-flex items-center gap-2 shadow-xs">
                     <i class="fa-regular fa-bookmark text-slate-400"></i>

@@ -164,7 +164,12 @@ declare(strict_types=1);
                                 Rincian Silabus
                             </a>
 
-                            <?php if ($trnStatus === 'open' && !$isFull): ?>
+                            <?php if (Auth::isAdmin()): ?>
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-training" 
+                                   class="flex-1 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg text-center transition shadow-sm">
+                                    Kelola Pelatihan
+                                </a>
+                            <?php elseif ($trnStatus === 'open' && !$isFull): ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=training-register&id=<?= $trn['id'] ?>" 
                                    class="flex-1 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg text-center transition shadow-sm">
                                     Daftar Kelas

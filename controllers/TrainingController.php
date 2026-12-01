@@ -109,6 +109,14 @@ class TrainingController
         $userId = (int)$user['id'];
         $trainingId = (int)($_GET['id'] ?? ($_POST['training_id'] ?? 0));
 
+        // Proteksi Hak Akses: Administrator tidak dapat mendaftar kelas pelatihan
+        if (Auth::isAdmin()) {
+            Security::setFlash('warning', 'Akun Administrator hanya bertugas mengelola pelatihan dan tidak memiliki akses mendaftar kelas.');
+            $targetUrl = $trainingId > 0 ? (BASE_URL . '/index.php?page=training-detail&id=' . $trainingId) : (BASE_URL . '/index.php?page=training');
+            header('Location: ' . $targetUrl);
+            exit;
+        }
+
         $training = Database::fetch(
             "SELECT t.*,
                     (SELECT COUNT(*) FROM training_registrations tr WHERE tr.training_id = t.id AND tr.status != 'dropped') AS enrolled_count
@@ -120,13 +128,6 @@ class TrainingController
         if (!$training) {
             Security::setFlash('error', 'Program pelatihan tidak ditemukan.');
             header('Location: ' . BASE_URL . '/index.php?page=training');
-            exit;
-        }
-
-        // Proteksi Hak Akses: Administrator tidak dapat mendaftar kelas pelatihan
-        if (Auth::isAdmin()) {
-            Security::setFlash('warning', 'Akun Administrator tidak dapat mendaftar kelas pelatihan ini. Pendaftaran hanya dibuka untuk mahasiswa.');
-            header('Location: ' . BASE_URL . '/index.php?page=training-detail&id=' . $trainingId);
             exit;
         }
 

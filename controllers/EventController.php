@@ -225,6 +225,14 @@ class EventController
         $userId = (int)$user['id'];
         $eventId = (int)($_GET['id'] ?? ($_POST['event_id'] ?? 0));
 
+        // Proteksi Hak Akses: Administrator & Super Admin hanya mengelola event, tidak dapat mendaftar
+        if (Auth::isAdmin()) {
+            Security::setFlash('warning', 'Akun Administrator hanya bertugas mengelola event dan tidak memiliki akses untuk mendaftar sebagai peserta.');
+            $targetUrl = $eventId > 0 ? (BASE_URL . '/index.php?page=event-detail&id=' . $eventId) : (BASE_URL . '/index.php?page=events');
+            header('Location: ' . $targetUrl);
+            exit;
+        }
+
         $event = Database::fetch(
             "SELECT e.*, c.name AS category_name,
                     (SELECT COUNT(*) FROM event_registrations er WHERE er.event_id = e.id AND er.status != 'cancelled') AS registered_count
@@ -237,13 +245,6 @@ class EventController
         if (!$event) {
             Security::setFlash('error', 'Kegiatan tidak ditemukan atau pendaftaran telah ditutup.');
             header('Location: ' . BASE_URL . '/index.php?page=events');
-            exit;
-        }
-
-        // Proteksi Hak Akses: Administrator tidak dapat mendaftar sebagai peserta
-        if (Auth::isAdmin()) {
-            Security::setFlash('warning', 'Akun Administrator tidak dapat mendaftar kegiatan ini. Pendaftaran hanya diperuntukkan bagi mahasiswa.');
-            header('Location: ' . BASE_URL . '/index.php?page=event-detail&id=' . $eventId);
             exit;
         }
 

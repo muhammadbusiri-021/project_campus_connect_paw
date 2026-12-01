@@ -144,7 +144,12 @@ declare(strict_types=1);
                                 Rincian
                             </a>
 
-                            <?php if (!$isFull): ?>
+                            <?php if (Auth::isAdmin()): ?>
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
+                                   class="flex-1 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg text-center transition shadow-sm">
+                                    Kelola Event
+                                </a>
+                            <?php elseif (!$isFull): ?>
                                 <a href="<?= BASE_URL ?>/index.php?page=event-register&id=<?= $evt['id'] ?>" 
                                    class="flex-1 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg text-center transition shadow-sm">
                                     Daftar Tiket

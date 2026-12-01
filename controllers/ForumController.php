@@ -542,18 +542,19 @@ class ForumController
     public function scholarshipStatus(): void
     {
         Auth::requireLogin();
+
+        if (Auth::isAdmin()) {
+            Security::flash('warning', 'Akun Administrator hanya bertugas mengelola program beasiswa dan tidak memiliki akses pendaftaran beasiswa.');
+            header('Location: ' . BASE_URL . '/index.php?page=admin-scholarships');
+            exit;
+        }
+
         $userId = Auth::id();
         $user = Auth::user();
 
         // Tangani pengajuan formulir beasiswa bertahap (POST)
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'apply_scholarship') {
             Security::verifyCsrf();
-
-            if (Auth::isAdmin()) {
-                Security::flash('warning', 'Akun Administrator tidak dapat mengajukan beasiswa. Fitur ini khusus bagi mahasiswa aktif.');
-                header('Location: ' . BASE_URL . '/index.php?page=scholarship-status');
-                exit;
-            }
 
             $scholarshipId = (int)($_POST['scholarship_id'] ?? 0);
             $fullName = trim($_POST['full_name'] ?? ($user['name'] ?? ''));

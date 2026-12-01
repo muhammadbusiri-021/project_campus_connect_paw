@@ -45,11 +45,19 @@ declare(strict_types=1);
                 <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
                 <span>Cari Beasiswa Lain</span>
             </a>
-            <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
-               class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-slate-300"></i>
-                <span>Pantau Linimasa</span>
-            </a>
+            <?php if (Auth::isAdmin()): ?>
+                <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-slate-300"></i>
+                    <span>Kelola Beasiswa</span>
+                </a>
+            <?php else: ?>
+                <a href="<?= BASE_URL ?>/index.php?page=scholarship-status" 
+                   class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-slate-300"></i>
+                    <span>Pantau Linimasa</span>
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 

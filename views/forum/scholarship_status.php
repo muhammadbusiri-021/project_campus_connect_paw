@@ -48,7 +48,7 @@ declare(strict_types=1);
                     <span>Ajukan Pendaftaran Beasiswa</span>
                 </button>
             <?php else: ?>
-                <a href="<?= BASE_URL ?>/index.php?page=admin-manage-scholarship" 
+                <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
                    class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
                     <i class="fa-solid fa-gear text-slate-300"></i>
                     <span>Kelola Beasiswa (Admin)</span>
@@ -62,6 +62,7 @@ declare(strict_types=1);
         </div>
     </div>
 
+    <?php if (!Auth::isAdmin()): ?>
     <!-- Modal Form Pendaftaran Beasiswa Bertahap -->
     <div id="modalApplyScholarship" class="hidden mb-8 bg-white border-2 border-[#2d3e50]/20 rounded-2xl shadow-md p-6 sm:p-8 transition-all">
         <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
@@ -190,6 +191,7 @@ declare(strict_types=1);
             </div>
         </form>
     </div>
+    <?php endif; ?>
 
     <!-- SEKSI UTAMA REVISI: KARTU STATUS PENDAFTARAN BERTAHAP MAHASISWA -->
     <div class="mb-10">

@@ -152,7 +152,11 @@ $isOpen       = ($scholarship['status'] === 'open' && $daysLeft >= 0);
 
                     <div class="flex items-center gap-2 flex-wrap">
                         <?php if (Auth::isAdmin()): ?>
-                            <a href="<?= BASE_URL ?>/index.php?page=admin-manage-scholarship" 
+                            <span class="px-3 py-2 bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-slate-500"></i>
+                                <span>Mode Administrator (Tidak Bisa Mendaftar)</span>
+                            </span>
+                            <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
                                class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-gear text-xs"></i>
                                 <span>Kelola di Admin Panel</span>
@@ -163,21 +167,21 @@ $isOpen       = ($scholarship['status'] === 'open' && $daysLeft >= 0);
                                 <i class="fa-solid fa-list-check text-xs text-emerald-200"></i>
                                 <span>Daftar Seleksi Bertahap UTM</span>
                             </a>
-                        <?php endif; ?>
 
-                        <?php if ($isOpen && !empty($scholarship['link_url'])): ?>
-                            <a href="<?= Security::e($scholarship['link_url']) ?>" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                                <span>Portal Mitra Resmi</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        <?php else: ?>
-                            <button disabled 
-                                    class="px-5 py-2.5 bg-slate-100 text-slate-400 border border-slate-200 text-xs font-semibold rounded-lg cursor-not-allowed">
-                                Pendaftaran Ditutup
-                            </button>
+                            <?php if ($isOpen && !empty($scholarship['link_url'])): ?>
+                                <a href="<?= Security::e($scholarship['link_url']) ?>" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer" 
+                                   class="px-5 py-2.5 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
+                                    <span>Portal Mitra Resmi</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            <?php else: ?>
+                                <button disabled 
+                                        class="px-5 py-2.5 bg-slate-100 text-slate-400 border border-slate-200 text-xs font-semibold rounded-lg cursor-not-allowed">
+                                    Pendaftaran Ditutup
+                                </button>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>

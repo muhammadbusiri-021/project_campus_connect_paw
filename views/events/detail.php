@@ -225,7 +225,7 @@ $isFree = ($price <= 0);
                             Anda masuk sebagai Administrator. Akun admin tidak dapat mendaftar sebagai peserta kegiatan.
                         </p>
                     </div>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-manage-events" 
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
                        class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl text-center block transition shadow-sm">
                         <i class="fa-solid fa-gear mr-1.5"></i> Kelola di Admin Panel
                     </a>
