@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Footer minimalis, bersih, tanpa badge status visual atau penumpukan ikon.
  */
 ?>
-<footer class="mt-auto bg-white border-t border-slate-100 text-slate-500">
+<footer class="mt-auto bg-white border-t border-[#d0d7de] text-slate-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             
@@ -94,7 +94,7 @@ declare(strict_types=1);
 
         </div>
 
-        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="mt-8 pt-6 border-t border-[#d0d7de] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
             <p>
                 &copy; <?= date('Y') ?> CampusConnect Universitas Trunojoyo Madura. Hak cipta dilindungi.
             </p>

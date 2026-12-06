@@ -13,8 +13,8 @@ declare(strict_types=1);
 <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     
     <!-- Header Dashboard Admin -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
-        <div>
+    <div class="mb-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#d0d7de] pb-6">
+        <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 mb-1">
                 <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#2d3e50] text-white rounded">
                     Pusat Kendali Sistem
@@ -25,20 +25,20 @@ declare(strict_types=1);
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Panel Administrator Kemahasiswaan
             </h1>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
                 Ikhtisar metrik portal lintas 7 fakultas, validasi presensi Graha Utama, dan log operasional sistem UTM.
             </p>
         </div>
 
         <!-- Tombol Aksi Cepat Admin -->
-        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0 self-start lg:self-center">
             <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification" 
-               class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
+               class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-md border border-[#1e2b37] transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap">
                 <i class="fa-solid fa-qrcode text-slate-300"></i>
                 <span>Verifikasi Presensi</span>
             </a>
             <a href="<?= BASE_URL ?>/index.php?page=admin-reports" 
-               class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition shadow-xs inline-flex items-center gap-2">
+               class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-[#d0d7de] text-xs font-semibold rounded-md transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap">
                 <i class="fa-solid fa-file-invoice text-slate-400"></i>
                 <span>Rekap Laporan</span>
             </a>

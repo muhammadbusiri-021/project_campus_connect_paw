@@ -67,106 +67,82 @@ switch ($page) {
         require_once __DIR__ . '/views/layouts/navbar.php';
         require_once __DIR__ . '/views/layouts/alerts.php';
         ?>
-        <main class="flex-1 bg-white">
+        <main class="flex-1 bg-[#f6f8fa]">
             
-            <!-- 1. HERO SECTION: Split Layout Modern ala Dicoding Indonesia -->
-            <section class="relative bg-gradient-to-b from-slate-50/70 via-white to-white border-b border-slate-200/80 py-16 sm:py-20 lg:py-24 overflow-hidden">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                        
-                        <!-- Kolom Kiri: Editorial Lugas & Tajuk Tegas ala Dicoding -->
-                        <div class="lg:col-span-7 space-y-6">
-                            
-                            <!-- Tagline Pill -->
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold shadow-xs">
-                                <i class="fa-solid fa-graduation-cap text-xs"></i>
-                                <span>Portal Resmi Kemahasiswaan &bull; Universitas Trunojoyo Madura</span>
-                            </div>
+            <!-- 1. HERO SECTION: Full-Width Gedung Cakra UTM + Overlay Dark Slate Dicoding -->
+            <section class="relative overflow-hidden border-b border-[#d0d7de] bg-[#1e2b37]">
+                <!-- Latar Foto Gedung Graha Utama / Cakra UTM -->
+                <div class="absolute inset-0 pointer-events-none select-none">
+                    <img src="<?= BASE_URL ?>/assets/img/campus-hero.jpg" 
+                         alt="Gedung Graha Utama Rektorat Universitas Trunojoyo Madura" 
+                         class="w-full h-full object-cover object-[center_35%]">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#1e2b37]/85 via-[#2d3e50]/80 to-[#1e2b37]/92 backdrop-blur-[1px]"></div>
+                </div>
 
-                            <!-- Judul Utama Tegas -->
-                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.18]">
-                                Satu Ekosistem untuk Kegiatan, Pelatihan &amp; Prestasi Kampus UTM
-                            </h1>
+                <!-- Konten Hero Terpusat -->
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 text-center">
+                    <!-- Tagline Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-100 text-xs font-semibold backdrop-blur-sm">
+                        <i class="fa-solid fa-graduation-cap text-xs text-sky-300"></i>
+                        <span>Portal Resmi Kemahasiswaan &bull; Universitas Trunojoyo Madura</span>
+                    </div>
 
-                            <!-- Deskripsi Singkat & Lugas -->
-                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                                Sentralisasi agenda seminar akademik antar-fakultas, pendaftaran pelatihan keterampilan ber-SKP, direktori kompetisi mahasiswa, dan informasi beasiswa terpadu Universitas Trunojoyo Madura.
-                            </p>
+                    <!-- Judul Utama Tegas -->
+                    <h1 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.18]">
+                        Satu Ekosistem untuk Kegiatan, Pelatihan &amp; Prestasi Kampus UTM
+                    </h1>
 
-                            <!-- Tombol Aksi Ganda (Dark Slate Dicoding & Outlined) -->
-                            <div class="pt-2 flex flex-wrap items-center gap-3.5">
-                                <?php if (Auth::check()): ?>
-                                    <a href="<?= BASE_URL ?>/index.php?page=<?= Auth::isAdmin() ? 'admin-dashboard' : 'dashboard' ?>" 
-                                       class="px-6 py-3 bg-[#2d3e50] hover:bg-[#1e293b] text-white text-sm font-bold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-gauge-high text-xs"></i>
-                                        <span>Buka Dashboard Saya</span>
-                                    </a>
-                                <?php else: ?>
-                                    <a href="<?= BASE_URL ?>/index.php?page=register" 
-                                       class="px-6 py-3 bg-[#2d3e50] hover:bg-[#1e293b] text-white text-sm font-bold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                                        <span>Mulai Sekarang</span>
-                                    </a>
-                                    <a href="<?= BASE_URL ?>/index.php?page=events" 
-                                       class="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold rounded-lg transition inline-flex items-center justify-center">
-                                        Jelajahi Kegiatan
-                                    </a>
-                                <?php endif; ?>
-                            </div>
+                    <!-- Deskripsi Singkat & Lugas -->
+                    <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto">
+                        Sentralisasi agenda seminar akademik antar-fakultas, pendaftaran pelatihan keterampilan ber-SKP, direktori kompetisi mahasiswa, dan informasi beasiswa terpadu Universitas Trunojoyo Madura.
+                    </p>
 
-                            <!-- Bar Metrik Sosial Proof UTM -->
-                            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                <div>
-                                    <span class="text-2xl font-extrabold text-slate-900 block">7</span>
-                                    <span class="text-xs text-slate-500 font-medium">Fakultas Aktif</span>
-                                </div>
-                                <div>
-                                    <span class="text-2xl font-extrabold text-slate-900 block">35+</span>
-                                    <span class="text-xs text-slate-500 font-medium">Program Studi</span>
-                                </div>
-                                <div>
-                                    <span class="text-2xl font-extrabold text-slate-900 block">15.000+</span>
-                                    <span class="text-xs text-slate-500 font-medium">Mahasiswa UTM</span>
-                                </div>
-                                <div>
-                                    <span class="text-2xl font-extrabold text-slate-900 block">Unggul</span>
-                                    <span class="text-xs text-slate-500 font-medium">Akreditasi BAN-PT</span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <!-- Kolom Kanan: Gedung Ikonik Graha Utama UTM (Rapi, Bersih, Bebas Elemen Melayang) -->
-                        <div class="lg:col-span-5">
-                            <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
-                                <div class="relative">
-                                    <img src="<?= BASE_URL ?>/assets/img/campus-hero.jpg" 
-                                         alt="Gedung Graha Utama Rektorat Universitas Trunojoyo Madura" 
-                                         class="w-full h-80 sm:h-96 object-cover object-center">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                                    <div class="absolute bottom-4 left-4 right-4 text-white">
-                                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#2d3e50] text-white rounded">
-                                            Kampus Terpadu
-                                        </span>
-                                        <p class="text-base font-bold mt-1.5 leading-snug">Gedung Graha Utama Rektorat</p>
-                                        <p class="text-xs text-slate-300 mt-0.5">Universitas Trunojoyo Madura &bull; Bangkalan</p>
-                                    </div>
-                                </div>
-                                <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <i class="fa-solid fa-award text-amber-500 text-sm"></i>
-                                        <span class="font-semibold">Akreditasi Institusi: UNGGUL</span>
-                                    </div>
-                                    <span class="text-slate-400 font-mono text-[11px]">BAN-PT</span>
-                                </div>
-                            </div>
-                        </div>
-
+                    <!-- Tombol Aksi Ganda Rata Tengah -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                        <?php if (Auth::check()): ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=<?= Auth::isAdmin() ? 'admin-dashboard' : 'dashboard' ?>" 
+                               class="px-6 py-3 bg-white hover:bg-slate-100 text-[#2d3e50] text-sm font-bold rounded-md border border-white transition shadow-sm inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-gauge-high text-xs"></i>
+                                <span>Buka Dashboard Saya</span>
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= BASE_URL ?>/index.php?page=register" 
+                               class="px-6 py-3 bg-white hover:bg-slate-100 text-[#2d3e50] text-sm font-bold rounded-md border border-white transition shadow-sm inline-flex items-center justify-center gap-2">
+                                <span>Mulai Sekarang</span>
+                            </a>
+                            <a href="<?= BASE_URL ?>/index.php?page=events" 
+                               class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/30 text-sm font-semibold rounded-md backdrop-blur-sm transition inline-flex items-center justify-center">
+                                Jelajahi Kegiatan
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>
 
+            <!-- Bar Metrik Sosial Proof UTM (Kartu Border GitHub #d0d7de) -->
+            <div class="relative z-20 -mt-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#d0d7de] rounded-lg overflow-hidden border border-[#d0d7de] shadow-sm">
+                    <div class="bg-white p-4 sm:p-5 text-center">
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 block">7</span>
+                        <span class="text-xs text-slate-500 font-medium mt-0.5 block">Fakultas Aktif</span>
+                    </div>
+                    <div class="bg-white p-4 sm:p-5 text-center">
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 block">35+</span>
+                        <span class="text-xs text-slate-500 font-medium mt-0.5 block">Program Studi</span>
+                    </div>
+                    <div class="bg-white p-4 sm:p-5 text-center">
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 block">15.000+</span>
+                        <span class="text-xs text-slate-500 font-medium mt-0.5 block">Mahasiswa UTM</span>
+                    </div>
+                    <div class="bg-white p-4 sm:p-5 text-center">
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 block">Unggul</span>
+                        <span class="text-xs text-slate-500 font-medium mt-0.5 block">Akreditasi BAN-PT</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- 2. ALUR KEGIATAN & PENGEMBANGAN MAHASISWA (Ciri Khas Learning Path Dicoding) -->
-            <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+            <section class="py-14 sm:py-16 bg-[#f6f8fa] border-b border-slate-200/80">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
                     <div class="max-w-2xl mb-12">

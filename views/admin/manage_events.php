@@ -22,10 +22,10 @@ declare(strict_types=1);
     </nav>
 
     <!-- Header Section -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
-        <div>
+    <div class="mb-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 border-b border-[#d0d7de] pb-6">
+        <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 rounded">
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 rounded">
                     Agenda Kemahasiswaan
                 </span>
                 <span class="text-xs text-slate-400">&bull;</span>
@@ -34,21 +34,21 @@ declare(strict_types=1);
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Manajemen Event Kampus
             </h1>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
                 Verifikasi publikasi agenda seminar, workshop di Graha Utama/aula fakultas, penetapan HTM pembayaran, dan pemantauan kuota pendaftar UTM.
             </p>
         </div>
 
-        <div class="flex items-center gap-2.5 self-start sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0 self-start lg:self-center">
             <button type="button" 
                     onclick="document.getElementById('modalAddEvent').classList.toggle('hidden')"
-                    class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-plus text-emerald-200"></i>
+                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-md border border-emerald-700/30 transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-plus text-emerald-100 text-[11px]"></i>
                 <span>Tambah Agenda Baru</span>
             </button>
             <a href="<?= BASE_URL ?>/index.php?page=admin-event-verification" 
-               class="px-3.5 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-lg transition shadow-sm inline-flex items-center gap-2">
-                <i class="fa-solid fa-qrcode text-slate-300"></i>
+               class="px-4 py-2 bg-[#2d3e50] hover:bg-[#1e2b37] text-white text-xs font-semibold rounded-md border border-[#1e2b37] transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-qrcode text-slate-300 text-[11px]"></i>
                 <span>Verifikasi Presensi</span>
             </a>
         </div>

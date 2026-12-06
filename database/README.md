@@ -33,12 +33,12 @@ mysql -u root campus_connect < database/campus_connect.sql
 | Peran | Nama | Identitas (NIM / Email) | Kata Sandi | Keterangan |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin** | Administrator Kemahasiswaan | `admin@kampus.ac.id` | `admin123` | Akses penuh dashboard admin & verifikasi tiket |
-| **Admin** | Moh. Busiri | `busiri@student.trunojoyo.ac.id` | `admin123` | Lead developer & admin sistem |
-| **Mahasiswa** | Muhammad Ariffian Candra Pramana | `candra@mhs.kampus.ac.id` (NIM: `230411100002`) | `password123` | Modul 1 (Teknik Informatika - FT) |
-| **Mahasiswa** | David Febrianto | `david@mhs.kampus.ac.id` (NIM: `230411100003`) | `password123` | Modul 2 (Sistem Informasi - FT) |
-| **Mahasiswa** | Muhammad Danial Ahza Latif | `danil@mhs.kampus.ac.id` (NIM: `230411100004`) | `password123` | Modul 3 (Teknik Industri - FT) |
-| **Mahasiswa** | Robby Augusta Putra | `robi@mhs.kampus.ac.id` (NIM: `230411100005`) | `password123` | Modul 4 (Teknik Mekatronika - FT) |
-| **Mahasiswa** | Ahmad Riady | `riadi@mhs.kampus.ac.id` (NIM: `230211100006`) | `password123` | Modul 5 (Manajemen - FEB) |
+| **Admin** | Moh. Busiri | `busiri@student.trunojoyo.ac.id` | `admin123` | Pengembang sistem & akses penuh admin |
+| **Mahasiswa** | Akun Demo Teknik Informatika | `candra@mhs.kampus.ac.id` (NIM: `230411100002`) | `password123` | Teknik Informatika - FT |
+| **Mahasiswa** | Akun Demo Sistem Informasi | `david@mhs.kampus.ac.id` (NIM: `230411100003`) | `password123` | Sistem Informasi - FT |
+| **Mahasiswa** | Akun Demo Teknik Industri | `danil@mhs.kampus.ac.id` (NIM: `230411100004`) | `password123` | Teknik Industri - FT |
+| **Mahasiswa** | Akun Demo Teknik Mekatronika | `robi@mhs.kampus.ac.id` (NIM: `230411100005`) | `password123` | Teknik Mekatronika - FT |
+| **Mahasiswa** | Akun Demo Manajemen | `riadi@mhs.kampus.ac.id` (NIM: `230211100006`) | `password123` | Manajemen - FEB |
 | **Mahasiswa** | Siti Nurhaliza | `siti@mhs.kampus.ac.id` (NIM: `230111100007`) | `password123` | Fakultas Hukum (FH) |
 | **Mahasiswa** | Ahmad Baihaqi | `baihaqi@mhs.kampus.ac.id` (NIM: `230311100008`) | `password123` | Fakultas Pertanian (Faperta) |
 | **Mahasiswa** | Dewi Sartika | `dewi@mhs.kampus.ac.id` (NIM: `230511100009`) | `password123` | FISIB |

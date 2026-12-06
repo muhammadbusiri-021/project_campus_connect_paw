@@ -16,7 +16,7 @@ $isAdmin     = Auth::isAdmin();
 $user        = Auth::user();
 $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dashboard') : 'landing');
 ?>
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d0d7de]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-3 lg:gap-6">
             
@@ -43,127 +43,127 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                 </a>
             </div>
 
-            <!-- 2. ZONA TENGAH: Pill Navigation Ringkas & Elegan (Layar >= lg) -->
+            <!-- 2. ZONA TENGAH: Clean Text Navigation (Tanpa Pembungkus Pill, Layar >= lg) -->
             <nav class="hidden lg:flex flex-1 justify-center min-w-0">
-                <div class="inline-flex items-center gap-0.5 xl:gap-1 bg-slate-100 p-1 rounded-full border border-slate-200/80">
+                <div class="flex items-center gap-5 xl:gap-7">
                     <?php if (!$isAuth): ?>
                         <!-- Menu Tamu / Publik -->
                         <a href="<?= BASE_URL ?>/index.php?page=landing" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'landing' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $currentPage === 'landing' ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Beranda
                         </a>
                         <?php $isEventActive = ($currentPage === 'events' || str_starts_with($currentPage, 'event-') || $currentPage === 'my-events' || $currentPage === 'gallery'); ?>
                         <div class="relative group">
                             <a href="<?= BASE_URL ?>/index.php?page=events" 
-                               class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap inline-flex items-center gap-1 <?= $isEventActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                               class="py-1.5 text-xs border-b-2 transition whitespace-nowrap inline-flex items-center gap-1 <?= $isEventActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                                 <span>Event</span>
                                 <i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
                             </a>
-                            <div class="absolute left-0 mt-1 w-44 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                                <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
-                                    <span>Agenda Event</span>
-                                </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                                    <span>Galeri Kegiatan</span>
-                                </a>
+                            <div class="absolute left-0 top-full pt-2 w-40 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                                <div class="bg-white rounded-lg border border-[#d0d7de] shadow-lg py-1.5">
+                                    <a href="<?= BASE_URL ?>/index.php?page=events" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Agenda Event
+                                    </a>
+                                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Galeri Kegiatan
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <?php $isTrainingActive = ($currentPage === 'training' || str_starts_with($currentPage, 'training-') || str_starts_with($currentPage, 'competition') || $currentPage === 'competitions' || $currentPage === 'favorites'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=training" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Pelatihan
                         </a>
                         <?php $isScholarshipActive = ($currentPage === 'scholarships' || str_starts_with($currentPage, 'scholarship')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Beasiswa
                         </a>
                         <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Forum
                         </a>
 
                     <?php elseif ($isAdmin): ?>
-                        <!-- Menu Panel Administrator (Ringkas, Proporsional & Bebas Tabrakan) -->
+                        <!-- Menu Panel Administrator (Teks Bersih & Proporsional) -->
                         <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" 
-                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'admin-dashboard' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $currentPage === 'admin-dashboard' ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Ringkasan
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-users" 
-                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= ($currentPage === 'admin-users' || $currentPage === 'admin-user-detail') ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Pengguna
                         </a>
                         <?php $isAdminEventActive = ($currentPage === 'admin-events' || $currentPage === 'admin-event-verification' || $currentPage === 'admin-gallery'); ?>
                         <div class="relative group">
                             <a href="<?= BASE_URL ?>/index.php?page=admin-events" 
-                               class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap inline-flex items-center gap-1 <?= $isAdminEventActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                               class="py-1.5 text-xs border-b-2 transition whitespace-nowrap inline-flex items-center gap-1 <?= $isAdminEventActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                                 <span>Event</span>
                                 <i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
                             </a>
-                            <div class="absolute left-0 mt-1 w-44 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-calendar-check text-blue-500 w-4"></i>
-                                    <span>Kelola Event</span>
-                                </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                                    <span>Kelola Galeri</span>
-                                </a>
+                            <div class="absolute left-0 top-full pt-2 w-40 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                                <div class="bg-white rounded-lg border border-[#d0d7de] shadow-lg py-1.5">
+                                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Kelola Event
+                                    </a>
+                                    <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Kelola Galeri
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-training" 
-                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-training' || $currentPage === 'admin-competitions') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= ($currentPage === 'admin-training' || $currentPage === 'admin-competitions') ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Pelatihan
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-scholarships" 
-                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'admin-scholarships' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $currentPage === 'admin-scholarships' ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Beasiswa
                         </a>
                         <a href="<?= BASE_URL ?>/index.php?page=admin-analytics" 
-                           class="px-2.5 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= ($currentPage === 'admin-analytics' || $currentPage === 'admin-reports') ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= ($currentPage === 'admin-analytics' || $currentPage === 'admin-reports') ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Laporan
                         </a>
 
                     <?php else: ?>
                         <!-- Menu Mahasiswa Aktif -->
                         <a href="<?= BASE_URL ?>/index.php?page=dashboard" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $currentPage === 'dashboard' ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $currentPage === 'dashboard' ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Dashboard
                         </a>
                         <?php $isEventActiveMhs = ($currentPage === 'events' || str_starts_with($currentPage, 'event-') || $currentPage === 'my-events' || $currentPage === 'gallery'); ?>
                         <div class="relative group">
                             <a href="<?= BASE_URL ?>/index.php?page=events" 
-                               class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap inline-flex items-center gap-1 <?= $isEventActiveMhs ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                               class="py-1.5 text-xs border-b-2 transition whitespace-nowrap inline-flex items-center gap-1 <?= $isEventActiveMhs ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                                 <span>Event</span>
                                 <i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
                             </a>
-                            <div class="absolute left-0 mt-1 w-44 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                                <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
-                                    <span>Agenda Event</span>
-                                </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition">
-                                    <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                                    <span>Galeri Kegiatan</span>
-                                </a>
+                            <div class="absolute left-0 top-full pt-2 w-40 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                                <div class="bg-white rounded-lg border border-[#d0d7de] shadow-lg py-1.5">
+                                    <a href="<?= BASE_URL ?>/index.php?page=events" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Agenda Event
+                                    </a>
+                                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="block px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#f6f8fa] hover:text-slate-900 transition">
+                                        Galeri Kegiatan
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <?php $isTrainingActive = ($currentPage === 'training' || str_starts_with($currentPage, 'training-') || str_starts_with($currentPage, 'competition') || $currentPage === 'competitions' || $currentPage === 'favorites'); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=training" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isTrainingActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Pelatihan
                         </a>
                         <?php $isScholarshipActive = ($currentPage === 'scholarships' || str_starts_with($currentPage, 'scholarship')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=scholarships" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isScholarshipActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Beasiswa
                         </a>
                         <?php $isForumActive = ($currentPage === 'forum' || str_starts_with($currentPage, 'forum') || str_starts_with($currentPage, 'discussion') || str_starts_with($currentPage, 'my-discussion') || str_starts_with($currentPage, 'create-discussion') || str_starts_with($currentPage, 'edit-discussion')); ?>
                         <a href="<?= BASE_URL ?>/index.php?page=forum" 
-                           class="px-3 xl:px-3.5 py-1.5 text-xs rounded-full transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-slate-900 bg-white shadow-xs' : 'font-medium text-slate-600 hover:text-slate-900' ?>">
+                           class="py-1.5 text-xs border-b-2 transition whitespace-nowrap <?= $isForumActive ? 'font-bold text-[#2d3e50] border-[#2d3e50]' : 'font-medium text-slate-600 hover:text-slate-900 border-transparent' ?>">
                             Forum
                         </a>
                     <?php endif; ?>
@@ -237,19 +237,16 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                                     <i class="fa-solid fa-gear text-slate-400 w-4"></i> Pengaturan
                                 </a>
                             <?php else: ?>
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-dashboard" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-[#f6f8fa] transition">
                                     <i class="fa-solid fa-chart-line text-slate-400 w-4"></i> Ringkasan Sistem
                                 </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-[#f6f8fa] transition">
                                     <i class="fa-solid fa-images text-indigo-500 w-4"></i> Kelola Galeri Foto
                                 </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-department-awards" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-department-awards" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-[#f6f8fa] transition">
                                     <i class="fa-solid fa-award text-amber-500 w-4"></i> Validasi Usulan Prodi
                                 </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=showcase" class="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-50 transition">
-                                    <i class="fa-solid fa-map text-blue-500 w-4"></i> Peta 60 Antarmuka
-                                </a>
-                                <a href="<?= BASE_URL ?>/index.php?page=admin-reports" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 transition">
+                                <a href="<?= BASE_URL ?>/index.php?page=admin-reports" class="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-[#f6f8fa] transition">
                                     <i class="fa-solid fa-file-invoice text-slate-400 w-4"></i> Laporan Aktivitas
                                 </a>
                             <?php endif; ?>
@@ -295,14 +292,12 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                     <span>Event</span>
                     <i id="mobile-chevron-guest" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
                 </button>
-                <div id="mobile-event-guest" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
-                    <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
-                        <span>Agenda Event</span>
+                <div id="mobile-event-guest" class="hidden pl-4 ml-3 mt-1 border-l border-[#d0d7de] space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=events" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Agenda Event
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                        <span>Galeri Kegiatan</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Galeri Kegiatan
                     </a>
                 </div>
             </div>
@@ -340,14 +335,12 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                     <span>Event</span>
                     <i id="mobile-chevron-admin" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
                 </button>
-                <div id="mobile-event-admin" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-calendar-check text-blue-500 w-4"></i>
-                        <span>Kelola Event</span>
+                <div id="mobile-event-admin" class="hidden pl-4 ml-3 mt-1 border-l border-[#d0d7de] space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-events" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Kelola Event
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                        <span>Kelola Galeri</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=admin-gallery" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Kelola Galeri
                     </a>
                 </div>
             </div>
@@ -382,14 +375,12 @@ $currentPage = $_GET['page'] ?? ($isAuth ? ($isAdmin ? 'admin-dashboard' : 'dash
                     <span>Event</span>
                     <i id="mobile-chevron-mhs" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150"></i>
                 </button>
-                <div id="mobile-event-mhs" class="hidden pl-4 ml-3 mt-1 border-l border-slate-200 space-y-1">
-                    <a href="<?= BASE_URL ?>/index.php?page=events" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-calendar-days text-blue-500 w-4"></i>
-                        <span>Agenda Event</span>
+                <div id="mobile-event-mhs" class="hidden pl-4 ml-3 mt-1 border-l border-[#d0d7de] space-y-1">
+                    <a href="<?= BASE_URL ?>/index.php?page=events" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Agenda Event
                     </a>
-                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                        <i class="fa-solid fa-images text-indigo-500 w-4"></i>
-                        <span>Galeri Kegiatan</span>
+                    <a href="<?= BASE_URL ?>/index.php?page=gallery" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-[#f6f8fa] hover:text-slate-900">
+                        Galeri Kegiatan
                     </a>
                 </div>
             </div>

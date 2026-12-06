@@ -66,9 +66,89 @@ $pageTitle = $pageTitle ?? 'Portal Terpadu Mahasiswa & Akademik';
     </script>
 
     <style>
+        /* ====================================================================
+         * HYBRID DESIGN SYSTEM: DICODING (#2d3e50) + GITHUB PRIMER BORDERS
+         * ==================================================================== */
+        :root {
+            --gh-canvas-default: #ffffff;
+            --gh-canvas-subtle: #f6f8fa;
+            --gh-border-default: #d0d7de;
+            --gh-border-muted: #d8dee4;
+            --gh-border-hover: #8c959f;
+            --gh-shadow-resting: 0 1px 0 rgba(31, 35, 40, 0.04);
+            --gh-shadow-hover: 0 3px 8px rgba(31, 35, 40, 0.08);
+        }
+
+        /* Kanvas Netral Khas GitHub agar Kartu Berbingkai Tampil Tajam */
+        html body.bg-slate-50 {
+            background-color: var(--gh-canvas-subtle);
+            color: #1f2328;
+        }
+
+        /* Border Struktural Tajam 1px Khas GitHub Primer */
+        body .border-slate-200,
+        body .border-slate-200\/80 {
+            border-color: var(--gh-border-default);
+        }
+
+        body .border-slate-300 {
+            border-color: var(--gh-border-default);
+        }
+
+        body .border-slate-100,
+        body .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: var(--gh-border-muted);
+        }
+
+        /* Kartu Putih Berbingkai (Hybrid Dicoding Layout + GitHub Primer Box) */
+        body .bg-white.rounded-xl.border,
+        body .bg-white.rounded-2xl.border,
+        body .bg-white.rounded-lg.border {
+            border-color: var(--gh-border-default);
+            border-radius: 8px;
+            box-shadow: var(--gh-shadow-resting);
+        }
+
+        body .bg-white.border.transition:hover,
+        body .bg-white.border.hover\:shadow-md:hover,
+        body .bg-white.border.hover\:border-slate-300:hover {
+            border-color: var(--gh-border-hover);
+            box-shadow: var(--gh-shadow-hover);
+        }
+
+        /* Header Strip Kartu & Tabel Khas GitHub Box Header (#f6f8fa) */
+        body .bg-white.overflow-hidden > .border-b:first-child,
+        body .bg-white.overflow-hidden > div:first-child > .border-b:first-child,
+        body table thead {
+            background-color: var(--gh-canvas-subtle);
+            border-bottom-color: var(--gh-border-default);
+        }
+
+        /* Tombol Sekunder & Input Form Bergaya GitHub Primer */
+        body a.bg-white.border,
+        body button.bg-white.border {
+            background-color: var(--gh-canvas-subtle);
+            border-color: var(--gh-border-default);
+            color: #24292f;
+            box-shadow: var(--gh-shadow-resting);
+        }
+
+        body a.bg-white.border:hover,
+        body button.bg-white.border:hover {
+            background-color: #f3f4f6;
+            border-color: var(--gh-border-hover);
+        }
+
+        body input:not([type="checkbox"]):not([type="radio"]),
+        body select,
+        body textarea {
+            border-color: var(--gh-border-default);
+            border-radius: 6px;
+        }
+
         /* Standarisasi scrollbar & seleksi teks */
         ::selection {
-            background-color: #2563eb;
+            background-color: #2d3e50;
             color: #ffffff;
         }
         /* Custom subtle scrollbar */
@@ -77,14 +157,14 @@ $pageTitle = $pageTitle ?? 'Portal Terpadu Mahasiswa & Akademik';
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #f6f8fa;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #d0d7de;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #afb8c1;
         }
     </style>
 </head>
